@@ -1,0 +1,41 @@
+<div class="result-card" data-result-loaded="true">
+  <div class="result-top">
+    {% if tr_data.thumbnail %}
+    <img src="{{ tr_data.thumbnail }}" alt="{{ tr_data.title }}" class="result-thumb" loading="lazy" />
+    {% endif %}
+    <div class="result-meta">
+      <div class="result-badges">
+        <span class="badge-platform">{{ tr_data.platform }}</span>
+        <span class="badge-duration">🌐 {{ tr_data.caption_lang }}</span>
+        <span class="badge-engage">📝 {{ tr_data.word_count }} {% if lang == 'tr' %}kelime{% else %}words{% endif %} • ~{{ tr_data.est_seconds }}s</span>
+      </div>
+      <h2 class="result-title">{{ tr_data.title }}</h2>
+      {% if not tr_data.has_subtitles %}
+      <p class="result-author">{% if lang == 'tr' %}Not: Altyazı bulunamadı, video açıklaması çıkarıldı.{% else %}Note: No caption track found; extracted video description instead.{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <textarea id="transcript-plain" class="transcript-area" rows="8" readonly>{{ tr_data.plain_text }}</textarea>
+  {% if tr_data.srt_text %}
+  <textarea id="transcript-srt" hidden>{{ tr_data.srt_text }}</textarea>
+  {% endif %}
+
+  <div class="transcript-actions">
+    <button type="button" class="dl-btn dl-btn-primary" data-copy-target="transcript-plain">
+      <span>📋 {% if lang == 'tr' %}Metni Kopyala{% else %}Copy Transcript{% endif %}</span>
+    </button>
+    <button type="button" class="dl-btn dl-btn-secondary" onclick="downloadTextFile('transcript-plain', 'clipjet_transcript.txt')">
+      <span>⬇ {% if lang == 'tr' %}.TXT İndir{% else %}Download .TXT{% endif %}</span>
+    </button>
+    {% if tr_data.srt_text %}
+    <button type="button" class="dl-btn dl-btn-audio" onclick="downloadTextFile('transcript-srt', 'clipjet_subtitles.srt')">
+      <span>⬇ {% if lang == 'tr' %}.SRT Altyazı İndir{% else %}Download .SRT{% endif %}</span>
+    </button>
+    {% endif %}
+  </div>
+
+  <button type="button" class="btn-reset" onclick="resetClipJet()">
+    ↺ {{ t.ui.download_another }}
+  </button>
+</div>

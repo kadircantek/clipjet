@@ -104,6 +104,8 @@ TOOLS: dict[str, dict[str, str]] = {
     "pinterest": {"slug": "pinterest-downloader", "icon": "📌", "badge": "HD Pin"},
     "mp3": {"slug": "mp3", "icon": "🎧", "badge": "Audio"},
     "thumbnail": {"slug": "thumbnail", "icon": "🖼️", "badge": "HD JPG"},
+    "transcript": {"slug": "transcript", "icon": "📝", "badge": "TXT & SRT"},
+    "safe_zone": {"slug": "safe-zone", "icon": "📱", "badge": "TikTok/Reels"},
 }
 
 SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}

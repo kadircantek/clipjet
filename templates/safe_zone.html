@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.safe_zone.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.safe_zone.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container sz-layout">
+    <!-- Left Controls -->
+    <div class="sz-controls">
+      <div class="about-card">
+        <h2>{% if lang == 'tr' %}1. Video veya Görsel Seç (Sunucuya Yüklenmez){% else %}1. Pick Your Video or Image (100% Local){% endif %}</h2>
+        <p class="sz-note">{% if lang == 'tr' %}Dosyan sadece kendi tarayıcında açılır, hiçbir sunucuya gönderilmez.{% else %}Your file stays 100% in your browser — never uploaded to any server.{% endif %}</p>
+        <label class="sz-upload-btn">
+          📁 {% if lang == 'tr' %}Video / Görsel Yükle (9:16){% else %}Upload Video / Image (9:16){% endif %}
+          <input type="file" id="sz-file-input" accept="image/*,video/*" hidden />
+        </label>
+
+        <h3 style="margin-top: 20px;">{% if lang == 'tr' %}2. Platform Arayüzü Seç{% else %}2. Choose Platform Overlay{% endif %}</h3>
+        <div class="sz-tabs" id="sz-platform-tabs">
+          <button type="button" class="sz-tab active" data-platform="tiktok">🎵 TikTok</button>
+          <button type="button" class="sz-tab" data-platform="reels">📸 Reels</button>
+          <button type="button" class="sz-tab" data-platform="shorts">▶ Shorts</button>
+        </div>
+
+        <label class="sz-toggle">
+          <input type="checkbox" id="sz-danger-toggle" checked />
+          <span>{% if lang == 'tr' %}Kırmızı Tehlike Bölgelerini Göster{% else %}Show Red Danger Zones{% endif %}</span>
+        </label>
+
+        <div class="sz-legend">
+          <div><span class="dot-green"></span> {% if lang == 'tr' %}<strong>Yeşil Alan:</strong> Yazı ve yüzler için %100 güvenli bölge{% else %}<strong>Green Zone:</strong> 100% safe for captions &amp; faces{% endif %}</div>
+          <div><span class="dot-red"></span> {% if lang == 'tr' %}<strong>Kırmızı Alan:</strong> Beğeni, yorum, açıklama butonlarının kapattığı alan{% else %}<strong>Red Zone:</strong> Covered by like, comment &amp; caption UI{% endif %}</div>
+        </div>
+      </div>
+
+      <!-- Built-in 3-Second Hook & Script Reading Time Calculator -->
+      <div class="about-card" style="margin-top: 18px;">
+        <h2>{% if lang == 'tr' %}⏱️ Senaryo Süresi &amp; İlk 3 Saniye (Hook) Analizi{% else %}⏱️ Script Reading Time &amp; 3-Second Hook Checker{% endif %}</h2>
+        <p class="sz-note">{% if lang == 'tr' %}Video metnini yapıştır; kaç saniye süreceğini ve ilk 3 saniyede söyleyeceğin giriş cümlesini anında gör.{% else %}Paste your video script to see exact speaking duration and what viewers hear in the crucial first 3 seconds.{% endif %}</p>
+        <textarea id="hook-script-input" class="transcript-area" rows="5" placeholder="{% if lang == 'tr' %}Video konuşma metnini buraya yaz veya yapıştır...{% else %}Paste or type your video script here...{% endif %}"></textarea>
+        <div class="stats-bar" id="hook-stats" style="margin-top: 10px;">
+          <span class="stat-pill" id="hook-words">0 {% if lang == 'tr' %}kelime{% else %}words{% endif %}</span>
+          <span class="stat-pill" id="hook-normal">Normal: 0s</span>
+          <span class="stat-pill stat-er" id="hook-fast">TikTok Hızlı: 0s</span>
+        </div>
+        <div id="hook-preview-box" class="hook-box" hidden>
+          <small>{% if lang == 'tr' %}🔥 İlk 3 Saniyede Duyulacak Giriş (Hook):{% else %}🔥 First 3 Seconds Spoken (Hook):{% endif %}</small>
+          <p id="hook-first3"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right 9:16 Phone Preview -->
+    <div class="sz-preview-wrap">
+      <div class="phone-frame" id="phone-frame" data-platform="tiktok">
+        <div class="phone-media" id="phone-media">
+          <div class="phone-placeholder" id="phone-placeholder">
+            <span>📱 9:16</span>
+            <p>{% if lang == 'tr' %}Önizlemek için soldan video veya görsel seç{% else %}Select a video or image to preview{% endif %}</p>
+          </div>
+          <img id="sz-img" hidden alt="Preview" />
+          <video id="sz-video" hidden playsinline loop controls></video>
+        </div>
+
+        <!-- Safe Zone & Danger Overlay -->
+        <div class="sz-overlay" id="sz-overlay">
+          <div class="dz-top"><span>{% if lang == 'tr' %}ÜST ARAYÜZ{% else %}TOP UI{% endif %}</span></div>
+          <div class="dz-right">
+            <div class="mock-btn">❤️</div>
+            <div class="mock-btn">💬</div>
+            <div class="mock-btn">🔖</div>
+            <div class="mock-btn">↗️</div>
+          </div>
+          <div class="dz-bottom">
+            <div class="mock-user">@bilwin_inc</div>
+            <div class="mock-cap">{% if lang == 'tr' %}Video açıklaması ve #etiketler bu alanı kaplar...{% else %}Video caption and #hashtags cover this area...{% endif %}</div>
+          </div>
+          <div class="sz-safe-box"><span>SAFE ZONE ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

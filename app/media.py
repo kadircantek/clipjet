@@ -1,4 +1,5 @@
 import asyncio
+import html
 import ipaddress
 import re
 import secrets
@@ -8,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlparse
 
+import httpx
 import yt_dlp
 
 
@@ -105,6 +107,164 @@ def _format_size(num_bytes: Any) -> str:
             return f"{size:.1f} {unit}"
         size /= 1024
     return f"{size:.1f} TB"
+
+
+def _format_count(num: Any) -> str:
+    if num is None:
+        return ""
+    try:
+        n = int(num)
+    except (ValueError, TypeError):
+        return ""
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}K"
+    return str(n)
+
+
+def _extract_hashtags(description: str, tags: list[str] | None = None) -> list[str]:
+    found = re.findall(r"#[\w\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF]+", description or "")
+    seen: set[str] = set()
+    result: list[str] = []
+    for tag in found:
+        low = tag.lower()
+        if low not in seen:
+            seen.add(low)
+            result.append(tag)
+    for t in tags or []:
+        clean = str(t).strip().lstrip("#")
+        if clean and f"#{clean}".lower() not in seen:
+            seen.add(f"#{clean}".lower())
+            result.append(f"#{clean}")
+    return result[:20]
+
+
+def _vtt_to_plain_and_srt(raw_vtt: str) -> tuple[str, str]:
+    lines = raw_vtt.replace("\r\n", "\n").split("\n")
+    plain_lines: list[str] = []
+    srt_blocks: list[str] = []
+    block_idx = 1
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if "-->" in line:
+            ts_parts = line.split("-->")
+            start = ts_parts[0].strip().split(" ")[0].replace(".", ",")
+            end = ts_parts[1].strip().split(" ")[0].replace(".", ",")
+            if start.count(":") == 1:
+                start = "00:" + start
+            if end.count(":") == 1:
+                end = "00:" + end
+            i += 1
+            cue_lines: list[str] = []
+            while i < len(lines) and lines[i].strip():
+                cleaned = re.sub(r"<[^>]+>", "", lines[i].strip())
+                cleaned = html.unescape(cleaned).strip()
+                if cleaned:
+                    cue_lines.append(cleaned)
+                i += 1
+            if cue_lines:
+                cue_text = " ".join(cue_lines)
+                if not plain_lines or plain_lines[-1] != cue_text:
+                    plain_lines.append(cue_text)
+                srt_blocks.append(f"{block_idx}\n{start} --> {end}\n{cue_text}\n")
+                block_idx += 1
+        else:
+            i += 1
+
+    plain_text = " ".join(plain_lines)
+    plain_text = re.sub(r"\s+", " ", plain_text).strip()
+    return plain_text, "\n".join(srt_blocks)
+
+
+def _extract_transcript_sync(url: str, preferred_lang: str) -> dict[str, Any]:
+    ydl_opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+        "skip_download": True,
+        "writesubtitles": True,
+        "writeautomaticsub": True,
+        "socket_timeout": 15,
+    }
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        info = ydl.extract_info(url, download=False)
+        jar_cookies = "; ".join(
+            f"{c.name}={c.value}" for c in ydl.cookiejar if getattr(c, "name", None) and getattr(c, "value", None)
+        )
+
+    if not info:
+        raise RuntimeError("no_media_found")
+    if "entries" in info and info["entries"]:
+        info = info["entries"][0]
+
+    title = info.get("title") or "Video"
+    platform = info.get("extractor_key") or "Web"
+    thumbnail = info.get("thumbnail") or ""
+    duration = _format_duration(info.get("duration"))
+    description = (info.get("description") or "").strip()
+
+    manual_subs = info.get("subtitles") or {}
+    auto_subs = info.get("automatic_captions") or {}
+
+    def _pick_track(sub_dict: dict[str, Any]) -> tuple[str, dict[str, Any]] | None:
+        if not sub_dict:
+            return None
+        candidates = [preferred_lang, f"{preferred_lang}-orig", "en", "en-US", "en-orig", "tr"]
+        ordered_keys = [k for k in candidates if k in sub_dict] + [k for k in sub_dict if k not in candidates]
+        for lang_key in ordered_keys:
+            tracks = sub_dict.get(lang_key) or []
+            for ext_pref in ("vtt", "srt"):
+                for trk in tracks:
+                    if trk.get("ext") == ext_pref and trk.get("url"):
+                        return lang_key, trk
+        return None
+
+    picked = _pick_track(manual_subs) or _pick_track(auto_subs)
+    available_langs = sorted(set(list(manual_subs.keys()) + list(auto_subs.keys())))[:12]
+
+    plain_text = ""
+    srt_text = ""
+    caption_lang = ""
+
+    if picked:
+        caption_lang, track = picked
+        req_headers = dict(info.get("http_headers") or {})
+        if jar_cookies and "Cookie" not in req_headers:
+            req_headers["Cookie"] = jar_cookies
+        resp = httpx.get(track["url"], headers=req_headers, follow_redirects=True, timeout=20.0)
+        resp.raise_for_status()
+        raw_sub = resp.text
+        plain_text, srt_text = _vtt_to_plain_and_srt(raw_sub)
+
+    if not plain_text and description:
+        plain_text = description
+
+    if not plain_text:
+        raise RuntimeError("no_transcript_found")
+
+    words = len(plain_text.split())
+    est_seconds = max(1, round(words / 2.5))
+
+    return {
+        "title": title,
+        "platform": platform,
+        "thumbnail": thumbnail,
+        "duration": duration,
+        "caption_lang": caption_lang or preferred_lang,
+        "available_langs": available_langs,
+        "plain_text": plain_text,
+        "srt_text": srt_text,
+        "word_count": words,
+        "est_seconds": est_seconds,
+        "has_subtitles": bool(picked),
+    }
+
+
+async def extract_transcript(raw_url: str, preferred_lang: str = "en") -> dict[str, Any]:
+    url = validate_public_url(raw_url)
+    return await asyncio.to_thread(_extract_transcript_sync, url, preferred_lang)
 
 
 def validate_public_url(raw_url: str) -> str:
@@ -324,6 +484,16 @@ def _extract_sync(url: str, mode: str) -> dict[str, Any]:
     if not download_options:
         raise RuntimeError("no_downloadable_format")
 
+    description = (info.get("description") or "").strip()
+    hashtags = _extract_hashtags(description, info.get("tags"))
+    views = info.get("view_count")
+    likes = info.get("like_count")
+    comments = info.get("comment_count")
+    engagement_rate = ""
+    if views and views > 0 and (likes or comments):
+        rate = (((likes or 0) + (comments or 0)) / views) * 100.0
+        engagement_rate = f"{rate:.2f}%"
+
     return {
         "title": title,
         "uploader": uploader,
@@ -331,6 +501,15 @@ def _extract_sync(url: str, mode: str) -> dict[str, Any]:
         "thumbnail": thumbnail,
         "duration": duration,
         "options": download_options,
+        "description": description[:600],
+        "hashtags": hashtags,
+        "hashtags_text": " ".join(hashtags),
+        "stats": {
+            "views": _format_count(views),
+            "likes": _format_count(likes),
+            "comments": _format_count(comments),
+            "engagement": engagement_rate,
+        },
     }
 
 

@@ -123,8 +123,8 @@
         <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
         <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
         <a href="{{ nav_urls.bluesky }}" class="nav-link {% if tool == 'bluesky' %}active{% endif %}">{{ t.nav.bluesky }}</a>
-        <a href="{{ nav_urls.threads }}" class="nav-link {% if tool == 'threads' %}active{% endif %}">{{ t.nav.threads }}</a>
-        <a href="{{ nav_urls.instagram }}" class="nav-link {% if tool == 'instagram' %}active{% endif %}">{{ t.nav.instagram }}</a>
+        <a href="{{ nav_urls.transcript }}" class="nav-link {% if tool == 'transcript' %}active{% endif %}">{{ t.nav.transcript }}</a>
+        <a href="{{ nav_urls.safe_zone }}" class="nav-link {% if tool == 'safe_zone' %}active{% endif %}">{{ t.nav.safe_zone }}</a>
         <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
       </nav>
 
@@ -171,6 +171,8 @@
         <a href="{{ nav_urls.pinterest }}">{{ t.nav.pinterest }}</a>
         <a href="{{ nav_urls.mp3 }}">{{ t.nav.mp3 }}</a>
         <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
+        <a href="{{ nav_urls.transcript }}">{{ t.nav.transcript }}</a>
+        <a href="{{ nav_urls.safe_zone }}">{{ t.nav.safe_zone }}</a>
       </div>
       <div class="footer-links footer-legal">
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}">{% if lang == 'tr' %}Hakkımızda ({{ settings.brand_suite }}){% else %}About {{ settings.brand_suite }}{% endif %}</a>

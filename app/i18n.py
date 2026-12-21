@@ -17,6 +17,49 @@ _EXTRA_PLATFORMS: dict[str, dict[str, str]] = {
     "pinterest": {"name": "Pinterest", "extra": "HD MP4"},
 }
 
+_SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
+    "transcript": {
+        "en": {
+            "nav": "Transcript",
+            "title": "Free Video Transcript & Subtitle Extractor (TXT / SRT) | ClipJet",
+            "description": "Extract clean text transcripts and SRT subtitles from public TikTok, YouTube, and social media video links online for free.",
+            "h1": "Video Transcript & Subtitle Extractor",
+            "subtitle": "Paste a public video link to extract spoken text (.TXT) and timed subtitles (.SRT) in seconds.",
+            "placeholder": "Paste a video link to extract transcript...",
+            "cta": "Extract Text",
+        },
+        "tr": {
+            "nav": "Altyazı / Metin",
+            "title": "Ücretsiz Video Altyazı & Metin Çıkarıcı (TXT / SRT) | ClipJet",
+            "description": "Herkese açık TikTok, YouTube ve sosyal medya videolarından konuşma metnini (.TXT) ve altyazıyı (.SRT) tek tıkla ücretsiz çıkar.",
+            "h1": "Video Altyazı & Metin Çıkarıcı",
+            "subtitle": "Video bağlantısını yapıştır, konuşma metnini (.TXT) ve zaman kodlu altyazıyı (.SRT) saniyeler içinde al.",
+            "placeholder": "Metnini çıkarmak istediğin video linkini yapıştır...",
+            "cta": "Metni Çıkar",
+        },
+    },
+    "safe_zone": {
+        "en": {
+            "nav": "Safe Zone",
+            "title": "TikTok, Reels & Shorts Safe Zone Checker + Hook Timer | ClipJet",
+            "description": "Preview your vertical video or image with real TikTok, Instagram Reels, and YouTube Shorts UI overlays + 3-second hook timer. 100% free in your browser.",
+            "h1": "TikTok, Reels & Shorts Safe Zone Checker",
+            "subtitle": "Check if your captions or graphics get covered by app buttons before posting — 100% private in your browser.",
+            "placeholder": "",
+            "cta": "Preview",
+        },
+        "tr": {
+            "nav": "Güvenli Alan",
+            "title": "TikTok, Reels & Shorts Güvenli Alan (Safe Zone) Önizleyici | ClipJet",
+            "description": "Videonu paylaşmadan önce yazıların TikTok, Instagram Reels ve YouTube Shorts butonlarının altında kalıyor mu canlı test et + 3 saniye hook süre hesaplayıcı.",
+            "h1": "TikTok, Reels & Shorts Güvenli Alan Önizleyici",
+            "subtitle": "Paylaşmadan önce yazılarının ve kapaklarının uygulama butonlarına takılıp takılmadığını tarayıcıda anında gör.",
+            "placeholder": "",
+            "cta": "Önizle",
+        },
+    },
+}
+
 _PLATFORM_TEMPLATES: dict[str, dict[str, str]] = {
     "en": {
         "title": "{name} Video Downloader - Save {name} Videos Online Free ({extra})",
@@ -138,6 +181,21 @@ def get_translations(lang: str) -> dict[str, Any]:
                 "placeholder": tpl["placeholder"].format(name=meta["name"]),
                 "cta": tpl["cta"].format(short=short_name),
             }
+
+    for sp_key, sp_langs in _SPECIAL_TOOLS.items():
+        sp = sp_langs.get(lang, sp_langs["en"])
+        nav.setdefault(sp_key, sp["nav"])
+        tools.setdefault(
+            sp_key,
+            {
+                "title": sp["title"],
+                "description": sp["description"],
+                "h1": sp["h1"],
+                "subtitle": sp["subtitle"],
+                "placeholder": sp["placeholder"],
+                "cta": sp["cta"],
+            },
+        )
 
     return data
 

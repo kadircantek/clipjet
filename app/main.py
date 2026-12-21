@@ -11,7 +11,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
-from app.media import extract_media_info, get_download_token
+from app.media import extract_media_info, extract_transcript, get_download_token
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -57,7 +57,8 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
     if lang not in SUPPORTED_LANGS or tool not in TOOLS:
         raise HTTPException(status_code=404, detail="Not Found")
     ctx = _base_context(request, lang, tool)
-    return templates.TemplateResponse(request, "index.html", ctx)
+    tpl_name = "safe_zone.html" if tool == "safe_zone" else "index.html"
+    return templates.TemplateResponse(request, tpl_name, ctx)
 
 
 # --- SEO: Google Verification, robots.txt & sitemap.xml ---
@@ -209,6 +210,24 @@ async def api_fetch(
     lang: str = Form("en"),
 ) -> HTMLResponse:
     t = get_translations(lang)
+    if mode == "transcript":
+        try:
+            tr_data = await extract_transcript(url, lang)
+            return templates.TemplateResponse(
+                request,
+                "partials/transcript_result.html",
+                {"request": request, "t": t, "tr_data": tr_data, "lang": lang},
+            )
+        except ValueError:
+            msg = t["errors"]["invalid_url"]
+        except Exception:
+            msg = t["errors"]["fetch_failed"]
+        return templates.TemplateResponse(
+            request,
+            "partials/error.html",
+            {"request": request, "t": t, "error_message": msg},
+        )
+
     extract_mode = mode if mode in ("video", "mp3", "thumbnail") else "video"
     try:
         media = await extract_media_info(url, extract_mode)

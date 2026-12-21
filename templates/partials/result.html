@@ -7,11 +7,21 @@
       <div class="result-badges">
         <span class="badge-platform">{{ media.platform }}</span>
         {% if media.duration %}<span class="badge-duration">⏱ {{ media.duration }}</span>{% endif %}
+        {% if media.stats.engagement %}<span class="badge-engage">🔥 {{ media.stats.engagement }} ER</span>{% endif %}
       </div>
       <h2 class="result-title">{{ media.title }}</h2>
       {% if media.uploader %}<p class="result-author">@{{ media.uploader }}</p>{% endif %}
     </div>
   </div>
+
+  {% if media.stats.views or media.stats.likes or media.stats.comments %}
+  <div class="stats-bar">
+    {% if media.stats.views %}<span class="stat-pill">👁️ {{ media.stats.views }}</span>{% endif %}
+    {% if media.stats.likes %}<span class="stat-pill">❤️ {{ media.stats.likes }}</span>{% endif %}
+    {% if media.stats.comments %}<span class="stat-pill">💬 {{ media.stats.comments }}</span>{% endif %}
+    {% if media.stats.engagement %}<span class="stat-pill stat-er">📈 {{ media.stats.engagement }}</span>{% endif %}
+  </div>
+  {% endif %}
 
   <div class="result-actions">
     {% for opt in media.options %}
@@ -21,6 +31,34 @@
     </a>
     {% endfor %}
   </div>
+
+  {% if media.description or media.hashtags %}
+  <div class="creator-box">
+    {% if media.description %}
+    <div class="creator-row">
+      <span class="creator-label">{% if lang == 'tr' %}📝 Video Açıklaması{% else %}📝 Caption / Description{% endif %}</span>
+      <button type="button" class="btn-mini-copy" data-copy-target="caption-text-box">
+        {% if lang == 'tr' %}Kopyala{% else %}Copy{% endif %}
+      </button>
+    </div>
+    <p id="caption-text-box" class="caption-preview">{{ media.description }}</p>
+    {% endif %}
+
+    {% if media.hashtags %}
+    <div class="creator-row" style="margin-top: 12px;">
+      <span class="creator-label">{% if lang == 'tr' %}#️⃣ Hashtag'ler ({{ media.hashtags | length }}){% else %}#️⃣ Hashtags ({{ media.hashtags | length }}){% endif %}</span>
+      <button type="button" class="btn-mini-copy" data-copy-text="{{ media.hashtags_text }}">
+        {% if lang == 'tr' %}Hepsini Kopyala{% else %}Copy All{% endif %}
+      </button>
+    </div>
+    <div class="hashtag-list">
+      {% for tag in media.hashtags %}
+      <span class="hashtag-pill">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
 
   <button type="button" class="btn-reset" onclick="resetClipJet()">
     ↺ {{ t.ui.download_another }}
