@@ -1,0 +1,15 @@
+name: Keep ClipJet Awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CLIPJET_URL != '' }}
+    steps:
+      - name: Ping /health endpoint
+        run: |
+          curl -fsS --max-time 30 "${{ vars.CLIPJET_URL }}/health" || true
