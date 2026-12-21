@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <title>{% block title %}{{ t.tools[tool].title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t.tools[tool].description }}{% endblock %}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  {% for alt in hreflangs %}
+  <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.href }}" />
+  {% endfor %}
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ settings.site_name }}" />
+  <meta property="og:title" content="{{ t.tools[tool].title }}" />
+  <meta property="og:description" content="{{ t.tools[tool].description }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ t.tools[tool].title }}" />
+  <meta name="twitter:description" content="{{ t.tools[tool].description }}" />
+
+  <!-- JSON-LD Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "{{ settings.site_name }}",
+        "url": "{{ settings.base_url }}/",
+        "email": "{{ settings.contact_email }}"
+      },
+      {
+        "@type": "WebSite",
+        "name": "{{ settings.site_name }}",
+        "url": "{{ settings.base_url }}/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "{{ settings.site_name }} - {{ t.tools[tool].h1 }}",
+        "url": "{{ canonical_url }}",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "{{ lang }}",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {% for item in t.faq["items"] %}
+          {
+            "@type": "Question",
+            "name": {{ item.q | tojson }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ item.a | tojson }}
+            }
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/static/css/style.css?v=1" />
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="/static/js/app.js?v=1" defer></script>
+
+  {% if settings.adsense_client_id %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ settings.adsense_client_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+
+  {% if settings.ga4_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ settings.ga4_id }}');
+  </script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ nav_urls.video }}" class="brand">
+        <span class="brand-badge">▶</span>
+        <span class="brand-name">{{ settings.site_name }}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
+        <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
+        <a href="{{ nav_urls.instagram }}" class="nav-link {% if tool == 'instagram' %}active{% endif %}">{{ t.nav.instagram }}</a>
+        <a href="{{ nav_urls.twitter }}" class="nav-link {% if tool == 'twitter' %}active{% endif %}">{{ t.nav.twitter }}</a>
+        <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
+        <a href="{{ nav_urls.thumbnail }}" class="nav-link {% if tool == 'thumbnail' %}active{% endif %}">{{ t.nav.thumbnail }}</a>
+      </nav>
+
+      <div class="lang-dropdown">
+        <button type="button" class="lang-btn" id="langToggle" aria-expanded="false">
+          🌐 {{ languages[lang] }} ▾
+        </button>
+        <div class="lang-menu" id="langMenu" hidden>
+          {% for code, label in languages.items() %}
+          <a href="{{ lang_urls[code] }}" class="lang-item {% if code == lang %}active{% endif %}">{{ label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      {% if settings.adsense_client_id and settings.adsense_slot_footer %}
+      <div class="ad-slot ad-slot-wide">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="{{ settings.adsense_client_id }}"
+             data-ad-slot="{{ settings.adsense_slot_footer }}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+      {% endif %}
+
+      <div class="footer-links">
+        <a href="{{ nav_urls.video }}">{{ t.nav.video }}</a>
+        <a href="{{ nav_urls.tiktok }}">{{ t.nav.tiktok }}</a>
+        <a href="{{ nav_urls.instagram }}">{{ t.nav.instagram }}</a>
+        <a href="{{ nav_urls.twitter }}">{{ t.nav.twitter }}</a>
+        <a href="{{ nav_urls.mp3 }}">{{ t.nav.mp3 }}</a>
+        <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
+        <a href="/privacy">{{ t.footer.privacy }}</a>
+        <a href="/terms">{{ t.footer.terms }}</a>
+        <a href="/dmca">{{ t.footer.dmca }}</a>
+        <a href="/contact">{{ t.footer.contact }}</a>
+      </div>
+
+      <p class="footer-disclaimer">{{ t.ui.disclaimer_short }}</p>
+      <p class="footer-copy">© 2026 {{ settings.site_name }}. {{ t.footer.copyright }}</p>
+    </div>
+  </footer>
+</body>
+</html>

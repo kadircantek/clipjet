@@ -1,0 +1,120 @@
+{
+  "lang_name": "Türkçe",
+  "nav": {
+    "video": "Video",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "twitter": "X / Twitter",
+    "mp3": "MP3",
+    "thumbnail": "Kapak"
+  },
+  "tools": {
+    "video": {
+      "title": "ClipJet - Ücretsiz Online Sosyal Medya Video İndirici (HD MP4)",
+      "description": "En hızlı ücretsiz online video indirici! Herkese açık sosyal medya videolarını programsız, saniyeler içinde HD MP4 veya MP3 olarak indir.",
+      "h1": "Online Video İndirici",
+      "subtitle": "Herkese açık sosyal medya videolarını HD MP4 olarak anında indir — ücretsiz ve programsız.",
+      "placeholder": "Video bağlantısını buraya yapıştır...",
+      "cta": "İndir"
+    },
+    "tiktok": {
+      "title": "TikTok Video İndir - Filigransız HD TikTok İndirici (Ücretsiz)",
+      "description": "En hızlı filigransız TikTok video indirici! TikTok videolarını logosuz HD MP4 veya MP3 olarak iPhone, Android ve PC'ye ücretsiz indir.",
+      "h1": "TikTok Video İndir (Filigransız)",
+      "subtitle": "Herkese açık TikTok videolarını logosuz ve HD MP4 kalitesinde saniyeler içinde indir.",
+      "placeholder": "TikTok video bağlantısını buraya yapıştır...",
+      "cta": "TikTok İndir"
+    },
+    "instagram": {
+      "title": "Instagram Reels & Video İndir - Ücretsiz HD IG Video İndirici",
+      "description": "Herkese açık Instagram Reels ve videolarını programsız, ücretsiz ve HD MP4 olarak telefonuna veya bilgisayarına indir.",
+      "h1": "Instagram Reels & Video İndirici",
+      "subtitle": "Herkese açık Instagram Reels videolarını tek tıkla HD MP4 olarak kaydet.",
+      "placeholder": "Instagram Reels veya video linkini yapıştır...",
+      "cta": "Reels İndir"
+    },
+    "twitter": {
+      "title": "Twitter (X) Video İndir - Ücretsiz HD MP4 X Video İndirici",
+      "description": "Twitter (X) videolarını programsız ve ücretsiz olarak HD MP4 kalitesinde anında indir. Mobil ve PC uyumlu.",
+      "h1": "Twitter (X) Video İndirici",
+      "subtitle": "Herkese açık X / Twitter paylaşımlarındaki videoları HD MP4 olarak hemen indir.",
+      "placeholder": "X (Twitter) gönderi bağlantısını yapıştır...",
+      "cta": "Video İndir"
+    },
+    "mp3": {
+      "title": "ClipJet MP3 - Videodan Ücretsiz Ses İndirme Aracı",
+      "description": "Herkese açık videolardan yüksek kaliteli ses / MP3 dosyasını tarayıcıdan saniyeler içinde çıkar ve indir.",
+      "h1": "Videodan Ses İndir (MP3)",
+      "subtitle": "Video bağlantısından sadece ses dosyasını saniyeler içinde çıkar.",
+      "placeholder": "Sesini almak istediğin video linkini yapıştır...",
+      "cta": "Sesi Çıkar"
+    },
+    "thumbnail": {
+      "title": "ClipJet Kapak - HD Video Kapak Resmi İndirici",
+      "description": "Herkese açık video bağlantılarından yüksek çözünürlüklü HD kapak görselini tek tıkla indir.",
+      "h1": "HD Kapak Resmi İndirici",
+      "subtitle": "Videoların orijinal yüksek kaliteli kapak görsellerini tek tıkla kaydet.",
+      "placeholder": "Kapak görselini almak istediğin linki yapıştır...",
+      "cta": "Kapağı Getir"
+    }
+  },
+  "ui": {
+    "paste": "Yapıştır",
+    "loading": "Bağlantı analiz ediliyor...",
+    "download_another": "Başka Video İndir",
+    "disclaimer_short": "ClipJet, yalnızca herkese açık medyalar için bağımsız bir araçtır. Sadece kendi içeriğinizi veya izinli içerikleri indirin.",
+    "ad_label": "Reklam"
+  },
+  "highlights": [
+    {"icon": "⚡", "title": "Ultra Hızlı", "desc": "Bekleme sırası olmadan saniyeler içinde indirme bağlantısı."},
+    {"icon": "HD", "title": "Yüksek Kalite", "desc": "Tüm cihazlarda net HD MP4 video ve temiz ses desteği."},
+    {"icon": "∞", "title": "%100 Ücretsiz", "desc": "Üyelik yok, giriş yapma yok, uygulama kurma derdi yok."}
+  ],
+  "howto": {
+    "h2": "Online video nasıl indirilir?",
+    "intro": "ClipJet; Android, iPhone, Windows ve Mac tarayıcılarında ek program gerektirmeden çalışır. 3 kolay adımı izle:",
+    "steps": [
+      {"title": "Bağlantıyı kopyala", "desc": "Kaydetmek istediğin herkese açık videoda Paylaş → Bağlantıyı Kopyala seçeneğine dokun."},
+      {"title": "ClipJet'e yapıştır", "desc": "Sayfaya dön, Yapıştır butonuna bas ve İndir tuşuna tıkla."},
+      {"title": "Cihazına kaydet", "desc": "İstediğin HD MP4, Ses veya Kapak seçeneğine basıp anında indir."}
+    ]
+  },
+  "features": {
+    "h2": "Neden ClipJet?",
+    "items": [
+      {"title": "Program Gerektirmez", "desc": "Chrome, Safari, Firefox ve Edge üzerinden doğrudan çalışır."},
+      {"title": "Mobil & PC Uyumlu", "desc": "Zayıf mobil internette bile 1 saniyenin altında açılacak şekilde optimize edildi."},
+      {"title": "MP4 ve Ses Desteği", "desc": "İster tam HD video ister sadece ses dosyasını indir."},
+      {"title": "Hesap Girişi Yok", "desc": "Hiçbir zaman sosyal medya şifresi veya üyelik istemeyiz."},
+      {"title": "Gizlilik Odaklı", "desc": "Dosyalar sunucularımızda saklanmaz, doğrudan aktarılır."},
+      {"title": "Çoklu Dil Desteği", "desc": "Dünya genelindeki içerik üreticileri için çok dilli altyapı."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "iPhone (iOS) ve Android'de Video İndirme",
+    "mobile_text": "Telefonunda paylaş menüsünden herkese açık video linkini kopyala, Safari veya Chrome'da yukarıdaki kutuya yapıştır. İndirilen dosya doğrudan İndirilenler / Dosyalar klasörüne kaydedilir.",
+    "pc_h3": "Bilgisayarda (Windows / Mac) Video İndirme",
+    "pc_text": "Tarayıcının adres çubuğundan bağlantıyı kopyalayıp ClipJet'e yapıştır ve istediğin kaliteyi seç. Eklenti veya masaüstü programı kurmana gerek kalmaz."
+  },
+  "faq": {
+    "h2": "Sıkça Sorulan Sorular",
+    "items": [
+      {"q": "ClipJet tamamen ücretsiz mi?", "a": "Evet, ClipJet tamamen ücretsizdir ve herhangi bir üyelik gerektirmez."},
+      {"q": "Eklenti veya uygulama kurmam gerekiyor mu?", "a": "Hayır. Telefon veya bilgisayardaki herhangi bir tarayıcıdan anında kullanabilirsin."},
+      {"q": "Gizli hesaplardaki videolar indirilebilir mi?", "a": "Hayır. ClipJet yalnızca herkese açık bağlantıları destekler ve hesap gizliliğine saygı duyar."},
+      {"q": "İndirdiğim videolar nereye kaydedilir?", "a": "Tarayıcının varsayılan İndirilenler klasörüne (iPhone'da Dosyalar uygulamasına) kaydedilir."},
+      {"q": "ClipJet güvenli mi?", "a": "Evet. Giriş bilgisi istemeyiz ve indirdiğin dosyaları sunucularımızda depolamayız."}
+    ]
+  },
+  "errors": {
+    "invalid_url": "Lütfen geçerli bir herkese açık http/https video bağlantısı girin.",
+    "fetch_failed": "Bu bağlantıdan medya alınamadı. Paylaşımın herkese açık olduğundan emin olup tekrar deneyin."
+  },
+  "footer": {
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları",
+    "dmca": "DMCA / Telif",
+    "contact": "İletişim",
+    "copyright": "Tüm hakları saklıdır."
+  }
+}

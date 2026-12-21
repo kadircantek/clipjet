@@ -1,0 +1,118 @@
+{
+  "lang_name": "Português",
+  "nav": {
+    "video": "Vídeo",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "twitter": "X / Twitter",
+    "mp3": "MP3",
+    "thumbnail": "Capa"
+  },
+  "tools": {
+    "video": {
+      "title": "ClipJet - Baixar Vídeos Online Grátis em HD MP4",
+      "description": "Baixe vídeos públicos de redes sociais em HD MP4 ou MP3 grátis e rápido direto no navegador.",
+      "h1": "Baixar Vídeos Online",
+      "subtitle": "Salve vídeos públicos em HD MP4 grátis, rápido e sem instalar aplicativos.",
+      "placeholder": "Cole o link do vídeo aqui...",
+      "cta": "Baixar"
+    },
+    "tiktok": {
+      "title": "Baixar Vídeos do TikTok Sem Marca D'água Grátis HD",
+      "description": "Baixe vídeos públicos do TikTok sem marca d'água em HD MP4 grátis e rápido no celular ou PC.",
+      "h1": "Baixar TikTok Sem Marca D'água",
+      "subtitle": "Salve vídeos públicos do TikTok sem marca d'água em HD MP4 na hora.",
+      "placeholder": "Cole o link do TikTok aqui...",
+      "cta": "Baixar TikTok"
+    },
+    "instagram": {
+      "title": "Baixar Reels e Vídeos do Instagram Grátis HD",
+      "description": "Baixe Reels e vídeos públicos do Instagram em HD MP4 online sem instalar apps.",
+      "h1": "Baixar Instagram Reels e Vídeos",
+      "subtitle": "Salve Reels públicos do Instagram em qualidade HD MP4.",
+      "placeholder": "Cole o link do Instagram aqui...",
+      "cta": "Baixar Reels"
+    },
+    "twitter": {
+      "title": "Baixar Vídeos do Twitter (X) Grátis em HD MP4",
+      "description": "Baixe vídeos públicos do X (Twitter) em HD MP4 direto pelo navegador.",
+      "h1": "Baixar Vídeos do X (Twitter)",
+      "subtitle": "Salve vídeos públicos do X / Twitter em HD MP4 em segundos.",
+      "placeholder": "Cole o link do X (Twitter) aqui...",
+      "cta": "Baixar"
+    },
+    "mp3": {
+      "title": "ClipJet MP3 - Extrair Áudio de Vídeos Online Grátis",
+      "description": "Extraia áudio de vídeos públicos online em alta qualidade.",
+      "h1": "Converter Vídeo para Áudio (MP3)",
+      "subtitle": "Extraia apenas o áudio de links públicos em segundos.",
+      "placeholder": "Cole o link do vídeo para extrair o áudio...",
+      "cta": "Extrair Áudio"
+    },
+    "thumbnail": {
+      "title": "ClipJet Capa - Baixar Thumbnail HD de Vídeos",
+      "description": "Salve a imagem de capa em alta resolução de vídeos públicos com um clique.",
+      "h1": "Baixar Capa HD",
+      "subtitle": "Salve miniaturas em alta resolução com um clique.",
+      "placeholder": "Cole o link do vídeo aqui...",
+      "cta": "Obter Capa"
+    }
+  },
+  "ui": {
+    "paste": "Colar",
+    "loading": "Analisando link...",
+    "download_another": "Baixar outro vídeo",
+    "disclaimer_short": "ClipJet é uma ferramenta independente para mídia pública. Baixe apenas conteúdo próprio ou autorizado.",
+    "ad_label": "Anúncio"
+  },
+  "highlights": [
+    {"icon": "⚡", "title": "Ultra Rápido", "desc": "Download direto sem filas de espera."},
+    {"icon": "HD", "title": "Alta Qualidade", "desc": "Salve MP4 em HD e áudio limpo."},
+    {"icon": "∞", "title": "100% Grátis", "desc": "Sem cadastro e sem instalar apps."}
+  ],
+  "howto": {
+    "h2": "Como baixar vídeos online?",
+    "intro": "O ClipJet funciona no Android, iPhone, Windows e Mac em 3 passos simples:",
+    "steps": [
+      {"title": "Copie o link", "desc": "Abra o vídeo público e toque em Compartilhar → Copiar link."},
+      {"title": "Cole no ClipJet", "desc": "Toque em Colar e clique em Baixar."},
+      {"title": "Salve no dispositivo", "desc": "Escolha HD MP4 ou Áudio e salve na hora."}
+    ]
+  },
+  "features": {
+    "h2": "Por que usar o ClipJet?",
+    "items": [
+      {"title": "Sem Aplicativos", "desc": "Funciona direto no Chrome, Safari e Firefox."},
+      {"title": "Celular e PC", "desc": "Carregamento instantâneo em qualquer conexão."},
+      {"title": "MP4 e Áudio", "desc": "Baixe vídeo completo ou apenas o áudio."},
+      {"title": "Sem Login", "desc": "Nunca pedimos sua senha ou conta."},
+      {"title": "Privacidade", "desc": "Não guardamos seus arquivos nos servidores."},
+      {"title": "Multilíngue", "desc": "Disponível em vários idiomas."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "Baixar no iPhone e Android",
+    "mobile_text": "Copie o link do vídeo público no celular e cole no campo acima pelo Safari ou Chrome.",
+    "pc_h3": "Baixar no Windows e Mac",
+    "pc_text": "Copie o link da barra do navegador, cole no ClipJet e escolha o formato desejado."
+  },
+  "faq": {
+    "h2": "Perguntas Frequentes",
+    "items": [
+      {"q": "O ClipJet é gratuito?", "a": "Sim, 100% gratuito e sem cadastro."},
+      {"q": "Funciona em contas privadas?", "a": "Não, apenas links públicos são suportados."},
+      {"q": "Onde os arquivos são salvos?", "a": "Na pasta Downloads padrão do seu navegador."}
+    ]
+  },
+  "errors": {
+    "invalid_url": "Insira uma URL pública válida (http/https).",
+    "fetch_failed": "Não foi possível obter a mídia. Verifique se o link é público."
+  },
+  "footer": {
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "dmca": "DMCA",
+    "contact": "Contato",
+    "copyright": "Todos os direitos reservados."
+  }
+}

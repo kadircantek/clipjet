@@ -1,0 +1,118 @@
+{
+  "lang_name": "Bahasa Indonesia",
+  "nav": {
+    "video": "Video",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "twitter": "X / Twitter",
+    "mp3": "MP3",
+    "thumbnail": "Thumbnail"
+  },
+  "tools": {
+    "video": {
+      "title": "ClipJet - Download Video Sosial Media Online Gratis HD MP4",
+      "description": "Download video publik sosial media dalam format HD MP4 atau MP3 gratis, cepat, dan tanpa aplikasi.",
+      "h1": "Download Video Online",
+      "subtitle": "Simpan video publik dalam kualitas HD MP4 — cepat, gratis, tanpa aplikasi.",
+      "placeholder": "Tempel tautan video publik di sini...",
+      "cta": "Unduh"
+    },
+    "tiktok": {
+      "title": "Download Video TikTok Tanpa Watermark Gratis HD MP4",
+      "description": "Download video publik TikTok tanpa watermark dalam kualitas HD MP4 gratis di HP dan PC.",
+      "h1": "Download TikTok Tanpa Watermark",
+      "subtitle": "Simpan video publik TikTok tanpa watermark dalam kualitas HD MP4 secara instan.",
+      "placeholder": "Tempel tautan TikTok di sini...",
+      "cta": "Unduh TikTok"
+    },
+    "instagram": {
+      "title": "Download Reels & Video Instagram Gratis HD MP4",
+      "description": "Simpan Reels dan video publik Instagram dalam HD MP4 gratis tanpa aplikasi.",
+      "h1": "Download Instagram Reels & Video",
+      "subtitle": "Unduh Reels publik Instagram kualitas HD MP4 dengan satu klik.",
+      "placeholder": "Tempel tautan Instagram di sini...",
+      "cta": "Unduh Reels"
+    },
+    "twitter": {
+      "title": "Download Video Twitter (X) Gratis HD MP4",
+      "description": "Download video publik X (Twitter) dalam format HD MP4 langsung dari browser.",
+      "h1": "Download Video X (Twitter)",
+      "subtitle": "Simpan video publik X / Twitter kualitas HD MP4 dalam hitungan detik.",
+      "placeholder": "Tempel tautan X (Twitter) di sini...",
+      "cta": "Unduh"
+    },
+    "mp3": {
+      "title": "ClipJet MP3 - Ekstrak Audio dari Video Online Gratis",
+      "description": "Ubah dan unduh audio dari tautan video publik secara gratis di HP dan PC.",
+      "h1": "Video ke Audio (MP3)",
+      "subtitle": "Ekstrak audio jernih dari tautan video publik dalam hitungan detik.",
+      "placeholder": "Tempel tautan video untuk ambil audio...",
+      "cta": "Ambil Audio"
+    },
+    "thumbnail": {
+      "title": "ClipJet Thumbnail - Unduh Gambar Sampul Video HD",
+      "description": "Unduh gambar thumbnail HD dari tautan video publik dengan satu klik.",
+      "h1": "Unduh Thumbnail HD",
+      "subtitle": "Simpan gambar sampul video kualitas tinggi secara instan.",
+      "placeholder": "Tempel tautan video di sini...",
+      "cta": "Ambil Sampul"
+    }
+  },
+  "ui": {
+    "paste": "Tempel",
+    "loading": "Menganalisis tautan...",
+    "download_another": "Unduh Video Lain",
+    "disclaimer_short": "ClipJet adalah alat independen untuk media publik. Hanya unduh konten milik Anda atau yang memiliki izin.",
+    "ad_label": "Iklan"
+  },
+  "highlights": [
+    {"icon": "⚡", "title": "Super Cepat", "desc": "Unduh langsung tanpa antrean."},
+    {"icon": "HD", "title": "Kualitas HD", "desc": "Simpan video MP4 jernih dan audio tajam."},
+    {"icon": "∞", "title": "100% Gratis", "desc": "Tanpa daftar dan tanpa instal aplikasi."}
+  ],
+  "howto": {
+    "h2": "Cara download video online?",
+    "intro": "ClipJet berjalan langsung di browser Android, iPhone, Windows, dan Mac:",
+    "steps": [
+      {"title": "Salin tautan", "desc": "Buka video publik lalu pilih Bagikan → Salin Tautan."},
+      {"title": "Tempel di ClipJet", "desc": "Klik tombol Tempel lalu tekan Unduh."},
+      {"title": "Simpan ke perangkat", "desc": "Pilih format HD MP4 atau Audio dan simpan."}
+    ]
+  },
+  "features": {
+    "h2": "Kenapa memilih ClipJet?",
+    "items": [
+      {"title": "Tanpa Aplikasi", "desc": "Langsung jalan di Chrome, Safari, dan Firefox."},
+      {"title": "HP & Komputer", "desc": "Ringan dan cepat di semua jaringan internet."},
+      {"title": "MP4 & Audio", "desc": "Unduh video lengkap atau audionya saja."},
+      {"title": "Tanpa Login", "desc": "Tidak pernah meminta kata sandi akun Anda."},
+      {"title": "Privasi Aman", "desc": "File tidak disimpan di server kami."},
+      {"title": "Multi Bahasa", "desc": "Tersedia dalam berbagai bahasa."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "Download di iPhone & Android",
+    "mobile_text": "Salin tautan video publik di HP Anda lalu tempel pada kolom di atas menggunakan Safari atau Chrome.",
+    "pc_h3": "Download di Windows & Mac",
+    "pc_text": "Salin URL dari browser komputer Anda, tempel di ClipJet, lalu pilih kualitas yang diinginkan."
+  },
+  "faq": {
+    "h2": "Pertanyaan Umum",
+    "items": [
+      {"q": "Apakah ClipJet gratis?", "a": "Ya, 100% gratis tanpa perlu mendaftar."},
+      {"q": "Bisa mengunduh dari akun privat?", "a": "Tidak, hanya tautan publik yang didukung."},
+      {"q": "Di mana file disimpan?", "a": "Di folder Unduhan (Downloads) default browser Anda."}
+    ]
+  },
+  "errors": {
+    "invalid_url": "Masukkan URL video publik http/https yang valid.",
+    "fetch_failed": "Gagal mengambil media. Pastikan tautan bersifat publik."
+  },
+  "footer": {
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "dmca": "DMCA",
+    "contact": "Kontak",
+    "copyright": "Hak cipta dilindungi."
+  }
+}

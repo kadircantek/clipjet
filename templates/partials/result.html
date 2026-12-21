@@ -1,0 +1,28 @@
+<div class="result-card" data-result-loaded="true">
+  <div class="result-top">
+    {% if media.thumbnail %}
+    <img src="{{ media.thumbnail }}" alt="{{ media.title }}" class="result-thumb" loading="lazy" />
+    {% endif %}
+    <div class="result-meta">
+      <div class="result-badges">
+        <span class="badge-platform">{{ media.platform }}</span>
+        {% if media.duration %}<span class="badge-duration">⏱ {{ media.duration }}</span>{% endif %}
+      </div>
+      <h2 class="result-title">{{ media.title }}</h2>
+      {% if media.uploader %}<p class="result-author">@{{ media.uploader }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="result-actions">
+    {% for opt in media.options %}
+    <a href="{{ opt.href }}" class="dl-btn dl-btn-{{ opt.kind }}" download>
+      <span>⬇ {{ opt.label }}</span>
+      {% if opt.size %}<span class="dl-size">{{ opt.size }}</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+
+  <button type="button" class="btn-reset" onclick="resetClipJet()">
+    ↺ {{ t.ui.download_another }}
+  </button>
+</div>

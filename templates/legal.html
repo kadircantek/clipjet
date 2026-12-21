@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ legal_type | upper }} - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container legal-box">
+    {% if legal_type == "privacy" %}
+      <h1>Privacy Policy</h1>
+      <p>{{ settings.site_name }} respects your privacy. We do not require user accounts, do not collect social media credentials, and do not store downloaded media files on our servers.</p>
+      <p>Standard analytics and advertising partners (such as Google AdSense / Google Analytics) may use cookies to serve relevant ads and measure traffic. You may manage cookie preferences in your browser settings.</p>
+    {% elif legal_type == "terms" %}
+      <h1>Terms of Service</h1>
+      <p>{{ settings.site_name }} is a free technical tool intended solely for downloading publicly accessible media that you own or have permission to save for personal use.</p>
+      <p>Users are solely responsible for respecting copyright laws and the terms of third-party platforms. Automated abuse or attempts to access private/restricted content are strictly prohibited.</p>
+    {% elif legal_type == "dmca" %}
+      <h1>DMCA &amp; Copyright Policy</h1>
+      <p>{{ settings.site_name }} does not host, archive, or store any video or audio files on its servers. All media is streamed directly from publicly accessible third-party URLs requested by users.</p>
+      <p>If you are a copyright holder and wish to report misuse or request domain-level blocking, please contact us at <strong>{{ settings.contact_email }}</strong> with the relevant URLs and proof of ownership.</p>
+    {% else %}
+      <h1>Contact Us</h1>
+      <p>Have a question, bug report, or copyright inquiry? Reach our team via email:</p>
+      <p><strong>Email:</strong> {{ settings.contact_email }}</p>
+    {% endif %}
+    <p><a href="/" class="btn-back">← Back to {{ settings.site_name }}</a></p>
+  </div>
+</section>
+{% endblock %}

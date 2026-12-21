@@ -1,0 +1,54 @@
+{
+  "lang_name": "Français",
+  "nav": {"video": "Vidéo", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "Miniature"},
+  "tools": {
+    "video": {"title": "ClipJet - Téléchargeur de Vidéos en Ligne Gratuit HD MP4", "description": "Téléchargez des vidéos publiques en HD MP4 ou MP3 gratuitement et sans application.", "h1": "Téléchargeur de Vidéos en Ligne", "subtitle": "Enregistrez des vidéos publiques en HD MP4 gratuitement et sans logiciel.", "placeholder": "Collez un lien vidéo ici...", "cta": "Télécharger"},
+    "tiktok": {"title": "Télécharger Vidéo TikTok Sans Filigrane Gratuit HD", "description": "Téléchargez des vidéos TikTok publiques sans filigrane en HD MP4 gratuitement sur mobile et PC.", "h1": "Télécharger TikTok Sans Filigrane", "subtitle": "Enregistrez des vidéos TikTok publiques sans logo en HD MP4.", "placeholder": "Collez un lien TikTok ici...", "cta": "Télécharger TikTok"},
+    "instagram": {"title": "Télécharger Reels et Vidéos Instagram Gratuit HD", "description": "Enregistrez des Reels et vidéos Instagram publiques en HD MP4 gratuitement.", "h1": "Télécharger Instagram Reels & Vidéos", "subtitle": "Sauvegardez les Reels publics en haute définition MP4.", "placeholder": "Collez un lien Instagram ici...", "cta": "Télécharger Reels"},
+    "twitter": {"title": "Télécharger Vidéo Twitter (X) Gratuit en HD MP4", "description": "Téléchargez des vidéos publiques X (Twitter) en HD MP4 depuis votre navigateur.", "h1": "Télécharger Vidéos X (Twitter)", "subtitle": "Enregistrez les vidéos publiques de X / Twitter en HD MP4.", "placeholder": "Collez un lien X (Twitter) ici...", "cta": "Télécharger"},
+    "mp3": {"title": "ClipJet MP3 - Extraire l'Audio d'une Vidéo en Ligne", "description": "Extrayez gratuitement la piste audio des vidéos publiques en haute qualité.", "h1": "Convertir Vidéo en Audio (MP3)", "subtitle": "Extrayez un son clair depuis vos liens vidéo en quelques secondes.", "placeholder": "Collez un lien vidéo pour l'audio...", "cta": "Extraire Audio"},
+    "thumbnail": {"title": "ClipJet Miniature - Télécharger Image de Couverture HD", "description": "Téléchargez la miniature HD d'une vidéo publique en un clic.", "h1": "Télécharger Miniature HD", "subtitle": "Sauvegardez l'image de couverture en haute résolution.", "placeholder": "Collez un lien vidéo ici...", "cta": "Obtenir l'image"}
+  },
+  "ui": {"paste": "Coller", "loading": "Analyse du lien...", "download_another": "Télécharger une autre vidéo", "disclaimer_short": "ClipJet est un outil indépendant dédié aux médias publics.", "ad_label": "Publicité"},
+  "highlights": [
+    {"icon": "⚡", "title": "Ultra Rapide", "desc": "Téléchargement direct sans file d'attente."},
+    {"icon": "HD", "title": "Haute Qualité", "desc": "Vidéo MP4 HD et audio clair sur tous les appareils."},
+    {"icon": "∞", "title": "100% Gratuit", "desc": "Sans inscription ni application."}
+  ],
+  "howto": {
+    "h2": "Comment télécharger une vidéo en ligne ?",
+    "intro": "ClipJet fonctionne directement dans votre navigateur sur iPhone, Android, Windows et Mac :",
+    "steps": [
+      {"title": "Copiez le lien", "desc": "Ouvrez la vidéo publique et cliquez sur Partager → Copier le lien."},
+      {"title": "Collez dans ClipJet", "desc": "Cliquez sur Coller puis sur Télécharger."},
+      {"title": "Enregistrez", "desc": "Choisissez HD MP4 ou Audio et sauvegardez."}
+    ]
+  },
+  "features": {
+    "h2": "Pourquoi choisir ClipJet ?",
+    "items": [
+      {"title": "Sans Application", "desc": "Fonctionne dans Chrome, Safari et Firefox."},
+      {"title": "Mobile et PC", "desc": "Chargement instantané même en 4G."},
+      {"title": "MP4 & Audio", "desc": "Téléchargez la vidéo ou uniquement le son."},
+      {"title": "Sans Compte", "desc": "Aucun mot de passe demandé."},
+      {"title": "Confidentialité", "desc": "Aucun fichier n'est stocké sur nos serveurs."},
+      {"title": "Multilingue", "desc": "Disponible en plusieurs langues."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "Télécharger sur iPhone & Android",
+    "mobile_text": "Copiez le lien public sur votre téléphone et collez-le ci-dessus dans Safari ou Chrome.",
+    "pc_h3": "Télécharger sur Windows & Mac",
+    "pc_text": "Copiez l'URL du navigateur, collez-la dans ClipJet et choisissez le format."
+  },
+  "faq": {
+    "h2": "Questions Fréquentes",
+    "items": [
+      {"q": "ClipJet est-il gratuit ?", "a": "Oui, 100% gratuit et sans inscription."},
+      {"q": "Fonctionne-t-il pour les comptes privés ?", "a": "Non, seuls les liens publics sont pris en charge."},
+      {"q": "Où sont enregistrés les fichiers ?", "a": "Dans le dossier Téléchargements de votre navigateur."}
+    ]
+  },
+  "errors": {"invalid_url": "Veuillez saisir une URL publique http/https valide.", "fetch_failed": "Impossible de récupérer la vidéo. Vérifiez que le lien est public."},
+  "footer": {"privacy": "Confidentialité", "terms": "Conditions", "dmca": "DMCA", "contact": "Contact", "copyright": "Tous droits réservés."}
+}

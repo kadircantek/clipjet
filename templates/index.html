@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>{{ t.tools[tool].h1 }}</h1>
+    <p class="hero-sub">{{ t.tools[tool].subtitle }}</p>
+
+    <form id="download-form"
+          class="dl-form"
+          hx-post="/api/fetch"
+          hx-target="#result-area"
+          hx-swap="innerHTML"
+          hx-indicator="#loading-bar">
+      <input type="hidden" name="mode" value="{{ tool }}" />
+      <input type="hidden" name="lang" value="{{ lang }}" />
+      <div class="input-group">
+        <input id="media-url"
+               name="url"
+               type="url"
+               required
+               autocomplete="off"
+               placeholder="{{ t.tools[tool].placeholder }}"
+               aria-label="{{ t.tools[tool].placeholder }}" />
+        <button type="button" id="paste-btn" class="btn-paste">{{ t.ui.paste }}</button>
+        <button type="submit" class="btn-submit">{{ t.tools[tool].cta }}</button>
+      </div>
+    </form>
+
+    <div id="loading-bar" class="htmx-indicator loading-box">
+      <span class="spinner"></span>
+      <span>{{ t.ui.loading }}</span>
+    </div>
+
+    <div id="result-area" class="result-area"></div>
+
+    <!-- Hero Ad Slot (En yüksek tıklama alan konum) -->
+    <div class="ad-slot ad-slot-hero">
+      {% if settings.adsense_client_id and settings.adsense_slot_hero %}
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ settings.adsense_client_id }}"
+           data-ad-slot="{{ settings.adsense_slot_hero }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      {% else %}
+      <div class="ad-placeholder">
+        <span>{{ t.ui.ad_label }} • 728×90 / Responsive AdSense Slot (.env)</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div id="seo-content" class="seo-content">
+  <!-- 3 Value Props -->
+  <section class="section">
+    <div class="container grid-3">
+      {% for h in t.highlights %}
+      <div class="highlight-card">
+        <div class="highlight-icon">{{ h.icon }}</div>
+        <h3>{{ h.title }}</h3>
+        <p>{{ h.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- How-To 3 Steps -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">{{ t.howto.h2 }}</h2>
+      <p class="section-intro">{{ t.howto.intro }}</p>
+      <div class="grid-3">
+        {% for step in t.howto.steps %}
+        <div class="step-card">
+          <div class="step-num">{{ loop.index }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Card Features Grid -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{{ t.features.h2 }}</h2>
+      <div class="grid-3">
+        {% for feat in t.features["items"] %}
+        <div class="feature-card">
+          <h3>{{ feat.title }}</h3>
+          <p>{{ feat.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- In-Content Ad Slot -->
+      <div class="ad-slot ad-slot-wide">
+        {% if settings.adsense_client_id and settings.adsense_slot_incontent %}
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="{{ settings.adsense_client_id }}"
+             data-ad-slot="{{ settings.adsense_slot_incontent }}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        {% else %}
+        <div class="ad-placeholder">
+          <span>{{ t.ui.ad_label }} • In-Content Responsive AdSense Slot (.env)</span>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile & PC Guides -->
+  <section class="section section-alt">
+    <div class="container grid-2">
+      <div class="guide-card">
+        <h3>📱 {{ t.guides.mobile_h3 }}</h3>
+        <p>{{ t.guides.mobile_text }}</p>
+      </div>
+      <div class="guide-card">
+        <h3>💻 {{ t.guides.pc_h3 }}</h3>
+        <p>{{ t.guides.pc_text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="section">
+    <div class="container faq-wrap">
+      <h2 class="section-title">{{ t.faq.h2 }}</h2>
+      <div class="faq-list">
+        {% for item in t.faq["items"] %}
+        <details class="faq-item">
+          <summary><h4>{{ item.q }}</h4></summary>
+          <p>{{ item.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
