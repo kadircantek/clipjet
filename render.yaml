@@ -10,4 +10,6 @@ services:
       - key: BASE_URL
         value: https://clipjet-ix0n.onrender.com
       - key: CONTACT_EMAIL
-        value: contact@clipjet.example
+        value: contact@bilwin.inc
+      - key: GA4_ID
+        value: G-0RNXJ8XW4T

@@ -18,7 +18,7 @@ class Settings:
     adsense_slot_hero: str = os.getenv("ADSENSE_SLOT_HERO", "")
     adsense_slot_incontent: str = os.getenv("ADSENSE_SLOT_INCONTENT", "")
     adsense_slot_footer: str = os.getenv("ADSENSE_SLOT_FOOTER", "")
-    ga4_id: str = os.getenv("GA4_ID", "")
+    ga4_id: str = os.getenv("GA4_ID", "G-0RNXJ8XW4T")
     gtm_id: str = os.getenv("GTM_ID", "")
     clarity_id: str = os.getenv("CLARITY_ID", "")
     stats_key: str = os.getenv("STATS_KEY", "bilwin2026")
