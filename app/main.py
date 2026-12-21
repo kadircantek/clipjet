@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response, Streami
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.analytics import analytics
 from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
 from app.guides import GUIDES, get_guide
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
@@ -19,6 +20,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 app = FastAPI(title=settings.site_name, docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+
+@app.middleware("http")
+async def track_visits_middleware(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if (
+        request.method == "GET"
+        and response.status_code == 200
+        and not path.startswith(("/static/", "/api/", "/admin/", "/health", "/robots.txt", "/sitemap.xml", "/llms.txt", "/google"))
+    ):
+        analytics.record_pageview(
+            path=path,
+            referer=request.headers.get("referer", ""),
+            ua=request.headers.get("user-agent", ""),
+        )
+    return response
 
 
 def _base_context(request: Request, lang: str, tool: str = "video") -> dict[str, Any]:
@@ -62,6 +80,9 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
         "safe_zone": "safe_zone.html",
         "fonts": "fonts.html",
         "char_counter": "char_counter.html",
+        "image_resizer": "image_resizer.html",
+        "wa_qr": "wa_qr.html",
+        "srt_fixer": "srt_fixer.html",
     }
     tpl_name = template_map.get(tool, "index.html")
     return templates.TemplateResponse(request, tpl_name, ctx)
@@ -181,6 +202,17 @@ async def sitemap_xml() -> Response:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok", "app": settings.site_name}
+
+
+@app.get("/admin/stats", response_class=HTMLResponse)
+async def admin_stats(request: Request, key: str = "") -> HTMLResponse:
+    if not key or key != settings.stats_key:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    ctx = _base_context(request, "tr", "video")
+    ctx["stats"] = analytics.snapshot()
+    ctx["hreflangs"] = []
+    ctx["canonical_url"] = f"{settings.base_url}/admin/stats"
+    return templates.TemplateResponse(request, "stats.html", ctx)
 
 
 # --- SEO Guides / Rehberler (TR & EN) ---
@@ -329,6 +361,7 @@ async def api_fetch(
     lang: str = Form("en"),
 ) -> HTMLResponse:
     t = get_translations(lang)
+    analytics.record_fetch(mode)
     if mode == "transcript":
         try:
             tr_data = await extract_transcript(url, lang)
@@ -371,6 +404,7 @@ async def api_download(token: str) -> StreamingResponse:
     item = get_download_token(token)
     if not item:
         raise HTTPException(status_code=404, detail="Download link expired. Please fetch again.")
+    analytics.record_download()
 
     safe_ascii_name = item.filename.encode("ascii", "ignore").decode("ascii") or "clipjet_media.mp4"
 

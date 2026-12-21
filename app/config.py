@@ -20,6 +20,8 @@ class Settings:
     adsense_slot_footer: str = os.getenv("ADSENSE_SLOT_FOOTER", "")
     ga4_id: str = os.getenv("GA4_ID", "")
     gtm_id: str = os.getenv("GTM_ID", "")
+    clarity_id: str = os.getenv("CLARITY_ID", "")
+    stats_key: str = os.getenv("STATS_KEY", "bilwin2026")
     default_lang: str = "en"
 
 
@@ -113,6 +115,9 @@ TOOLS: dict[str, dict[str, str]] = {
     "safe_zone": {"slug": "safe-zone", "icon": "📱", "badge": "TikTok/Reels"},
     "fonts": {"slug": "fonts", "icon": "✨", "badge": "Bio & Text"},
     "char_counter": {"slug": "char-counter", "icon": "🔢", "badge": "Limits"},
+    "image_resizer": {"slug": "image-resizer", "icon": "🖼️", "badge": "<2MB / HD"},
+    "wa_qr": {"slug": "wa-qr", "icon": "📲", "badge": "wa.me & QR"},
+    "srt_fixer": {"slug": "srt-fixer", "icon": "⏱️", "badge": "Sync .SRT"},
 }
 
 SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}

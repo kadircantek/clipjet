@@ -98,6 +98,66 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
             "cta": "Say",
         },
     },
+    "image_resizer": {
+        "en": {
+            "nav": "Image Resizer",
+            "title": "YouTube Thumbnail Compressor (<2MB) & Social Image Resizer | ClipJet",
+            "description": "Resize and compress images for YouTube Thumbnails (1280x720 under 2MB), Instagram Reels (1080x1920), and WebP/JPG 100% free in your browser.",
+            "h1": "Social Image Resizer & <2MB Compressor",
+            "subtitle": "Resize for YouTube, Instagram, or TikTok and compress under 2MB — 100% private in your browser.",
+            "placeholder": "",
+            "cta": "Compress",
+        },
+        "tr": {
+            "nav": "Görsel Boyutla",
+            "title": "YouTube 2 MB Altı Kapak & Sosyal Medya Görsel Sıkıştırıcı | ClipJet",
+            "description": "YouTube kapaklarını 1280x720 ve 2 MB altına düşür, Instagram Story/Post boyutuna kırp ve JPG/WebP sıkıştır — %100 tarayıcıda ücretsiz.",
+            "h1": "Sosyal Medya Görsel Boyutlandırıcı & Sıkıştırıcı",
+            "subtitle": "YouTube (<2 MB), Instagram Story/Post veya WebP/JPG sıkıştırma — dosyan sunucuya yüklenmez.",
+            "placeholder": "",
+            "cta": "Sıkıştır",
+        },
+    },
+    "wa_qr": {
+        "en": {
+            "nav": "WhatsApp & QR",
+            "title": "WhatsApp Direct Link (wa.me) & Free QR Code Generator | ClipJet",
+            "description": "Create clickable WhatsApp direct message links (wa.me) for Instagram/TikTok bios and download crisp QR codes in PNG format for free.",
+            "h1": "WhatsApp Link (wa.me) & QR Code Generator",
+            "subtitle": "Generate instant WhatsApp chat links with pre-filled messages and downloadable QR codes for your bio or business.",
+            "placeholder": "",
+            "cta": "Generate",
+        },
+        "tr": {
+            "nav": "WhatsApp & QR",
+            "title": "WhatsApp Hazır Mesaj Linki (wa.me) & Ücretsiz QR Kod Üretici | ClipJet",
+            "description": "Instagram ve TikTok biyografin için WhatsApp hazır mesajlı sipariş/iletişim linki (wa.me) ve indirilebilir QR kod oluştur.",
+            "h1": "WhatsApp Linki (wa.me) & QR Kod Üretici",
+            "subtitle": "Numaranı ve karşılama mesajını yaz — biyografin veya işletmen için anında WhatsApp linki ve QR kod üret.",
+            "placeholder": "",
+            "cta": "Oluştur",
+        },
+    },
+    "srt_fixer": {
+        "en": {
+            "nav": "SRT Sync",
+            "title": "Free Online SRT Subtitle Time Shifter & Sync Fixer | ClipJet",
+            "description": "Fix out-of-sync .SRT subtitle files online in seconds. Shift timestamps forward or backward (+/- seconds) 100% free in your browser.",
+            "h1": "SRT Subtitle Time Shifter & Sync Fixer",
+            "subtitle": "Upload or paste your .SRT file, shift timing by +/- seconds, and download the synced subtitle instantly.",
+            "placeholder": "",
+            "cta": "Shift SRT",
+        },
+        "tr": {
+            "nav": "SRT Senkron",
+            "title": "Ücretsiz Online SRT Altyazı Zaman Kaydırıcı & Senkron Düzeltici | ClipJet",
+            "description": "Önden veya geriden gelen .SRT altyazı dosyalarını saniyeler içinde +/- saniye kaydırarak senkronize et — %100 tarayıcıda ücretsiz.",
+            "h1": "SRT Altyazı Zaman Kaydırıcı & Senkron Düzeltici",
+            "subtitle": ".SRT dosyanı seç veya yapıştır, +/- saniye kaydır ve düzelmiş altyazıyı anında indir.",
+            "placeholder": "",
+            "cta": "Kaydır",
+        },
+    },
 }
 
 _PLATFORM_TEMPLATES: dict[str, dict[str, str]] = {

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.image_resizer.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.image_resizer.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <label class="sz-upload-btn">
+        📁 {% if lang == 'tr' %}Görsel Seç (JPG / PNG / WebP){% else %}Select Image (JPG / PNG / WebP){% endif %}
+        <input type="file" id="ir-file" accept="image/*" hidden />
+      </label>
+
+      <div class="ir-controls" style="margin-top: 16px;">
+        <div>
+          <label class="creator-label" for="ir-preset">{% if lang == 'tr' %}Hazır Boyut:{% else %}Preset Size:{% endif %}</label>
+          <select id="ir-preset" class="tool-text-input">
+            <option value="orig">{% if lang == 'tr' %}Orijinal Boyut (Sadece Sıkıştır){% else %}Original Size (Compress Only){% endif %}</option>
+            <option value="1280x720">YouTube Thumbnail (1280×720)</option>
+            <option value="1080x1920">TikTok / Reels / Shorts (1080×1920)</option>
+            <option value="1080x1350">Instagram Portrait Post (1080×1350)</option>
+            <option value="1080x1080">Instagram Square (1080×1080)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="creator-label" for="ir-format">{% if lang == 'tr' %}Çıktı Formatı:{% else %}Output Format:{% endif %}</label>
+          <select id="ir-format" class="tool-text-input">
+            <option value="image/jpeg">JPG (En Küçük Boyut / YouTube &lt;2MB)</option>
+            <option value="image/webp">WebP (Modern Web)</option>
+            <option value="image/png">PNG (Kayıpsız)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label class="creator-label" for="ir-quality">{% if lang == 'tr' %}Kalite:{% else %}Quality:{% endif %} <strong id="ir-q-val">82%</strong></label>
+        <input type="range" id="ir-quality" min="30" max="100" value="82" style="width:100%; margin-top:6px;" />
+      </div>
+
+      <div id="ir-output" class="ir-output" hidden>
+        <div class="stats-bar" style="margin-top: 14px;">
+          <span class="stat-pill" id="ir-orig-size"></span>
+          <span class="stat-pill stat-er" id="ir-new-size"></span>
+          <span class="stat-pill" id="ir-dims"></span>
+        </div>
+        <img id="ir-preview" class="ir-preview" alt="Resized preview" />
+        <a id="ir-download" class="dl-btn dl-btn-primary" style="margin-top:12px; justify-content:center;" download="clipjet_resized.jpg">
+          ⬇ {% if lang == 'tr' %}Hazır Görseli İndir{% else %}Download Optimized Image{% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

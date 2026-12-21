@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.srt_fixer.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.srt_fixer.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <div class="play-header">
+        <label class="sz-upload-btn">
+          📁 {% if lang == 'tr' %}.SRT Dosyası Yükle{% else %}Upload .SRT File{% endif %}
+          <input type="file" id="srt-file" accept=".srt,.txt" hidden />
+        </label>
+        <div class="srt-shift-group">
+          <label class="creator-label" for="srt-offset">{% if lang == 'tr' %}Kaydırma (saniye):{% else %}Shift (seconds):{% endif %}</label>
+          <input id="srt-offset" type="number" step="0.1" value="1.5" class="tool-text-input" style="width:120px; margin-top:0;" />
+          <button type="button" id="srt-apply-btn" class="btn-play-all">⚡ {% if lang == 'tr' %}Uygula{% else %}Apply Shift{% endif %}</button>
+        </div>
+      </div>
+
+      <textarea id="srt-input" class="transcript-area" rows="8" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Merhaba dünya!"></textarea>
+
+      <div id="srt-out-wrap" hidden style="margin-top: 16px;">
+        <div class="creator-row">
+          <span class="creator-label">✅ {% if lang == 'tr' %}Senkronize Edilmiş .SRT:{% else %}Synced .SRT Output:{% endif %}</span>
+          <button type="button" class="btn-mini-copy" data-copy-target="srt-output">{% if lang == 'tr' %}Kopyala{% else %}Copy{% endif %}</button>
+        </div>
+        <textarea id="srt-output" class="transcript-area" rows="8" readonly></textarea>
+        <button type="button" class="dl-btn dl-btn-primary" style="width:100%; justify-content:center; margin-top:10px; border:none; cursor:pointer;" onclick="downloadTextFile('srt-output', 'clipjet_synced.srt')">
+          ⬇ {% if lang == 'tr' %}Düzeltilmiş .SRT İndir{% else %}Download Synced .SRT{% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

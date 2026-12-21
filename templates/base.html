@@ -113,6 +113,12 @@
     gtag('config', '{{ settings.ga4_id }}');
   </script>
   {% endif %}
+
+  {% if settings.clarity_id %}
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","{{ settings.clarity_id }}");
+  </script>
+  {% endif %}
 </head>
 <body>
   <header class="site-header">
@@ -178,6 +184,9 @@
         <a href="{{ nav_urls.safe_zone }}">{{ t.nav.safe_zone }}</a>
         <a href="{{ nav_urls.fonts }}">{{ t.nav.fonts }}</a>
         <a href="{{ nav_urls.char_counter }}">{{ t.nav.char_counter }}</a>
+        <a href="{{ nav_urls.image_resizer }}">{{ t.nav.image_resizer }}</a>
+        <a href="{{ nav_urls.wa_qr }}">{{ t.nav.wa_qr }}</a>
+        <a href="{{ nav_urls.srt_fixer }}">{{ t.nav.srt_fixer }}</a>
       </div>
       <div class="footer-links footer-legal">
         <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}">{% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>

@@ -217,6 +217,157 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCounts();
     ccInput.addEventListener("input", updateCounts);
   }
+
+  // 9. Sosyal Medya Görsel Boyutlandırıcı & <2MB Sıkıştırıcı (100% Canvas)
+  const irFile = document.getElementById("ir-file");
+  if (irFile) {
+    const irPreset = document.getElementById("ir-preset");
+    const irFormat = document.getElementById("ir-format");
+    const irQuality = document.getElementById("ir-quality");
+    const irQVal = document.getElementById("ir-q-val");
+    const irOutput = document.getElementById("ir-output");
+    const irPreview = document.getElementById("ir-preview");
+    const irDownload = document.getElementById("ir-download");
+    const irOrigSize = document.getElementById("ir-orig-size");
+    const irNewSize = document.getElementById("ir-new-size");
+    const irDims = document.getElementById("ir-dims");
+
+    let loadedImg = null;
+    let origBytes = 0;
+
+    const processImage = () => {
+      if (!loadedImg) return;
+      const preset = irPreset.value;
+      const mime = irFormat.value;
+      const q = parseInt(irQuality.value, 10) / 100;
+      if (irQVal) irQVal.textContent = `${irQuality.value}%`;
+
+      let tw = loadedImg.naturalWidth;
+      let th = loadedImg.naturalHeight;
+      if (preset !== "orig") {
+        const [pw, ph] = preset.split("x").map(Number);
+        tw = pw;
+        th = ph;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = tw;
+      canvas.height = th;
+      const ctx = canvas.getContext("2d");
+      if (mime === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, tw, th);
+      }
+
+      // Cover crop for preset dimensions
+      const scale = Math.max(tw / loadedImg.naturalWidth, th / loadedImg.naturalHeight);
+      const sw = loadedImg.naturalWidth * scale;
+      const sh = loadedImg.naturalHeight * scale;
+      ctx.drawImage(loadedImg, (tw - sw) / 2, (th - sh) / 2, sw, sh);
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const ext = mime === "image/webp" ? "webp" : (mime === "image/png" ? "png" : "jpg");
+        irPreview.src = url;
+        irDownload.href = url;
+        irDownload.download = `clipjet_${tw}x${th}.${ext}`;
+        irOrigSize.textContent = `Original: ${(origBytes / 1024).toFixed(1)} KB`;
+        irNewSize.textContent = `New: ${(blob.size / 1024).toFixed(1)} KB`;
+        irDims.textContent = `${tw} × ${th} px`;
+        irOutput.hidden = false;
+      }, mime, q);
+    };
+
+    irFile.addEventListener("change", () => {
+      const f = irFile.files && irFile.files[0];
+      if (!f) return;
+      origBytes = f.size;
+      const img = new Image();
+      img.onload = () => { loadedImg = img; processImage(); };
+      img.src = URL.createObjectURL(f);
+    });
+    irPreset.addEventListener("change", processImage);
+    irFormat.addEventListener("change", processImage);
+    irQuality.addEventListener("input", processImage);
+  }
+
+  // 10. WhatsApp Link (wa.me) & QR Kod Üretici
+  const waPhone = document.getElementById("wa-phone");
+  const waCustom = document.getElementById("wa-custom-url");
+  const waMsg = document.getElementById("wa-msg");
+  if (waPhone && waCustom) {
+    const waRes = document.getElementById("wa-result");
+    const waLinkOut = document.getElementById("wa-link-out");
+    const waQrImg = document.getElementById("wa-qr-img");
+    const waOpen = document.getElementById("wa-open-link");
+    const waQrDl = document.getElementById("wa-qr-dl");
+
+    const buildWaQr = () => {
+      const custom = waCustom.value.trim();
+      const digits = waPhone.value.replace(/\D/g, "");
+      let finalUrl = "";
+      if (custom) {
+        finalUrl = custom;
+      } else if (digits.length >= 7) {
+        const msg = waMsg.value.trim();
+        finalUrl = `https://wa.me/${digits}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
+      }
+      if (!finalUrl) {
+        waRes.hidden = true;
+        return;
+      }
+      waLinkOut.value = finalUrl;
+      waOpen.href = finalUrl;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(finalUrl)}`;
+      waQrImg.src = qrSrc;
+      waQrDl.href = qrSrc;
+      waRes.hidden = false;
+    };
+    waPhone.addEventListener("input", buildWaQr);
+    waCustom.addEventListener("input", buildWaQr);
+    waMsg.addEventListener("input", buildWaQr);
+  }
+
+  // 11. SRT Altyazı Zaman Kaydırıcı (100% Client-Side)
+  const srtInput = document.getElementById("srt-input");
+  const srtApply = document.getElementById("srt-apply-btn");
+  if (srtInput && srtApply) {
+    const srtFile = document.getElementById("srt-file");
+    const srtOffset = document.getElementById("srt-offset");
+    const srtOutWrap = document.getElementById("srt-out-wrap");
+    const srtOutput = document.getElementById("srt-output");
+
+    if (srtFile) {
+      srtFile.addEventListener("change", async () => {
+        const f = srtFile.files && srtFile.files[0];
+        if (f) srtInput.value = await f.text();
+      });
+    }
+
+    const toMs = (h, m, s, ms) => ((+h * 3600 + +m * 60 + +s) * 1000) + +ms;
+    const fromMs = (total) => {
+      const clamped = Math.max(0, Math.round(total));
+      const ms = clamped % 1000;
+      const secs = Math.floor(clamped / 1000);
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(ms).padStart(3, "0")}`;
+    };
+
+    srtApply.addEventListener("click", () => {
+      const shiftMs = (parseFloat(srtOffset.value) || 0) * 1000;
+      const re = /(\d{2}):(\d{2}):(\d{2}),(\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2}),(\d{3})/g;
+      const shifted = srtInput.value.replace(re, (_, h1, m1, s1, ms1, h2, m2, s2, ms2) => {
+        const a = fromMs(toMs(h1, m1, s1, ms1) + shiftMs);
+        const b = fromMs(toMs(h2, m2, s2, ms2) + shiftMs);
+        return `${a} --> ${b}`;
+      });
+      srtOutput.value = shifted;
+      srtOutWrap.hidden = false;
+    });
+  }
 });
 
 function downloadTextFile(elementId, filename) {

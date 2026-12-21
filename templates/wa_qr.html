@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.wa_qr.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.wa_qr.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <div class="ir-controls">
+        <div>
+          <label class="creator-label" for="wa-phone">{% if lang == 'tr' %}Telefon Numarası (Ülke Koduyla, ör. 905551234567):{% else %}Phone Number (with country code, e.g. 905551234567):{% endif %}</label>
+          <input id="wa-phone" type="tel" class="tool-text-input" placeholder="905551234567" />
+        </div>
+        <div>
+          <label class="creator-label" for="wa-custom-url">{% if lang == 'tr' %}Veya Herhangi Bir Web Linki (QR İçin):{% else %}Or Any Custom URL (For QR Code):{% endif %}</label>
+          <input id="wa-custom-url" type="url" class="tool-text-input" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label class="creator-label" for="wa-msg">{% if lang == 'tr' %}Hazır Karşılama Mesajı (İsteğe Bağlı):{% else %}Pre-filled WhatsApp Message (Optional):{% endif %}</label>
+        <textarea id="wa-msg" class="transcript-area" rows="3" placeholder="{% if lang == 'tr' %}Merhaba, bilgi almak istiyorum...{% else %}Hello, I would like more info...{% endif %}"></textarea>
+      </div>
+
+      <div id="wa-result" class="wa-result" hidden>
+        <div class="creator-row" style="margin-top: 16px;">
+          <span class="creator-label">{% if lang == 'tr' %}🔗 Hazır Linkin:{% else %}🔗 Your Direct Link:{% endif %}</span>
+          <button type="button" class="btn-mini-copy" data-copy-target="wa-link-out">{% if lang == 'tr' %}Linki Kopyala{% else %}Copy Link{% endif %}</button>
+        </div>
+        <input id="wa-link-out" type="text" class="tool-text-input" readonly />
+
+        <div class="qr-box">
+          <img id="wa-qr-img" alt="QR Code" width="220" height="220" />
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px;">
+            <a id="wa-open-link" href="#" target="_blank" rel="noopener" class="btn-play-all">↗ {% if lang == 'tr' %}Linki Test Et{% else %}Test Link{% endif %}</a>
+            <a id="wa-qr-dl" href="#" download="clipjet_qr.png" class="btn-play-all" style="background:#059669;">⬇ {% if lang == 'tr' %}QR Kodu İndir (PNG){% else %}Download QR (PNG){% endif %}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

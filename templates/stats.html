@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Live Analytics — {{ settings.site_name }} ({{ settings.brand_suite }}){% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 960px;">
+    <div class="play-header">
+      <div>
+        <h1>📊 {{ settings.site_name }} Canlı Ziyaretçi &amp; İndirme Paneli</h1>
+        <p class="sz-note">Sunucu başlangıcı: {{ stats.started_at }} (Botlar ve health ping'leri hariç gerçek ziyaretler)</p>
+      </div>
+      <a href="" class="btn-play-all">↻ Yenile</a>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 22px;">
+      <div class="highlight-card">
+        <div class="highlight-icon">👁️</div>
+        <h3>{{ stats.total_pageviews }}</h3>
+        <p>Toplam Gerçek Sayfa Görüntülenmesi</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🔍</div>
+        <h3>{{ stats.total_fetches }}</h3>
+        <p>Toplam Link Çözümleme (Fetch)</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">⬇️</div>
+        <h3>{{ stats.total_downloads }}</h3>
+        <p>Toplam Dosya İndirme</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 22px;">
+      <div class="about-card">
+        <h2>En Çok Girilen Sayfalar</h2>
+        {% if stats.top_pages %}
+        <ul class="official-list">
+          {% for path, cnt in stats.top_pages %}
+          <li><strong>{{ cnt }}</strong> × <code>{{ path }}</code></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>Henüz veri yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="about-card">
+        <h2>Trafik Kaynakları (Referrer) &amp; Modlar</h2>
+        {% if stats.top_referrers %}
+        <ul class="official-list">
+          {% for ref, cnt in stats.top_referrers %}
+          <li><strong>{{ cnt }}</strong> × {{ ref }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if stats.top_modes %}
+        <h3 style="margin-top:14px; font-size:0.95rem;">Kullanılan Araç Modları</h3>
+        <ul class="official-list">
+          {% for m, cnt in stats.top_modes %}
+          <li><strong>{{ cnt }}</strong> × {{ m }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="about-card">
+      <h2>Son Ziyaretler (Canlı Akış)</h2>
+      {% if stats.recent %}
+      <ul class="official-list">
+        {% for row in stats.recent %}
+        <li><code>{{ row.time }}</code> • <strong>{{ row.device }}</strong> • <code>{{ row.path }}</code> ({{ row.referer }})</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>Henüz ziyaret kaydı yok.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
