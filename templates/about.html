@@ -8,7 +8,7 @@
   {% if about_lang == 'tr' %}Muğla Bodrum merkezli Bilwin Inc. (bilwin.inc / Bilwin Apps) hakkında: kurucu hikayesi, Google Play uygulamalarımız (AI Spor Analiz, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX) ve ClipJet.{% else %}Official profile of Bilwin Inc. (bilwin.inc / Bilwin Apps) based in Bodrum, Muğla, Turkey — building fast web tools and Google Play apps including AI Sport Analysis, ChartNova, Mesailerim, EvimCep, İşBuldum, and TrancheX.{% endif %}
 {% endblock %}
 
-{% block content %}
+{% block jsonld %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,7 +67,9 @@
   ]
 }
 </script>
+{% endblock %}
 
+{% block content %}
 <section class="about-hero">
   <div class="container">
     <span class="about-pill">{{ settings.company_name }} • {{ settings.brand_suite }} • Bodrum, TR</span>

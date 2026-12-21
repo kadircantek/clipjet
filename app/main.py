@@ -159,6 +159,13 @@ async def about_en(request: Request) -> HTMLResponse:
     ctx["about_lang"] = "en"
     ctx["play_apps"] = BILWIN_PLAY_APPS
     ctx["canonical_url"] = f"{settings.base_url}/about"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/about"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/hakkimizda"},
+        {"lang": "x-default", "href": f"{settings.base_url}/about"},
+    ]
+    ctx["og_title"] = f"About Us — {settings.company_name} ({settings.brand_suite})"
+    ctx["og_description"] = "Official profile of Bilwin Inc. (bilwin.inc / Bilwin Apps) based in Bodrum, Muğla, Turkey."
     return templates.TemplateResponse(request, "about.html", ctx)
 
 
@@ -169,36 +176,45 @@ async def about_tr(request: Request) -> HTMLResponse:
     ctx["about_lang"] = "tr"
     ctx["play_apps"] = BILWIN_PLAY_APPS
     ctx["canonical_url"] = f"{settings.base_url}/tr/hakkimizda"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/about"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/hakkimizda"},
+        {"lang": "x-default", "href": f"{settings.base_url}/about"},
+    ]
+    ctx["og_title"] = f"Hakkımızda — {settings.company_name} ({settings.brand_suite})"
+    ctx["og_description"] = "Muğla Bodrum merkezli Bilwin Inc. (Bilwin Apps / BilWin) kurumsal profili ve Google Play uygulamalarımız."
     return templates.TemplateResponse(request, "about.html", ctx)
 
 
 # --- Legal Pages (AdSense uyumu için zorunlu) ---
+def _render_legal(request: Request, legal_type: str) -> HTMLResponse:
+    ctx = _base_context(request, "en", "video")
+    ctx["legal_type"] = legal_type
+    ctx["canonical_url"] = f"{settings.base_url}/{legal_type}"
+    ctx["hreflangs"] = []
+    ctx["og_title"] = f"{legal_type.upper()} — {settings.site_name}"
+    ctx["og_description"] = f"{settings.site_name} ({settings.company_name}) {legal_type} policy."
+    return templates.TemplateResponse(request, "legal.html", ctx)
+
+
 @app.get("/privacy", response_class=HTMLResponse)
 async def privacy_page(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "video")
-    ctx["legal_type"] = "privacy"
-    return templates.TemplateResponse(request, "legal.html", ctx)
+    return _render_legal(request, "privacy")
 
 
 @app.get("/terms", response_class=HTMLResponse)
 async def terms_page(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "video")
-    ctx["legal_type"] = "terms"
-    return templates.TemplateResponse(request, "legal.html", ctx)
+    return _render_legal(request, "terms")
 
 
 @app.get("/dmca", response_class=HTMLResponse)
 async def dmca_page(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "video")
-    ctx["legal_type"] = "dmca"
-    return templates.TemplateResponse(request, "legal.html", ctx)
+    return _render_legal(request, "dmca")
 
 
 @app.get("/contact", response_class=HTMLResponse)
 async def contact_page(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "video")
-    ctx["legal_type"] = "contact"
-    return templates.TemplateResponse(request, "legal.html", ctx)
+    return _render_legal(request, "contact")
 
 
 # --- HTMX Media Extraction & Streaming Download API ---

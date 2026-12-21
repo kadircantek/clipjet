@@ -16,16 +16,17 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ settings.site_name }}" />
-  <meta property="og:title" content="{{ t.tools[tool].title }}" />
-  <meta property="og:description" content="{{ t.tools[tool].description }}" />
+  <meta property="og:title" content="{{ og_title | default(t.tools[tool].title) }}" />
+  <meta property="og:description" content="{{ og_description | default(t.tools[tool].description) }}" />
   <meta property="og:url" content="{{ canonical_url }}" />
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ t.tools[tool].title }}" />
-  <meta name="twitter:description" content="{{ t.tools[tool].description }}" />
+  <meta name="twitter:title" content="{{ og_title | default(t.tools[tool].title) }}" />
+  <meta name="twitter:description" content="{{ og_description | default(t.tools[tool].description) }}" />
 
   <!-- JSON-LD Structured Data (SEO) -->
+  {% block jsonld %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,6 +93,7 @@
     ]
   }
   </script>
+  {% endblock %}
 
   <link rel="stylesheet" href="/static/css/style.css?v=1" />
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
