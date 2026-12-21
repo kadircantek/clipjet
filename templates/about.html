@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if about_lang == 'tr' %}Hakkımızda — Bilwin Inc. (bilwin.inc) &amp; Bilwin Apps | {{ settings.site_name }}{% else %}About Us — Bilwin Inc. (bilwin.inc) &amp; Bilwin Apps | {{ settings.site_name }}{% endif %}
+{% endblock %}
+
+{% block description %}
+  {% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc) ve Bilwin Apps hakkında kurumsal bilgiler: vizyonumuz, geliştirdiğimiz hızlı web araçları, ClipJet medya platformu ve iletişim kanallarımız.{% else %}Official profile of Bilwin Inc. (bilwin.inc) and Bilwin Apps — an independent digital studio building fast, privacy-first web utilities and creator tools including ClipJet.{% endif %}
+{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "name": "{% if about_lang == 'tr' %}Bilwin Inc. (Bilwin Apps) Hakkında{% else %}About Bilwin Inc. (Bilwin Apps){% endif %}",
+      "url": "{{ settings.base_url }}{% if about_lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}",
+      "inLanguage": "{{ about_lang }}",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "{{ settings.company_name }}",
+        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "Bilwin"],
+        "url": "{{ settings.base_url }}/",
+        "email": "{{ settings.contact_email }}",
+        "description": "Bilwin Inc. (Bilwin Apps) is an independent software and digital product studio building high-speed, multi-language web utilities and creator tools such as ClipJet.",
+        "sameAs": [
+          "{{ settings.social_tiktok }}",
+          "{{ settings.social_github }}"
+        ],
+        "knowsAbout": [
+          "Web Applications",
+          "Online Media Processing Tools",
+          "Creator Productivity Utilities",
+          "Multi-language Web Platforms"
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc) kimdir?{% else %}What is Bilwin Inc. (bilwin.inc)?{% endif %}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc / Bilwin Apps), içerik üreticileri ve günlük internet kullanıcıları için ultra hızlı, gizlilik odaklı ve çok dilli web araçları geliştiren bağımsız bir yazılım ve dijital ürün stüdyosudur.{% else %}Bilwin Inc. (bilwin.inc / Bilwin Apps) is an independent software and digital product studio creating ultra-fast, privacy-first, multi-language web utilities for creators and everyday users worldwide.{% endif %}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{% if about_lang == 'tr' %}Bilwin Apps hangi ürünleri geliştiriyor?{% else %}What products does Bilwin Apps build?{% endif %}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{% if about_lang == 'tr' %}Bilwin Apps ekosisteminin amiral gemisi ürünü olan ClipJet, 10 farklı dilde 12'den fazla platform için tarayıcı tabanlı hızlı medya ve içerik araçları sunar.{% else %}Bilwin Apps develops lightweight browser-based tools led by ClipJet, a 10-language online media utility supporting 12+ platforms with zero app installation required.{% endif %}"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="about-hero">
+  <div class="container">
+    <span class="about-pill">{{ settings.company_name }} • {{ settings.brand_suite }}</span>
+    {% if about_lang == 'tr' %}
+      <h1>Bilwin Inc. &amp; Bilwin Apps Hakkında</h1>
+      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong>, internet kullanıcıları ve içerik üreticileri için ultra hızlı, kurulum gerektirmeyen ve gizlilik odaklı web uygulamaları geliştiren bağımsız bir dijital yazılım stüdyosudur.</p>
+      <div class="about-lang-switch">
+        <a href="/tr/hakkimizda" class="pill-link active">Türkçe</a>
+        <a href="/about" class="pill-link">English</a>
+      </div>
+    {% else %}
+      <h1>About Bilwin Inc. &amp; Bilwin Apps</h1>
+      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong> is an independent digital product and software studio building ultra-fast, privacy-first, multi-language web utilities under the <strong>Bilwin Apps</strong> ecosystem.</p>
+      <div class="about-lang-switch">
+        <a href="/about" class="pill-link active">English</a>
+        <a href="/tr/hakkimizda" class="pill-link">Türkçe</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-content">
+    {% if about_lang == 'tr' %}
+      <div class="about-grid">
+        <article class="about-card">
+          <h2>Bilwin Inc. (bilwin.inc) Kimdir?</h2>
+          <p><strong>Bilwin Inc.</strong>, karmaşık yazılımlara ve ağır mobil uygulamalara ihtiyaç duymadan tarayıcı üzerinden saniyeler içinde çalışan modern web araçları üreten bir teknoloji girişimidir. Tüm ürünlerimiz <strong>Bilwin Apps</strong> çatısı altında yüksek performans, sade arayüz ve global erişilebilirlik ilkeleriyle geliştirilir.</p>
+        </article>
+
+        <article class="about-card">
+          <h2>Misyonumuz ve Ürün Ekosistemimiz</h2>
+          <p>Amacımız; içerik üreticilerinin, sosyal medya yöneticilerinin ve günlük kullanıcıların ihtiyaç duyduğu araçları tek bir hızlı çatı altında, %100 erişilebilir ve çok dilli olarak sunmaktır. Amiral gemisi platformumuz <strong>ClipJet</strong>, 10 dilde 120'den fazla özel sayfa ile dünya genelinde kullanıcılara hizmet verir.</p>
+        </article>
+      </div>
+
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <strong>⚡ Yüksek Performans</strong>
+          <p>Ağır kod yığınlarından uzak, mobil bağlantılarda bile saniyenin altında açılan hafif mimari.</p>
+        </div>
+        <div class="pillar-item">
+          <strong>🔒 Gizlilik Odaklı</strong>
+          <p>Üyelik veya şifre istemeyen, kullanıcı dosyalarını sunucuda depolamayan şeffaf altyapı.</p>
+        </div>
+        <div class="pillar-item">
+          <strong>🌍 Global Vizyon</strong>
+          <p>İngilizce, Türkçe, İspanyolca, Arapça ve daha birçok dilde yerelleştirilmiş ürünler.</p>
+        </div>
+      </div>
+
+      <div class="about-card about-connect">
+        <h2>Resmi Kanallar &amp; İletişim</h2>
+        <p><strong>Bilwin Inc. / Bilwin Apps</strong> projeleri, iş birlikleri veya geri bildirimler için resmi kanallarımız:</p>
+        <ul class="official-list">
+          <li><strong>Marka / Stüdyo:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps</li>
+          <li><strong>Web Platformu:</strong> <a href="{{ settings.base_url }}/">{{ settings.base_url }}</a></li>
+          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a></li>
+          <li><strong>GitHub:</strong> <a href="{{ settings.social_github }}" target="_blank" rel="noopener noreferrer">github.com/kadircantek</a></li>
+          <li><strong>E-posta:</strong> {{ settings.contact_email }}</li>
+        </ul>
+      </div>
+    {% else %}
+      <div class="about-grid">
+        <article class="about-card">
+          <h2>Who is Bilwin Inc. (bilwin.inc)?</h2>
+          <p><strong>Bilwin Inc.</strong> is an independent software and digital product studio focused on building fast, clean, browser-native web utilities. Released under the <strong>Bilwin Apps</strong> brand, our tools eliminate heavy downloads and cluttered interfaces so creators and everyday users can get work done in seconds.</p>
+        </article>
+
+        <article class="about-card">
+          <h2>Our Mission &amp; Product Suite</h2>
+          <p>We believe useful web tools should be instant, lightweight, and accessible in every major language. Our flagship utility, <strong>ClipJet</strong>, delivers 120+ localized pages across 10 languages with direct streaming architecture and zero registration barriers.</p>
+        </article>
+      </div>
+
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <strong>⚡ Speed-First Engineering</strong>
+          <p>Minimalist server-rendered architecture engineered for sub-second loading worldwide.</p>
+        </div>
+        <div class="pillar-item">
+          <strong>🔒 Privacy by Design</strong>
+          <p>No accounts, no login credentials requested, and zero user files stored on disk.</p>
+        </div>
+        <div class="pillar-item">
+          <strong>🌍 Global Reach</strong>
+          <p>Built from day one in 10+ languages including full RTL support for Arabic users.</p>
+        </div>
+      </div>
+
+      <div class="about-card about-connect">
+        <h2>Official Channels &amp; Identity</h2>
+        <p>Connect with <strong>Bilwin Inc. / Bilwin Apps</strong> for partnerships, press, or support:</p>
+        <ul class="official-list">
+          <li><strong>Organization:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps</li>
+          <li><strong>Official Platform:</strong> <a href="{{ settings.base_url }}/">{{ settings.base_url }}</a></li>
+          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a></li>
+          <li><strong>GitHub:</strong> <a href="{{ settings.social_github }}" target="_blank" rel="noopener noreferrer">github.com/kadircantek</a></li>
+          <li><strong>Contact:</strong> {{ settings.contact_email }}</li>
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

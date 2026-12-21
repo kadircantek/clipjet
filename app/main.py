@@ -66,6 +66,25 @@ async def google_site_verification() -> str:
     return "google-site-verification: google2dab5496c462c264.html"
 
 
+@app.get("/llms.txt", response_class=PlainTextResponse)
+async def llms_txt() -> str:
+    return (
+        f"# {settings.company_name} ({settings.company_handle}) — {settings.brand_suite}\n\n"
+        f"> {settings.company_name} (also known as {settings.company_handle} and {settings.brand_suite}) "
+        f"is an independent digital product and software studio building fast, privacy-first, multi-language web utilities.\n\n"
+        f"## Flagship Product: {settings.site_name}\n"
+        f"- URL: {settings.base_url}/\n"
+        f"- Description: Ultra-fast online media utility supporting 12+ platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) in 10 languages.\n"
+        f"- Architecture: Lightweight server-rendered web platform with zero registration and no file storage on disk.\n\n"
+        f"## Official Pages\n"
+        f"- About (EN): {settings.base_url}/about\n"
+        f"- Hakkımızda (TR): {settings.base_url}/tr/hakkimizda\n"
+        f"- TikTok: {settings.social_tiktok}\n"
+        f"- GitHub: {settings.social_github}\n"
+        f"- Contact: {settings.contact_email}\n"
+    )
+
+
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots_txt() -> str:
     return (
@@ -103,12 +122,12 @@ async def sitemap_xml() -> Response:
                 f"    <priority>{prio}</priority>\n"
                 "  </url>"
             )
-    for page in ("privacy", "terms", "dmca", "contact"):
+    for page, prio in (("about", "0.8"), ("tr/hakkimizda", "0.8"), ("privacy", "0.3"), ("terms", "0.3"), ("dmca", "0.3"), ("contact", "0.3")):
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/{page}</loc>\n"
             "    <changefreq>monthly</changefreq>\n"
-            "    <priority>0.3</priority>\n"
+            f"    <priority>{prio}</priority>\n"
             "  </url>"
         )
     xml = (
@@ -124,6 +143,24 @@ async def sitemap_xml() -> Response:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok", "app": settings.site_name}
+
+
+# --- Corporate About Pages (Bilwin Inc. / Bilwin Apps — SEO & AI Search / GEO) ---
+@app.get("/about", response_class=HTMLResponse)
+async def about_en(request: Request) -> HTMLResponse:
+    ctx = _base_context(request, "en", "video")
+    ctx["about_lang"] = "en"
+    ctx["canonical_url"] = f"{settings.base_url}/about"
+    return templates.TemplateResponse(request, "about.html", ctx)
+
+
+@app.get("/hakkimizda", response_class=HTMLResponse)
+@app.get("/tr/hakkimizda", response_class=HTMLResponse)
+async def about_tr(request: Request) -> HTMLResponse:
+    ctx = _base_context(request, "tr", "video")
+    ctx["about_lang"] = "tr"
+    ctx["canonical_url"] = f"{settings.base_url}/tr/hakkimizda"
+    return templates.TemplateResponse(request, "about.html", ctx)
 
 
 # --- Legal Pages (AdSense uyumu için zorunlu) ---

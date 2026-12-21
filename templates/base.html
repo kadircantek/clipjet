@@ -32,14 +32,23 @@
     "@graph": [
       {
         "@type": "Organization",
-        "name": "{{ settings.site_name }}",
+        "name": "{{ settings.company_name }}",
+        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "{{ settings.site_name }}"],
         "url": "{{ settings.base_url }}/",
-        "email": "{{ settings.contact_email }}"
+        "email": "{{ settings.contact_email }}",
+        "sameAs": [
+          "{{ settings.social_tiktok }}",
+          "{{ settings.social_github }}"
+        ]
       },
       {
         "@type": "WebSite",
-        "name": "{{ settings.site_name }}",
-        "url": "{{ settings.base_url }}/"
+        "name": "{{ settings.site_name }} by {{ settings.brand_suite }}",
+        "url": "{{ settings.base_url }}/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "{{ settings.company_name }}"
+        }
       },
       {
         "@type": "WebApplication",
@@ -48,6 +57,11 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
         "inLanguage": "{{ lang }}",
+        "creator": {
+          "@type": "Organization",
+          "name": "{{ settings.company_name }}",
+          "alternateName": "{{ settings.brand_suite }}"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -153,14 +167,22 @@
         <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
       </div>
       <div class="footer-links footer-legal">
+        <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}">{% if lang == 'tr' %}Hakkımızda ({{ settings.brand_suite }}){% else %}About {{ settings.brand_suite }}{% endif %}</a>
         <a href="/privacy">{{ t.footer.privacy }}</a>
         <a href="/terms">{{ t.footer.terms }}</a>
         <a href="/dmca">{{ t.footer.dmca }}</a>
         <a href="/contact">{{ t.footer.contact }}</a>
       </div>
 
+      <div class="bilwin-badge">
+        <span>Built &amp; Powered by</span>
+        <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}"><strong>{{ settings.company_name }}</strong> ({{ settings.brand_suite }})</a>
+        <span>•</span>
+        <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a>
+      </div>
+
       <p class="footer-disclaimer">{{ t.ui.disclaimer_short }}</p>
-      <p class="footer-copy">© 2026 {{ settings.site_name }}. {{ t.footer.copyright }}</p>
+      <p class="footer-copy">© 2026 {{ settings.company_name }} / {{ settings.brand_suite }}. {{ t.footer.copyright }}</p>
     </div>
   </footer>
 </body>
