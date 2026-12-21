@@ -102,10 +102,10 @@
       <nav class="main-nav" aria-label="Primary">
         <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
         <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
+        <a href="{{ nav_urls.bluesky }}" class="nav-link {% if tool == 'bluesky' %}active{% endif %}">{{ t.nav.bluesky }}</a>
+        <a href="{{ nav_urls.threads }}" class="nav-link {% if tool == 'threads' %}active{% endif %}">{{ t.nav.threads }}</a>
         <a href="{{ nav_urls.instagram }}" class="nav-link {% if tool == 'instagram' %}active{% endif %}">{{ t.nav.instagram }}</a>
-        <a href="{{ nav_urls.twitter }}" class="nav-link {% if tool == 'twitter' %}active{% endif %}">{{ t.nav.twitter }}</a>
         <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
-        <a href="{{ nav_urls.thumbnail }}" class="nav-link {% if tool == 'thumbnail' %}active{% endif %}">{{ t.nav.thumbnail }}</a>
       </nav>
 
       <div class="lang-dropdown">
@@ -140,12 +140,19 @@
       {% endif %}
 
       <div class="footer-links">
-        <a href="{{ nav_urls.video }}">{{ t.nav.video }}</a>
         <a href="{{ nav_urls.tiktok }}">{{ t.nav.tiktok }}</a>
+        <a href="{{ nav_urls.bluesky }}">{{ t.nav.bluesky }}</a>
+        <a href="{{ nav_urls.threads }}">{{ t.nav.threads }}</a>
+        <a href="{{ nav_urls.rednote }}">{{ t.nav.rednote }}</a>
+        <a href="{{ nav_urls.kick }}">{{ t.nav.kick }}</a>
         <a href="{{ nav_urls.instagram }}">{{ t.nav.instagram }}</a>
         <a href="{{ nav_urls.twitter }}">{{ t.nav.twitter }}</a>
+        <a href="{{ nav_urls.reddit }}">{{ t.nav.reddit }}</a>
+        <a href="{{ nav_urls.pinterest }}">{{ t.nav.pinterest }}</a>
         <a href="{{ nav_urls.mp3 }}">{{ t.nav.mp3 }}</a>
         <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
+      </div>
+      <div class="footer-links footer-legal">
         <a href="/privacy">{{ t.footer.privacy }}</a>
         <a href="/terms">{{ t.footer.terms }}</a>
         <a href="/dmca">{{ t.footer.dmca }}</a>

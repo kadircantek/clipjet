@@ -7,6 +7,109 @@ from app.config import SUPPORTED_LANGS, settings
 
 LOCALES_DIR = Path(__file__).resolve().parent / "locales"
 
+# Düşük rekabetli yükselen platformlar için 10 dilde doğal SEO şablonları
+_EXTRA_PLATFORMS: dict[str, dict[str, str]] = {
+    "bluesky": {"name": "Bluesky", "extra": "MP4 & GIF"},
+    "threads": {"name": "Threads", "extra": "HD MP4"},
+    "rednote": {"name": "RedNote (Xiaohongshu)", "extra": "HD MP4"},
+    "kick": {"name": "Kick", "extra": "Clips & HD MP4"},
+    "reddit": {"name": "Reddit", "extra": "MP4 + Audio"},
+    "pinterest": {"name": "Pinterest", "extra": "HD MP4"},
+}
+
+_PLATFORM_TEMPLATES: dict[str, dict[str, str]] = {
+    "en": {
+        "title": "{name} Video Downloader - Save {name} Videos Online Free ({extra})",
+        "description": "Fast, free {name} video downloader online. Save public {name} videos in {extra} directly on iPhone, Android, and PC with no app required.",
+        "h1": "{name} Video Downloader",
+        "subtitle": "Save public {name} videos in {extra} — fast, free, and directly in your browser.",
+        "placeholder": "Paste a public {name} link here...",
+        "cta": "Download {short}",
+        "section_h2": "Supported Platforms & Free Tools",
+    },
+    "tr": {
+        "title": "{name} Video İndir - Ücretsiz HD {name} Video İndirici ({extra})",
+        "description": "En hızlı ücretsiz {name} video indirici! Herkese açık {name} videolarını programsız, saniyeler içinde {extra} kalitesinde indir.",
+        "h1": "{name} Video İndirici",
+        "subtitle": "Herkese açık {name} videolarını {extra} kalitesinde ücretsiz ve programsız anında indir.",
+        "placeholder": "{name} video bağlantısını buraya yapıştır...",
+        "cta": "{short} İndir",
+        "section_h2": "Desteklenen Platformlar ve Araçlar",
+    },
+    "es": {
+        "title": "Descargar Videos de {name} Gratis Online ({extra})",
+        "description": "Descarga videos públicos de {name} en {extra} gratis y rápido en móvil o PC sin instalar aplicaciones.",
+        "h1": "Descargar Videos de {name}",
+        "subtitle": "Guarda videos públicos de {name} en {extra} gratis y al instante.",
+        "placeholder": "Pega el enlace de {name} aquí...",
+        "cta": "Descargar {short}",
+        "section_h2": "Plataformas Compatibles y Herramientas",
+    },
+    "pt": {
+        "title": "Baixar Vídeos do {name} Grátis Online ({extra})",
+        "description": "Baixe vídeos públicos do {name} em {extra} grátis e rápido no celular ou PC sem aplicativos.",
+        "h1": "Baixar Vídeos do {name}",
+        "subtitle": "Salve vídeos públicos do {name} em {extra} grátis na hora.",
+        "placeholder": "Cole o link do {name} aqui...",
+        "cta": "Baixar {short}",
+        "section_h2": "Plataformas Suportadas e Ferramentas",
+    },
+    "id": {
+        "title": "Download Video {name} Gratis Online ({extra})",
+        "description": "Download video publik {name} dalam format {extra} gratis dan cepat di HP atau PC tanpa aplikasi.",
+        "h1": "Download Video {name}",
+        "subtitle": "Simpan video publik {name} kualitas {extra} gratis langsung dari browser.",
+        "placeholder": "Tempel tautan {name} di sini...",
+        "cta": "Unduh {short}",
+        "section_h2": "Platform yang Didukung & Alat Gratis",
+    },
+    "de": {
+        "title": "{name} Video Downloader - Kostenlos Online Laden ({extra})",
+        "description": "Lade öffentliche {name} Videos schnell und kostenlos als {extra} direkt im Browser herunter.",
+        "h1": "{name} Video Downloader",
+        "subtitle": "Speichere öffentliche {name} Videos kostenlos in {extra} ohne App.",
+        "placeholder": "{name}-Link hier einfügen...",
+        "cta": "{short} Laden",
+        "section_h2": "Unterstützte Plattformen & Tools",
+    },
+    "fr": {
+        "title": "Télécharger Vidéo {name} Gratuit en Ligne ({extra})",
+        "description": "Téléchargez des vidéos publiques {name} en {extra} gratuitement et sans application sur mobile et PC.",
+        "h1": "Télécharger Vidéos {name}",
+        "subtitle": "Enregistrez des vidéos publiques {name} en {extra} gratuitement.",
+        "placeholder": "Collez un lien {name} ici...",
+        "cta": "Télécharger {short}",
+        "section_h2": "Plateformes Prises en Charge",
+    },
+    "ru": {
+        "title": "Скачать Видео с {name} Бесплатно Онлайн ({extra})",
+        "description": "Быстро и бесплатно скачивайте публичные видео {name} в качестве {extra} на телефон и ПК без программ.",
+        "h1": "Скачать Видео с {name}",
+        "subtitle": "Сохраняйте публичные видео {name} в {extra} за пару секунд.",
+        "placeholder": "Вставьте ссылку на {name}...",
+        "cta": "Скачать {short}",
+        "section_h2": "Поддерживаемые Платформы и Инструменты",
+    },
+    "ar": {
+        "title": "تحميل فيديو {name} مجاناً أونلاين ({extra})",
+        "description": "حمّل فيديوهات {name} العامة بجودة {extra} مجاناً وبسرعة على الهاتف والكمبيوتر بدون تطبيقات.",
+        "h1": "تحميل فيديوهات {name}",
+        "subtitle": "احفظ فيديوهات {name} العامة بجودة {extra} مجاناً في ثوانٍ.",
+        "placeholder": "الصق رابط {name} هنا...",
+        "cta": "تحميل {short}",
+        "section_h2": "المنصات والأدوات المدعومة",
+    },
+    "it": {
+        "title": "Scarica Video {name} Gratis Online ({extra})",
+        "description": "Scarica video pubblici da {name} in {extra} gratis e velocemente su smartphone e PC senza app.",
+        "h1": "Scarica Video {name}",
+        "subtitle": "Salva video pubblici da {name} in {extra} gratis dal browser.",
+        "placeholder": "Incolla il link di {name} qui...",
+        "cta": "Scarica {short}",
+        "section_h2": "Piattaforme Supportate e Strumenti",
+    },
+}
+
 
 @lru_cache(maxsize=32)
 def get_translations(lang: str) -> dict[str, Any]:
@@ -16,7 +119,27 @@ def get_translations(lang: str) -> dict[str, Any]:
     if not locale_file.exists():
         locale_file = LOCALES_DIR / f"{settings.default_lang}.json"
     with locale_file.open("r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+
+    tpl = _PLATFORM_TEMPLATES.get(lang, _PLATFORM_TEMPLATES["en"])
+    data.setdefault("platforms_h2", tpl["section_h2"])
+    nav = data.setdefault("nav", {})
+    tools = data.setdefault("tools", {})
+
+    for key, meta in _EXTRA_PLATFORMS.items():
+        short_name = meta["name"].split(" ")[0]
+        nav.setdefault(key, short_name)
+        if key not in tools:
+            tools[key] = {
+                "title": tpl["title"].format(name=meta["name"], extra=meta["extra"]),
+                "description": tpl["description"].format(name=meta["name"], extra=meta["extra"]),
+                "h1": tpl["h1"].format(name=meta["name"]),
+                "subtitle": tpl["subtitle"].format(name=meta["name"], extra=meta["extra"]),
+                "placeholder": tpl["placeholder"].format(name=meta["name"]),
+                "cta": tpl["cta"].format(short=short_name),
+            }
+
+    return data
 
 
 def build_lang_url(lang: str, tool_slug: str = "") -> str:

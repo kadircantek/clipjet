@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response, Streami
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.config import RTL_LANGS, SUPPORTED_LANGS, TOOLS, settings
+from app.config import RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
 from app.media import extract_media_info, get_download_token
 
@@ -24,6 +24,18 @@ def _base_context(request: Request, lang: str, tool: str = "video") -> dict[str,
     t = get_translations(lang)
     tool_slug = TOOLS.get(tool, TOOLS["video"])["slug"]
     canonical_path = build_lang_url(lang, tool_slug)
+    platform_cards = [
+        {
+            "key": key,
+            "name": t["nav"].get(key, key.title()),
+            "icon": meta["icon"],
+            "badge": meta["badge"],
+            "href": build_lang_url(lang, meta["slug"]),
+            "active": key == tool,
+        }
+        for key, meta in TOOLS.items()
+        if key != "video"
+    ]
     return {
         "request": request,
         "settings": settings,
@@ -37,17 +49,18 @@ def _base_context(request: Request, lang: str, tool: str = "video") -> dict[str,
         "hreflangs": build_hreflang_links(settings.base_url, tool_slug),
         "nav_urls": {key: build_lang_url(lang, meta["slug"]) for key, meta in TOOLS.items()},
         "lang_urls": {code: build_lang_url(code, tool_slug) for code in SUPPORTED_LANGS},
+        "platform_cards": platform_cards,
     }
 
 
 def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
-    if lang not in SUPPORTED_LANGS:
+    if lang not in SUPPORTED_LANGS or tool not in TOOLS:
         raise HTTPException(status_code=404, detail="Not Found")
     ctx = _base_context(request, lang, tool)
     return templates.TemplateResponse(request, "index.html", ctx)
 
 
-# --- SEO: robots.txt & sitemap.xml ---
+# --- SEO: Google Verification, robots.txt & sitemap.xml ---
 @app.get("/google2dab5496c462c264.html", response_class=HTMLResponse)
 async def google_site_verification() -> str:
     return "google-site-verification: google2dab5496c462c264.html"
@@ -66,6 +79,7 @@ async def robots_txt() -> str:
 @app.get("/sitemap.xml")
 async def sitemap_xml() -> Response:
     urls: list[str] = []
+    high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter"}
     for tool_key, tool_info in TOOLS.items():
         slug = tool_info["slug"]
         alternates = build_hreflang_links(settings.base_url, slug)
@@ -77,7 +91,7 @@ async def sitemap_xml() -> Response:
             loc = f"{settings.base_url}{build_lang_url(code, slug)}"
             if code == settings.default_lang and slug == "":
                 prio = "1.0"
-            elif tool_key in ("tiktok", "instagram", "twitter"):
+            elif tool_key in high_prio_tools:
                 prio = "0.9"
             else:
                 prio = "0.8"
@@ -150,7 +164,6 @@ async def api_fetch(
     lang: str = Form("en"),
 ) -> HTMLResponse:
     t = get_translations(lang)
-    # Platform sayfaları (tiktok/instagram/twitter) video modunda çalışır
     extract_mode = mode if mode in ("video", "mp3", "thumbnail") else "video"
     try:
         media = await extract_media_info(url, extract_mode)
@@ -246,63 +259,25 @@ async def api_download(token: str) -> StreamingResponse:
     )
 
 
-# --- Default Language (EN) Tool Routes ---
+# --- Default Language (EN) Homepage ---
 @app.get("/", response_class=HTMLResponse)
 async def home_en(request: Request) -> HTMLResponse:
     return _render_tool_page(request, "en", "video")
 
 
-@app.get("/tiktok-downloader", response_class=HTMLResponse)
-async def tiktok_en(request: Request) -> HTMLResponse:
-    return _render_tool_page(request, "en", "tiktok")
+# --- Single Segment: either EN tool (/bluesky-downloader) OR localized homepage (/tr) ---
+@app.get("/{segment}", response_class=HTMLResponse)
+async def single_segment(request: Request, segment: str) -> HTMLResponse:
+    if segment in SUPPORTED_LANGS:
+        return _render_tool_page(request, segment, "video")
+    if segment in SLUG_TO_TOOL:
+        return _render_tool_page(request, "en", SLUG_TO_TOOL[segment])
+    raise HTTPException(status_code=404, detail="Not Found")
 
 
-@app.get("/instagram-downloader", response_class=HTMLResponse)
-async def instagram_en(request: Request) -> HTMLResponse:
-    return _render_tool_page(request, "en", "instagram")
-
-
-@app.get("/twitter-downloader", response_class=HTMLResponse)
-async def twitter_en(request: Request) -> HTMLResponse:
-    return _render_tool_page(request, "en", "twitter")
-
-
-@app.get("/mp3", response_class=HTMLResponse)
-async def mp3_en(request: Request) -> HTMLResponse:
-    return _render_tool_page(request, "en", "mp3")
-
-
-@app.get("/thumbnail", response_class=HTMLResponse)
-async def thumbnail_en(request: Request) -> HTMLResponse:
-    return _render_tool_page(request, "en", "thumbnail")
-
-
-# --- Localized Routes (/tr, /es, /pt, /id, /de, /fr, /ru, /ar, /it) ---
-@app.get("/{lang}", response_class=HTMLResponse)
-async def home_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "video")
-
-
-@app.get("/{lang}/tiktok-downloader", response_class=HTMLResponse)
-async def tiktok_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "tiktok")
-
-
-@app.get("/{lang}/instagram-downloader", response_class=HTMLResponse)
-async def instagram_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "instagram")
-
-
-@app.get("/{lang}/twitter-downloader", response_class=HTMLResponse)
-async def twitter_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "twitter")
-
-
-@app.get("/{lang}/mp3", response_class=HTMLResponse)
-async def mp3_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "mp3")
-
-
-@app.get("/{lang}/thumbnail", response_class=HTMLResponse)
-async def thumbnail_lang(request: Request, lang: str) -> HTMLResponse:
-    return _render_tool_page(request, lang, "thumbnail")
+# --- Localized Tool Routes (/tr/bluesky-downloader, /es/rednote-downloader, ...) ---
+@app.get("/{lang}/{tool_slug}", response_class=HTMLResponse)
+async def localized_tool(request: Request, lang: str, tool_slug: str) -> HTMLResponse:
+    if lang in SUPPORTED_LANGS and tool_slug in SLUG_TO_TOOL:
+        return _render_tool_page(request, lang, SLUG_TO_TOOL[tool_slug])
+    raise HTTPException(status_code=404, detail="Not Found")

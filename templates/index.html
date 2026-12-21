@@ -54,6 +54,24 @@
 </section>
 
 <div id="seo-content" class="seo-content">
+  <!-- Supported Platforms & Tools Grid (Strong SEO Internal Linking) -->
+  <section class="section platforms-section">
+    <div class="container">
+      <h2 class="section-title">{{ t.platforms_h2 }}</h2>
+      <div class="platform-grid">
+        {% for p in platform_cards %}
+        <a href="{{ p.href }}" class="platform-card {% if p.active %}active{% endif %}">
+          <span class="platform-icon">{{ p.icon }}</span>
+          <span class="platform-info">
+            <strong>{{ p.name }}</strong>
+            <small>{{ p.badge }}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
   <!-- 3 Value Props -->
   <section class="section">
     <div class="container grid-3">

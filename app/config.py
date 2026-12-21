@@ -34,10 +34,18 @@ SUPPORTED_LANGS: dict[str, str] = {
 RTL_LANGS: set[str] = {"ar"}
 
 TOOLS: dict[str, dict[str, str]] = {
-    "video": {"slug": ""},
-    "tiktok": {"slug": "tiktok-downloader"},
-    "instagram": {"slug": "instagram-downloader"},
-    "twitter": {"slug": "twitter-downloader"},
-    "mp3": {"slug": "mp3"},
-    "thumbnail": {"slug": "thumbnail"},
+    "video": {"slug": "", "icon": "🎬", "badge": "All"},
+    "tiktok": {"slug": "tiktok-downloader", "icon": "🎵", "badge": "No Watermark"},
+    "bluesky": {"slug": "bluesky-downloader", "icon": "🦋", "badge": "New"},
+    "threads": {"slug": "threads-downloader", "icon": "🧵", "badge": "New"},
+    "rednote": {"slug": "rednote-downloader", "icon": "📕", "badge": "No Watermark"},
+    "kick": {"slug": "kick-downloader", "icon": "🎮", "badge": "Clips & VOD"},
+    "instagram": {"slug": "instagram-downloader", "icon": "📸", "badge": "Reels HD"},
+    "twitter": {"slug": "twitter-downloader", "icon": "𝕏", "badge": "HD MP4"},
+    "reddit": {"slug": "reddit-downloader", "icon": "🤖", "badge": "With Audio"},
+    "pinterest": {"slug": "pinterest-downloader", "icon": "📌", "badge": "HD Pin"},
+    "mp3": {"slug": "mp3", "icon": "🎧", "badge": "Audio"},
+    "thumbnail": {"slug": "thumbnail", "icon": "🖼️", "badge": "HD JPG"},
 }
+
+SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}
