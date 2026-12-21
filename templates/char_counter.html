@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.char_counter.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.char_counter.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <textarea id="cc-input" class="transcript-area" rows="6" placeholder="{{ t.tools.char_counter.placeholder }}"></textarea>
+      <div class="stats-bar" style="margin-top: 12px;">
+        <span class="stat-pill" id="cc-chars">0 chars</span>
+        <span class="stat-pill" id="cc-words">0 words</span>
+        <span class="stat-pill" id="cc-lines">0 lines</span>
+        <span class="stat-pill stat-er" id="cc-tags">0 #hashtags</span>
+      </div>
+    </div>
+
+    <div class="limit-grid" id="cc-limits">
+      <div class="limit-card" data-limit="100">
+        <div class="limit-top"><strong>▶ YouTube Title</strong><span class="limit-val">0 / 100</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="150">
+        <div class="limit-top"><strong>📸 Instagram Bio</strong><span class="limit-val">0 / 150</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="280">
+        <div class="limit-top"><strong>𝕏 X (Twitter) Post</strong><span class="limit-val">0 / 280</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="300">
+        <div class="limit-top"><strong>🦋 Bluesky Post</strong><span class="limit-val">0 / 300</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="500">
+        <div class="limit-top"><strong>🧵 Threads Post</strong><span class="limit-val">0 / 500</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="2200">
+        <div class="limit-top"><strong>📸 Instagram Caption</strong><span class="limit-val">0 / 2200</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="3000">
+        <div class="limit-top"><strong>💼 LinkedIn Post</strong><span class="limit-val">0 / 3000</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+      <div class="limit-card" data-limit="4000">
+        <div class="limit-top"><strong>🎵 TikTok Caption</strong><span class="limit-val">0 / 4000</span></div>
+        <div class="limit-track"><div class="limit-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -87,6 +87,11 @@ SUPPORTED_LANGS: dict[str, str] = {
     "ru": "Русский",
     "ar": "العربية",
     "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "th": "ไทย",
+    "vi": "Tiếng Việt",
+    "pl": "Polski",
 }
 
 RTL_LANGS: set[str] = {"ar"}
@@ -106,6 +111,8 @@ TOOLS: dict[str, dict[str, str]] = {
     "thumbnail": {"slug": "thumbnail", "icon": "🖼️", "badge": "HD JPG"},
     "transcript": {"slug": "transcript", "icon": "📝", "badge": "TXT & SRT"},
     "safe_zone": {"slug": "safe-zone", "icon": "📱", "badge": "TikTok/Reels"},
+    "fonts": {"slug": "fonts", "icon": "✨", "badge": "Bio & Text"},
+    "char_counter": {"slug": "char-counter", "icon": "🔢", "badge": "Limits"},
 }
 
 SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}

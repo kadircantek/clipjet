@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ guide.title }} | {{ settings.site_name }}{% endblock %}
+{% block description %}{{ guide.description }}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ guide.title | tojson }},
+  "description": {{ guide.description | tojson }},
+  "inLanguage": "{{ guide_lang }}",
+  "author": {
+    "@type": "Organization",
+    "name": "{{ settings.company_name }}",
+    "alternateName": "{{ settings.brand_suite }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ settings.company_name }}"
+  },
+  "mainEntityOfPage": "{{ canonical_url }}"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container article-wrap">
+    <a href="{% if guide_lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="btn-back">← {% if guide_lang == 'tr' %}Tüm Rehberler{% else %}All Guides{% endif %}</a>
+    <div style="margin: 14px 0 8px;"><span class="badge-platform">{{ guide.badge }}</span></div>
+    <h1 class="article-h1">{{ guide.title }}</h1>
+    <p class="article-desc">{{ guide.description }}</p>
+
+    <div class="article-cta-box">
+      <a href="{{ guide.cta_url }}" class="btn-play-all">{{ guide.cta_label }}</a>
+    </div>
+
+    {% for heading, body in guide.sections %}
+    <article class="article-section">
+      <h2>{{ heading }}</h2>
+      <p>{{ body }}</p>
+    </article>
+    {% endfor %}
+
+    <div class="article-cta-box" style="margin-top: 26px;">
+      <a href="{{ guide.cta_url }}" class="btn-play-all">{{ guide.cta_label }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

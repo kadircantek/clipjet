@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
+from app.guides import GUIDES, get_guide
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
 from app.media import extract_media_info, extract_transcript, get_download_token
 
@@ -57,7 +58,12 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
     if lang not in SUPPORTED_LANGS or tool not in TOOLS:
         raise HTTPException(status_code=404, detail="Not Found")
     ctx = _base_context(request, lang, tool)
-    tpl_name = "safe_zone.html" if tool == "safe_zone" else "index.html"
+    template_map = {
+        "safe_zone": "safe_zone.html",
+        "fonts": "fonts.html",
+        "char_counter": "char_counter.html",
+    }
+    tpl_name = template_map.get(tool, "index.html")
     return templates.TemplateResponse(request, tpl_name, ctx)
 
 
@@ -129,12 +135,37 @@ async def sitemap_xml() -> Response:
                 f"    <priority>{prio}</priority>\n"
                 "  </url>"
             )
-    for page, prio in (("about", "0.8"), ("tr/hakkimizda", "0.8"), ("privacy", "0.3"), ("terms", "0.3"), ("dmca", "0.3"), ("contact", "0.3")):
+    for page, prio in (
+        ("guides", "0.8"),
+        ("tr/rehberler", "0.8"),
+        ("about", "0.8"),
+        ("tr/hakkimizda", "0.8"),
+        ("privacy", "0.3"),
+        ("terms", "0.3"),
+        ("dmca", "0.3"),
+        ("contact", "0.3"),
+    ):
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/{page}</loc>\n"
             "    <changefreq>monthly</changefreq>\n"
             f"    <priority>{prio}</priority>\n"
+            "  </url>"
+        )
+    for g in GUIDES["en"]:
+        urls.append(
+            "  <url>\n"
+            f"    <loc>{settings.base_url}/guides/{g['slug']}</loc>\n"
+            "    <changefreq>monthly</changefreq>\n"
+            "    <priority>0.8</priority>\n"
+            "  </url>"
+        )
+    for g in GUIDES["tr"]:
+        urls.append(
+            "  <url>\n"
+            f"    <loc>{settings.base_url}/tr/rehberler/{g['slug']}</loc>\n"
+            "    <changefreq>monthly</changefreq>\n"
+            "    <priority>0.8</priority>\n"
             "  </url>"
         )
     xml = (
@@ -150,6 +181,78 @@ async def sitemap_xml() -> Response:
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok", "app": settings.site_name}
+
+
+# --- SEO Guides / Rehberler (TR & EN) ---
+@app.get("/guides", response_class=HTMLResponse)
+async def guides_list_en(request: Request) -> HTMLResponse:
+    ctx = _base_context(request, "en", "video")
+    ctx["guide_lang"] = "en"
+    ctx["guides"] = GUIDES["en"]
+    ctx["canonical_url"] = f"{settings.base_url}/guides"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/guides"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler"},
+        {"lang": "x-default", "href": f"{settings.base_url}/guides"},
+    ]
+    ctx["og_title"] = f"Creator Guides & Tutorials — {settings.site_name}"
+    ctx["og_description"] = "2026 step-by-step creator guides on downloads, transcripts, safe zones, and engagement."
+    return templates.TemplateResponse(request, "guides_list.html", ctx)
+
+
+@app.get("/rehberler", response_class=HTMLResponse)
+@app.get("/tr/rehberler", response_class=HTMLResponse)
+async def guides_list_tr(request: Request) -> HTMLResponse:
+    ctx = _base_context(request, "tr", "video")
+    ctx["guide_lang"] = "tr"
+    ctx["guides"] = GUIDES["tr"]
+    ctx["canonical_url"] = f"{settings.base_url}/tr/rehberler"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/guides"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler"},
+        {"lang": "x-default", "href": f"{settings.base_url}/guides"},
+    ]
+    ctx["og_title"] = f"İçerik Üretici Rehberleri — {settings.site_name}"
+    ctx["og_description"] = "TikTok, Bluesky, Threads, Safe Zone, altyazı çıkarma ve etkileşim oranı rehberleri."
+    return templates.TemplateResponse(request, "guides_list.html", ctx)
+
+
+@app.get("/guides/{slug}", response_class=HTMLResponse)
+async def guide_detail_en(request: Request, slug: str) -> HTMLResponse:
+    guide = get_guide("en", slug)
+    if not guide:
+        raise HTTPException(status_code=404, detail="Guide not found")
+    ctx = _base_context(request, "en", "video")
+    ctx["guide_lang"] = "en"
+    ctx["guide"] = guide
+    ctx["canonical_url"] = f"{settings.base_url}/guides/{slug}"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/guides/{slug}"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler/{guide['tr_slug']}"},
+        {"lang": "x-default", "href": f"{settings.base_url}/guides/{slug}"},
+    ]
+    ctx["og_title"] = guide["title"]
+    ctx["og_description"] = guide["description"]
+    return templates.TemplateResponse(request, "guide_detail.html", ctx)
+
+
+@app.get("/tr/rehberler/{slug}", response_class=HTMLResponse)
+async def guide_detail_tr(request: Request, slug: str) -> HTMLResponse:
+    guide = get_guide("tr", slug)
+    if not guide:
+        raise HTTPException(status_code=404, detail="Guide not found")
+    ctx = _base_context(request, "tr", "video")
+    ctx["guide_lang"] = "tr"
+    ctx["guide"] = guide
+    ctx["canonical_url"] = f"{settings.base_url}/tr/rehberler/{slug}"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/guides/{guide['en_slug']}"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler/{slug}"},
+        {"lang": "x-default", "href": f"{settings.base_url}/guides/{guide['en_slug']}"},
+    ]
+    ctx["og_title"] = guide["title"]
+    ctx["og_description"] = guide["description"]
+    return templates.TemplateResponse(request, "guide_detail.html", ctx)
 
 
 # --- Corporate About Pages (Bilwin Inc. / Bilwin Apps — SEO & AI Search / GEO) ---

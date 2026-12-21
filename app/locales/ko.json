@@ -1,0 +1,54 @@
+{
+  "lang_name": "한국어",
+  "nav": {"video": "동영상", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "썸네일"},
+  "tools": {
+    "video": {"title": "ClipJet - 무료 온라인 동영상 다운로더 (HD MP4)", "description": "앱 설치 없이 공개 SNS 동영상을 HD MP4 또는 MP3로 빠르게 무료 저장하세요.", "h1": "온라인 동영상 다운로더", "subtitle": "공개 SNS 동영상을 HD MP4로 무료·고속 저장하세요.", "placeholder": "동영상 링크를 붙여넣으세요...", "cta": "다운로드"},
+    "tiktok": {"title": "틱톡 동영상 저장 - 워터마크 없는 무료 HD 다운로더", "description": "공개 틱톡 동영상을 워터마크 없이 고화질 HD MP4로 무료 저장하세요.", "h1": "틱톡 동영상 저장 (워터마크 제거)", "subtitle": "공개 틱톡 영상을 로고 없는 HD MP4로 몇 초 만에 저장하세요.", "placeholder": "틱톡 링크를 붙여넣으세요...", "cta": "틱톡 저장"},
+    "instagram": {"title": "인스타그램 릴스 & 동영상 저장 무료 HD", "description": "공개 인스타그램 릴스와 영상을 앱 없이 HD MP4로 무료 저장하세요.", "h1": "인스타그램 릴스 & 동영상 저장", "subtitle": "공개 릴스 영상을 원클릭으로 HD MP4 저장.", "placeholder": "인스타그램 링크를 붙여넣으세요...", "cta": "릴스 저장"},
+    "twitter": {"title": "트위터(X) 동영상 저장 무료 HD MP4", "description": "공개 X(트위터) 동영상을 브라우저에서 바로 HD MP4로 저장하세요.", "h1": "X (트위터) 동영상 저장", "subtitle": "공개 X 동영상을 HD MP4로 빠르게 저장하세요.", "placeholder": "X 링크를 붙여넣으세요...", "cta": "저장하기"},
+    "mp3": {"title": "ClipJet MP3 - 동영상 오디오 무료 추출", "description": "공개 동영상에서 고음질 오디오를 온라인으로 간편하게 추출하세요.", "h1": "동영상 오디오 추출 (MP3)", "subtitle": "동영상 링크에서 소리만 깔끔하게 추출하세요.", "placeholder": "동영상 링크를 붙여넣으세요...", "cta": "오디오 추출"},
+    "thumbnail": {"title": "ClipJet 썸네일 - HD 동영상 커버 이미지 저장", "description": "공개 동영상의 고해상도 썸네일 이미지를 한 번에 저장하세요.", "h1": "HD 썸네일 다운로더", "subtitle": "고화질 커버 이미지를 클릭 한 번으로 저장하세요.", "placeholder": "동영상 링크를 붙여넣으세요...", "cta": "이미지 가져오기"}
+  },
+  "ui": {"paste": "붙여넣기", "loading": "링크 분석 중...", "download_another": "다른 영상 저장", "disclaimer_short": "ClipJet은 공개 미디어를 위한 독립 도구입니다. 저작권을 존중해 주세요.", "ad_label": "광고"},
+  "highlights": [
+    {"icon": "⚡", "title": "초고속", "desc": "대기 시간 없이 즉시 다운로드."},
+    {"icon": "HD", "title": "고화질", "desc": "선명한 HD MP4 및 깨끗한 오디오."},
+    {"icon": "∞", "title": "100% 무료", "desc": "회원가입 및 앱 설치 불필요."}
+  ],
+  "howto": {
+    "h2": "온라인 동영상 저장 방법",
+    "intro": "아이폰, 안드로이드, 윈도우, 맥 브라우저에서 3단계로 완료:",
+    "steps": [
+      {"title": "링크 복사", "desc": "공개 동영상에서 공유 → 링크 복사를 누르세요."},
+      {"title": "ClipJet에 붙여넣기", "desc": "붙여넣기 후 다운로드 버튼을 클릭하세요."},
+      {"title": "기기 저장", "desc": "원하는 HD MP4 또는 오디오를 선택해 저장하세요."}
+    ]
+  },
+  "features": {
+    "h2": "왜 ClipJet인가요?",
+    "items": [
+      {"title": "앱 설치 불필요", "desc": "Chrome, Safari, Edge에서 바로 작동."},
+      {"title": "모바일 & PC 지원", "desc": "어느 기기에서나 1초 만에 로딩."},
+      {"title": "MP4 & 오디오", "desc": "영상 전체 또는 오디오만 선택 저장."},
+      {"title": "로그인 없음", "desc": "계정이나 비밀번호를 요구하지 않습니다."},
+      {"title": "개인정보 보호", "desc": "서버에 파일을 저장하지 않습니다."},
+      {"title": "다국어 지원", "desc": "전 세계 15개 언어 지원."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "아이폰 및 안드로이드 저장 방법",
+    "mobile_text": "모바일에서 공개 동영상 링크를 복사해 Safari 또는 Chrome에서 위 입력창에 붙여넣으세요.",
+    "pc_h3": "윈도우 및 맥 저장 방법",
+    "pc_text": "브라우저 주소창의 URL을 복사해 ClipJet에 붙여넣고 화질을 선택하세요."
+  },
+  "faq": {
+    "h2": "자주 묻는 질문",
+    "items": [
+      {"q": "ClipJet은 무료인가요?", "a": "네, 회원가입 없이 100% 무료입니다."},
+      {"q": "비공개 계정 영상도 저장되나요?", "a": "아니요, 공개된 링크만 지원합니다."},
+      {"q": "파일은 어디에 저장되나요?", "a": "브라우저의 기본 다운로드 폴더에 저장됩니다."}
+    ]
+  },
+  "errors": {"invalid_url": "유효한 공개 http/https 동영상 URL을 입력해 주세요.", "fetch_failed": "미디어를 가져올 수 없습니다. 공개 게시물인지 확인해 주세요."},
+  "footer": {"privacy": "개인정보처리방침", "terms": "이용약관", "dmca": "DMCA", "contact": "문의", "copyright": "All rights reserved."}
+}

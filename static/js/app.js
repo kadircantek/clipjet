@@ -137,6 +137,86 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // 7. Şık Yazı Tipi (Fancy Font Generator - 100% Client-Side)
+  const fontInput = document.getElementById("font-input");
+  const fontResults = document.getElementById("font-results");
+  if (fontInput && fontResults) {
+    const mapOffset = (text, upperStart, lowerStart, digitStart) =>
+      Array.from(text).map((ch) => {
+        const code = ch.codePointAt(0);
+        if (code >= 65 && code <= 90 && upperStart) return String.fromCodePoint(upperStart + (code - 65));
+        if (code >= 97 && code <= 122 && lowerStart) return String.fromCodePoint(lowerStart + (code - 97));
+        if (code >= 48 && code <= 57 && digitStart) return String.fromCodePoint(digitStart + (code - 48));
+        return ch;
+      }).join("");
+
+    const styles = [
+      { name: "Bold Serif", fn: (t) => mapOffset(t, 0x1D400, 0x1D41A, 0x1D7CE) },
+      { name: "Bold Sans", fn: (t) => mapOffset(t, 0x1D5D4, 0x1D5EE, 0x1D7EC) },
+      { name: "Italic Sans", fn: (t) => mapOffset(t, 0x1D608, 0x1D622, 0) },
+      { name: "Bold Italic", fn: (t) => mapOffset(t, 0x1D63C, 0x1D656, 0) },
+      { name: "Script / Cursive", fn: (t) => mapOffset(t, 0x1D4D0, 0x1D4EA, 0) },
+      { name: "Gothic / Fraktur", fn: (t) => mapOffset(t, 0x1D56C, 0x1D586, 0) },
+      { name: "Double-Struck", fn: (t) => mapOffset(t, 0x1D538, 0x1D552, 0x1D7D8) },
+      { name: "Monospace", fn: (t) => mapOffset(t, 0x1D670, 0x1D68A, 0x1D7F6) },
+      { name: "Bubble / Circled", fn: (t) => mapOffset(t, 0x24B6, 0x24D0, 0) },
+      { name: "Fullwidth Aesthetic", fn: (t) => mapOffset(t, 0xFF21, 0xFF41, 0xFF10) },
+      { name: "Sparkle Frame", fn: (t) => `✨ ${t} ✨` },
+      { name: "Crown Frame", fn: (t) => `♛ ${mapOffset(t, 0x1D5D4, 0x1D5EE, 0x1D7EC)} ♛` },
+      { name: "Brackets", fn: (t) => `【 ${t} 】` },
+      { name: "Spaced Out", fn: (t) => Array.from(t).join(" ") },
+    ];
+
+    const renderFonts = () => {
+      const val = fontInput.value.trim() || "Bilwin Apps";
+      fontResults.innerHTML = styles.map((s) => {
+        const out = s.fn(val);
+        const safeOut = out.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+        return `<div class="font-card"><div><small>${s.name}</small><div class="font-preview">${safeOut}</div></div><button type="button" class="btn-mini-copy" data-copy-text="${safeOut}">Copy</button></div>`;
+      }).join("");
+    };
+    renderFonts();
+    fontInput.addEventListener("input", renderFonts);
+  }
+
+  // 8. Sosyal Medya Karakter & Limit Sayacı (100% Client-Side)
+  const ccInput = document.getElementById("cc-input");
+  if (ccInput) {
+    const charsEl = document.getElementById("cc-chars");
+    const wordsEl = document.getElementById("cc-words");
+    const linesEl = document.getElementById("cc-lines");
+    const tagsEl = document.getElementById("cc-tags");
+    const cards = document.querySelectorAll("#cc-limits .limit-card");
+
+    const updateCounts = () => {
+      const val = ccInput.value;
+      const charCount = Array.from(val).length;
+      const wordCount = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const lineCount = val ? val.split(/\r?\n/).length : 0;
+      const tagCount = (val.match(/#[\w\u00C0-\u024F]+/g) || []).length;
+
+      if (charsEl) charsEl.textContent = `${charCount} chars`;
+      if (wordsEl) wordsEl.textContent = `${wordCount} words`;
+      if (linesEl) linesEl.textContent = `${lineCount} lines`;
+      if (tagsEl) tagsEl.textContent = `${tagCount} #hashtags`;
+
+      cards.forEach((card) => {
+        const max = parseInt(card.getAttribute("data-limit") || "100", 10);
+        const pct = Math.min(100, Math.round((charCount / max) * 100));
+        const valSpan = card.querySelector(".limit-val");
+        const fill = card.querySelector(".limit-fill");
+        if (valSpan) valSpan.textContent = `${charCount} / ${max}`;
+        if (fill) {
+          fill.style.width = `${pct}%`;
+          fill.style.background = charCount > max ? "#ef4444" : (pct > 85 ? "#f59e0b" : "#10b981");
+        }
+        card.classList.toggle("over-limit", charCount > max);
+      });
+    };
+    updateCounts();
+    ccInput.addEventListener("input", updateCounts);
+  }
 });
 
 function downloadTextFile(elementId, filename) {

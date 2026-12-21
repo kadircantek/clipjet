@@ -1,0 +1,54 @@
+{
+  "lang_name": "Tiếng Việt",
+  "nav": {"video": "Video", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "Ảnh bìa"},
+  "tools": {
+    "video": {"title": "ClipJet - Tải Video Trực Tuyến Miễn Phí HD MP4", "description": "Tải video mạng xã hội công khai chất lượng HD MP4 hoặc MP3 nhanh và miễn phí.", "h1": "Tải Video Trực Tuyến", "subtitle": "Lưu video công khai chuẩn HD MP4 nhanh, miễn phí, không cần cài app.", "placeholder": "Dán liên kết video vào đây...", "cta": "Tải xuống"},
+    "tiktok": {"title": "Tải Video TikTok Không Logo Miễn Phí HD MP4", "description": "Tải video TikTok công khai không hình mờ (watermark) chất lượng HD MP4 miễn phí.", "h1": "Tải TikTok Không Logo", "subtitle": "Lưu video TikTok công khai không dính logo chuẩn HD MP4 trong vài giây.", "placeholder": "Dán liên kết TikTok vào đây...", "cta": "Tải TikTok"},
+    "instagram": {"title": "Tải Reels & Video Instagram Miễn Phí HD", "description": "Lưu Reels và video Instagram công khai chuẩn HD MP4 trực tuyến miễn phí.", "h1": "Tải Instagram Reels & Video", "subtitle": "Tải Reels Instagram công khai chất lượng HD MP4 chỉ với một chạm.", "placeholder": "Dán liên kết Instagram vào đây...", "cta": "Tải Reels"},
+    "twitter": {"title": "Tải Video Twitter (X) Miễn Phí HD MP4", "description": "Tải video X (Twitter) công khai chuẩn HD MP4 trực tiếp trên trình duyệt.", "h1": "Tải Video X (Twitter)", "subtitle": "Lưu video X / Twitter công khai chuẩn HD MP4 nhanh chóng.", "placeholder": "Dán liên kết X vào đây...", "cta": "Tải xuống"},
+    "mp3": {"title": "ClipJet MP3 - Tách Nhạc Từ Video Miễn Phí", "description": "Tách và tải âm thanh chất lượng cao từ liên kết video công khai.", "h1": "Chuyển Video Sang MP3", "subtitle": "Tách âm thanh sắc nét từ video công khai trong vài giây.", "placeholder": "Dán liên kết video vào đây...", "cta": "Tách Âm Thanh"},
+    "thumbnail": {"title": "ClipJet - Tải Ảnh Bìa Video HD Miễn Phí", "description": "Tải ảnh thu nhỏ (thumbnail) độ phân giải cao của video công khai.", "h1": "Tải Ảnh Bìa Video HD", "subtitle": "Lưu ảnh bìa video sắc nét chỉ với một cú nhấp.", "placeholder": "Dán liên kết video vào đây...", "cta": "Lấy Ảnh Bìa"}
+  },
+  "ui": {"paste": "Dán", "loading": "Đang phân tích liên kết...", "download_another": "Tải video khác", "disclaimer_short": "ClipJet là công cụ độc lập dành cho nội dung công khai.", "ad_label": "Quảng cáo"},
+  "highlights": [
+    {"icon": "⚡", "title": "Siêu Nhanh", "desc": "Tải trực tiếp không cần chờ đợi."},
+    {"icon": "HD", "title": "Chất Lượng HD", "desc": "Video MP4 sắc nét và âm thanh rõ ràng."},
+    {"icon": "∞", "title": "Miễn Phí 100%", "desc": "Không cần đăng ký hay cài ứng dụng."}
+  ],
+  "howto": {
+    "h2": "Cách tải video trực tuyến?",
+    "intro": "ClipJet hoạt động mượt mà trên Android, iPhone, Windows và Mac:",
+    "steps": [
+      {"title": "Sao chép liên kết", "desc": "Mở video công khai và chọn Chia sẻ → Sao chép liên kết."},
+      {"title": "Dán vào ClipJet", "desc": "Nhấn nút Dán sau đó nhấn Tải xuống."},
+      {"title": "Lưu về thiết bị", "desc": "Chọn định dạng HD MP4 hoặc Âm thanh để lưu ngay."}
+    ]
+  },
+  "features": {
+    "h2": "Tại sao chọn ClipJet?",
+    "items": [
+      {"title": "Không Cần Cài App", "desc": "Chạy trực tiếp trên Chrome, Safari, Firefox."},
+      {"title": "Điện Thoại & Máy Tính", "desc": "Tải trang siêu nhanh trên mọi kết nối."},
+      {"title": "Hỗ Trợ MP4 & Âm Thanh", "desc": "Tải trọn video hoặc chỉ lấy file nhạc."},
+      {"title": "Không Cần Đăng Nhập", "desc": "Không bao giờ yêu cầu mật khẩu."},
+      {"title": "Bảo Mật Riêng Tư", "desc": "Không lưu trữ tệp của bạn trên máy chủ."},
+      {"title": "Đa Ngôn Ngữ", "desc": "Hỗ trợ 15 ngôn ngữ phổ biến."}
+    ]
+  },
+  "guides": {
+    "mobile_h3": "Tải trên iPhone & Android",
+    "mobile_text": "Sao chép liên kết video công khai trên điện thoại rồi dán vào ô phía trên bằng Safari hoặc Chrome.",
+    "pc_h3": "Tải trên Windows & Mac",
+    "pc_text": "Sao chép URL từ trình duyệt, dán vào ClipJet và chọn chất lượng mong muốn."
+  },
+  "faq": {
+    "h2": "Câu Hỏi Thường Gặp",
+    "items": [
+      {"q": "ClipJet có miễn phí không?", "a": "Có, miễn phí 100% và không cần tài khoản."},
+      {"q": "Có tải được tài khoản riêng tư không?", "a": "Không, chỉ hỗ trợ liên kết công khai."},
+      {"q": "Video được lưu ở đâu?", "a": "Trong thư mục Tải xuống (Downloads) mặc định của trình duyệt."}
+    ]
+  },
+  "errors": {"invalid_url": "Vui lòng nhập đường dẫn http/https công khai hợp lệ.", "fetch_failed": "Không thể lấy video. Hãy đảm bảo bài đăng ở chế độ công khai."},
+  "footer": {"privacy": "Bảo mật", "terms": "Điều khoản", "dmca": "DMCA", "contact": "Liên hệ", "copyright": "All rights reserved."}
+}

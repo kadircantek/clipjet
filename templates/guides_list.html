@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{% if guide_lang == 'tr' %}Rehberler &amp; İpuçları — {{ settings.site_name }} ({{ settings.brand_suite }}){% else %}Creator Guides &amp; Tutorials — {{ settings.site_name }} ({{ settings.brand_suite }}){% endif %}{% endblock %}
+{% block description %}{% if guide_lang == 'tr' %}TikTok, Bluesky, Threads, Safe Zone, altyazı çıkarma ve etkileşim oranı hesaplama üzerine güncel 2026 rehberleri.{% else %}2026 step-by-step creator guides on TikTok downloads, Bluesky &amp; Threads videos, transcript extraction, safe zones, and engagement rate.{% endif %}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{% if guide_lang == 'tr' %}ClipJet Rehberler{% else %}ClipJet Creator Guides{% endif %}",
+  "url": "{{ canonical_url }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ settings.company_name }}",
+    "alternateName": "{{ settings.brand_suite }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <span class="about-pill">{{ settings.site_name }} • {{ settings.brand_suite }}</span>
+    <h1>{% if guide_lang == 'tr' %}İçerik Üretici Rehberleri (2026){% else %}Creator Guides &amp; Tutorials (2026){% endif %}</h1>
+    <p class="about-lead">{% if guide_lang == 'tr' %}Video indirme, altyazı çıkarma, Safe Zone piksel ölçüleri ve sosyal medya büyüme rehberleri.{% else %}Actionable tutorials on downloading videos cleanly, extracting transcripts, safe zone margins, and growing engagement.{% endif %}</p>
+    <div class="about-lang-switch">
+      <a href="/tr/rehberler" class="pill-link {% if guide_lang == 'tr' %}active{% endif %}">Türkçe</a>
+      <a href="/guides" class="pill-link {% if guide_lang == 'en' %}active{% endif %}">English</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container guide-list-grid">
+    {% for g in guides %}
+    <a href="{% if guide_lang == 'tr' %}/tr/rehberler/{{ g.slug }}{% else %}/guides/{{ g.slug }}{% endif %}" class="guide-article-card">
+      <span class="badge-platform">{{ g.badge }}</span>
+      <h2>{{ g.title }}</h2>
+      <p>{{ g.description }}</p>
+      <span class="play-cta">{% if guide_lang == 'tr' %}Rehberi Oku →{% else %}Read Guide →{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

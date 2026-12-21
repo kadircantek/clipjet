@@ -1,0 +1,17 @@
+{
+  "name": "ClipJet by Bilwin Apps",
+  "short_name": "ClipJet",
+  "description": "Free ultra-fast online video downloader, transcript extractor, and social media creator tools by Bilwin Inc.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.fonts.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.fonts.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <label class="creator-label" for="font-input">{% if lang == 'tr' %}Metnini Yaz (Anında 14+ Stil Oluşur):{% else %}Type Your Text (Generates 14+ Styles Instantly):{% endif %}</label>
+      <input id="font-input" type="text" class="tool-text-input" placeholder="{{ t.tools.fonts.placeholder }}" value="Bilwin Apps" />
+
+      <div class="invis-bar">
+        <span>{% if lang == 'tr' %}👻 Instagram / TikTok Görünmez Boşluk Karakteri:{% else %}👻 Instagram / TikTok Invisible Blank Space:{% endif %}</span>
+        <button type="button" class="btn-mini-copy" data-copy-text="⠀">{% if lang == 'tr' %}Görünmez Boşluğu Kopyala{% else %}Copy Invisible Space{% endif %}</button>
+      </div>
+    </div>
+
+    <div id="font-results" class="font-grid"></div>
+  </div>
+</section>
+{% endblock %}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e1b4b" />
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="manifest" href="/static/manifest.json" />
   <title>{% block title %}{{ t.tools[tool].title }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t.tools[tool].description }}{% endblock %}" />
   <link rel="canonical" href="{{ canonical_url }}" />
@@ -175,8 +176,11 @@
         <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
         <a href="{{ nav_urls.transcript }}">{{ t.nav.transcript }}</a>
         <a href="{{ nav_urls.safe_zone }}">{{ t.nav.safe_zone }}</a>
+        <a href="{{ nav_urls.fonts }}">{{ t.nav.fonts }}</a>
+        <a href="{{ nav_urls.char_counter }}">{{ t.nav.char_counter }}</a>
       </div>
       <div class="footer-links footer-legal">
+        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}">{% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}">{% if lang == 'tr' %}Hakkımızda ({{ settings.brand_suite }}){% else %}About {{ settings.brand_suite }}{% endif %}</a>
         <a href="/privacy">{{ t.footer.privacy }}</a>
         <a href="/terms">{{ t.footer.terms }}</a>
