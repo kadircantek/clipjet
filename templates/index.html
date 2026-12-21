@@ -34,9 +34,9 @@
 
     <div id="result-area" class="result-area"></div>
 
-    <!-- Hero Ad Slot (En yüksek tıklama alan konum) -->
+    <!-- Hero Ad Slot (Sadece ADSENSE_CLIENT_ID tanımlıysa gösterilir) -->
+    {% if settings.adsense_client_id and settings.adsense_slot_hero %}
     <div class="ad-slot ad-slot-hero">
-      {% if settings.adsense_client_id and settings.adsense_slot_hero %}
       <ins class="adsbygoogle"
            style="display:block"
            data-ad-client="{{ settings.adsense_client_id }}"
@@ -44,12 +44,8 @@
            data-ad-format="auto"
            data-full-width-responsive="true"></ins>
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      {% else %}
-      <div class="ad-placeholder">
-        <span>{{ t.ui.ad_label }} • 728×90 / Responsive AdSense Slot (.env)</span>
-      </div>
-      {% endif %}
     </div>
+    {% endif %}
   </div>
 </section>
 
@@ -116,8 +112,8 @@
       </div>
 
       <!-- In-Content Ad Slot -->
+      {% if settings.adsense_client_id and settings.adsense_slot_incontent %}
       <div class="ad-slot ad-slot-wide">
-        {% if settings.adsense_client_id and settings.adsense_slot_incontent %}
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="{{ settings.adsense_client_id }}"
@@ -125,12 +121,8 @@
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        {% else %}
-        <div class="ad-placeholder">
-          <span>{{ t.ui.ad_label }} • In-Content Responsive AdSense Slot (.env)</span>
-        </div>
-        {% endif %}
       </div>
+      {% endif %}
     </div>
   </section>
 

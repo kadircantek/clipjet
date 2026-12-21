@@ -57,7 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       await navigator.clipboard.writeText(text.trim());
       const orig = btn.innerHTML;
-      btn.textContent = "✓ Copied!";
+      const isTr = (document.documentElement.lang || "").startsWith("tr");
+      btn.textContent = isTr ? "✓ Kopyalandı!" : "✓ Copied!";
       setTimeout(() => { btn.innerHTML = orig; }, 1600);
     } catch {
       /* fallback ignored */
@@ -168,12 +169,14 @@ document.addEventListener("DOMContentLoaded", () => {
       { name: "Spaced Out", fn: (t) => Array.from(t).join(" ") },
     ];
 
+    const isTr = (document.documentElement.lang || "").startsWith("tr");
     const renderFonts = () => {
       const val = fontInput.value.trim() || "Bilwin Apps";
+      const copyLabel = isTr ? "Kopyala" : "Copy";
       fontResults.innerHTML = styles.map((s) => {
         const out = s.fn(val);
         const safeOut = out.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-        return `<div class="font-card"><div><small>${s.name}</small><div class="font-preview">${safeOut}</div></div><button type="button" class="btn-mini-copy" data-copy-text="${safeOut}">Copy</button></div>`;
+        return `<div class="font-card"><div><small>${s.name}</small><div class="font-preview">${safeOut}</div></div><button type="button" class="btn-mini-copy" data-copy-text="${safeOut}">${copyLabel}</button></div>`;
       }).join("");
     };
     renderFonts();
@@ -196,10 +199,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const lineCount = val ? val.split(/\r?\n/).length : 0;
       const tagCount = (val.match(/#[\w\u00C0-\u024F]+/g) || []).length;
 
-      if (charsEl) charsEl.textContent = `${charCount} chars`;
-      if (wordsEl) wordsEl.textContent = `${wordCount} words`;
-      if (linesEl) linesEl.textContent = `${lineCount} lines`;
-      if (tagsEl) tagsEl.textContent = `${tagCount} #hashtags`;
+      const isTr = (document.documentElement.lang || "").startsWith("tr");
+      if (charsEl) charsEl.textContent = isTr ? `${charCount} karakter` : `${charCount} ${charCount === 1 ? "char" : "chars"}`;
+      if (wordsEl) wordsEl.textContent = isTr ? `${wordCount} kelime` : `${wordCount} ${wordCount === 1 ? "word" : "words"}`;
+      if (linesEl) linesEl.textContent = isTr ? `${lineCount} satır` : `${lineCount} ${lineCount === 1 ? "line" : "lines"}`;
+      if (tagsEl) tagsEl.textContent = `${tagCount} #hashtag`;
 
       cards.forEach((card) => {
         const max = parseInt(card.getAttribute("data-limit") || "100", 10);
