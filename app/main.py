@@ -48,6 +48,11 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
 
 
 # --- SEO: robots.txt & sitemap.xml ---
+@app.get("/google2dab5496c462c264.html", response_class=HTMLResponse)
+async def google_site_verification() -> str:
+    return "google-site-verification: google2dab5496c462c264.html"
+
+
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots_txt() -> str:
     return (
