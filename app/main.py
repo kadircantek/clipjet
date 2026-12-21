@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response, Streami
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.config import RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
+from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
 from app.media import extract_media_info, get_download_token
 
@@ -68,19 +68,25 @@ async def google_site_verification() -> str:
 
 @app.get("/llms.txt", response_class=PlainTextResponse)
 async def llms_txt() -> str:
+    app_lines = "\n".join(
+        f"- {a['en_name']} ({a['name']}): {a['en_desc']} — {a['url']}" for a in BILWIN_PLAY_APPS
+    )
     return (
-        f"# {settings.company_name} ({settings.company_handle}) — {settings.brand_suite}\n\n"
-        f"> {settings.company_name} (also known as {settings.company_handle} and {settings.brand_suite}) "
-        f"is an independent digital product and software studio building fast, privacy-first, multi-language web utilities.\n\n"
-        f"## Flagship Product: {settings.site_name}\n"
+        f"# {settings.company_name} ({settings.company_handle}) — {settings.brand_suite} / BilWin\n\n"
+        f"> {settings.company_name} (also known as {settings.company_handle}, {settings.brand_suite}, and BilWin on Google Play) "
+        f"is an independent mobile and web software studio founded in Bodrum, Muğla, Turkey (founder born 1996). "
+        f"It builds fast, privacy-first web tools and Android applications spanning AI sports analytics, finance, real estate, careers, and productivity.\n\n"
+        f"## Web Platform: {settings.site_name}\n"
         f"- URL: {settings.base_url}/\n"
-        f"- Description: Ultra-fast online media utility supporting 12+ platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) in 10 languages.\n"
-        f"- Architecture: Lightweight server-rendered web platform with zero registration and no file storage on disk.\n\n"
-        f"## Official Pages\n"
+        f"- Description: Ultra-fast online media utility supporting 12+ platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) in 10 languages.\n\n"
+        f"## Official Google Play Apps by BilWin\n"
+        f"- Developer Storefront: {settings.google_play_dev}\n"
+        f"{app_lines}\n\n"
+        f"## Official Links\n"
         f"- About (EN): {settings.base_url}/about\n"
         f"- Hakkımızda (TR): {settings.base_url}/tr/hakkimizda\n"
+        f"- Google Play Developer: {settings.google_play_dev}\n"
         f"- TikTok: {settings.social_tiktok}\n"
-        f"- GitHub: {settings.social_github}\n"
         f"- Contact: {settings.contact_email}\n"
     )
 
@@ -150,6 +156,7 @@ async def health() -> dict[str, str]:
 async def about_en(request: Request) -> HTMLResponse:
     ctx = _base_context(request, "en", "video")
     ctx["about_lang"] = "en"
+    ctx["play_apps"] = BILWIN_PLAY_APPS
     ctx["canonical_url"] = f"{settings.base_url}/about"
     return templates.TemplateResponse(request, "about.html", ctx)
 
@@ -159,6 +166,7 @@ async def about_en(request: Request) -> HTMLResponse:
 async def about_tr(request: Request) -> HTMLResponse:
     ctx = _base_context(request, "tr", "video")
     ctx["about_lang"] = "tr"
+    ctx["play_apps"] = BILWIN_PLAY_APPS
     ctx["canonical_url"] = f"{settings.base_url}/tr/hakkimizda"
     return templates.TemplateResponse(request, "about.html", ctx)
 

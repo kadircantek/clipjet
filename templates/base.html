@@ -33,12 +33,18 @@
       {
         "@type": "Organization",
         "name": "{{ settings.company_name }}",
-        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "{{ settings.site_name }}"],
+        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "BilWin", "{{ settings.site_name }}"],
         "url": "{{ settings.base_url }}/",
         "email": "{{ settings.contact_email }}",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bodrum",
+          "addressRegion": "Muğla",
+          "addressCountry": "TR"
+        },
         "sameAs": [
-          "{{ settings.social_tiktok }}",
-          "{{ settings.social_github }}"
+          "{{ settings.google_play_dev }}",
+          "{{ settings.social_tiktok }}"
         ]
       },
       {
@@ -178,7 +184,9 @@
         <span>Built &amp; Powered by</span>
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}"><strong>{{ settings.company_name }}</strong> ({{ settings.brand_suite }})</a>
         <span>•</span>
-        <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a>
+        <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">Google Play (BilWin)</a>
+        <span>•</span>
+        <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a>
       </div>
 
       <p class="footer-disclaimer">{{ t.ui.disclaimer_short }}</p>

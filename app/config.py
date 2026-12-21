@@ -11,7 +11,9 @@ class Settings:
     base_url: str = os.getenv("BASE_URL", "http://localhost:8000").rstrip("/")
     contact_email: str = os.getenv("CONTACT_EMAIL", "contact@bilwin.inc")
     social_tiktok: str = os.getenv("SOCIAL_TIKTOK", "https://www.tiktok.com/@bilwin_inc")
-    social_github: str = os.getenv("SOCIAL_GITHUB", "https://github.com/kadircantek")
+    google_play_dev: str = os.getenv(
+        "GOOGLE_PLAY_DEV", "https://play.google.com/store/apps/developer?id=BilWin"
+    )
     adsense_client_id: str = os.getenv("ADSENSE_CLIENT_ID", "")
     adsense_slot_hero: str = os.getenv("ADSENSE_SLOT_HERO", "")
     adsense_slot_incontent: str = os.getenv("ADSENSE_SLOT_INCONTENT", "")
@@ -22,6 +24,57 @@ class Settings:
 
 
 settings = Settings()
+
+BILWIN_PLAY_APPS: list[dict[str, str]] = [
+    {
+        "name": "AI Spor Analiz",
+        "en_name": "AI Sport Analysis: Pro Stats",
+        "icon": "⚽",
+        "tr_desc": "Yapay zeka destekli futbol & basketbol veri ve istatistik analiz uygulaması.",
+        "en_desc": "AI-powered football & basketball statistics and data exploration app.",
+        "url": "https://play.google.com/store/apps/details?id=com.aisporanaliz.app",
+    },
+    {
+        "name": "ChartNova",
+        "en_name": "ChartNova",
+        "icon": "📈",
+        "tr_desc": "Gelişmiş grafik ve piyasa takip terminali.",
+        "en_desc": "Modern chart and market analysis terminal for Android.",
+        "url": "https://play.google.com/store/apps/details?id=app.chartnova.terminal",
+    },
+    {
+        "name": "Mesailerim: Fazla Mesai Takip",
+        "en_name": "Mesailerim: Overtime Tracker",
+        "icon": "⏱️",
+        "tr_desc": "Çalışanlar için pratik fazla mesai, vardiya ve kazanç hesaplama aracı.",
+        "en_desc": "Smart overtime, shift, and salary calculation tracker.",
+        "url": "https://play.google.com/store/apps/details?id=app.mesailerim.android",
+    },
+    {
+        "name": "EvimCep: Satılık & Kiralık Ev",
+        "en_name": "EvimCep: Real Estate & Rentals",
+        "icon": "🏠",
+        "tr_desc": "Hızlı ve modern satılık & kiralık konut ilan platformu.",
+        "en_desc": "Fast mobile real estate platform for homes for sale and rent.",
+        "url": "https://play.google.com/store/apps/details?id=app.evimcep.android",
+    },
+    {
+        "name": "İş İlanları - İşBuldum",
+        "en_name": "İşBuldum: Job Listings",
+        "icon": "💼",
+        "tr_desc": "Güncel iş ilanlarına hızlı erişim sağlayan mobil kariyer uygulaması.",
+        "en_desc": "Mobile career and job listings app for quick job discovery.",
+        "url": "https://play.google.com/store/apps/details?id=app.lanm.android",
+    },
+    {
+        "name": "TrancheX",
+        "en_name": "TrancheX",
+        "icon": "🛡️",
+        "tr_desc": "Akıllı finansal takip ve kademeli yönetim yardımcısı.",
+        "en_desc": "Smart financial tracking and structured guard utility.",
+        "url": "https://play.google.com/store/apps/details?id=app.tranchex.smartguard",
+    },
+]
 
 SUPPORTED_LANGS: dict[str, str] = {
     "en": "English",

@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block description %}
-  {% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc) ve Bilwin Apps hakkında kurumsal bilgiler: vizyonumuz, geliştirdiğimiz hızlı web araçları, ClipJet medya platformu ve iletişim kanallarımız.{% else %}Official profile of Bilwin Inc. (bilwin.inc) and Bilwin Apps — an independent digital studio building fast, privacy-first web utilities and creator tools including ClipJet.{% endif %}
+  {% if about_lang == 'tr' %}Muğla Bodrum merkezli Bilwin Inc. (bilwin.inc / Bilwin Apps) hakkında: kurucu hikayesi, Google Play uygulamalarımız (AI Spor Analiz, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX) ve ClipJet.{% else %}Official profile of Bilwin Inc. (bilwin.inc / Bilwin Apps) based in Bodrum, Muğla, Turkey — building fast web tools and Google Play apps including AI Sport Analysis, ChartNova, Mesailerim, EvimCep, İşBuldum, and TrancheX.{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -21,19 +21,25 @@
       "mainEntity": {
         "@type": "Organization",
         "name": "{{ settings.company_name }}",
-        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "Bilwin"],
+        "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "BilWin"],
         "url": "{{ settings.base_url }}/",
         "email": "{{ settings.contact_email }}",
-        "description": "Bilwin Inc. (Bilwin Apps) is an independent software and digital product studio building high-speed, multi-language web utilities and creator tools such as ClipJet.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bodrum",
+          "addressRegion": "Muğla",
+          "addressCountry": "TR"
+        },
+        "description": "Bilwin Inc. (Bilwin Apps / BilWin) is an independent mobile and web software studio based in Bodrum, Muğla, Turkey, founded by a 1996-born Turkish software entrepreneur creating Android applications and high-speed web utilities.",
         "sameAs": [
-          "{{ settings.social_tiktok }}",
-          "{{ settings.social_github }}"
+          "{{ settings.google_play_dev }}",
+          "{{ settings.social_tiktok }}"
         ],
         "knowsAbout": [
-          "Web Applications",
-          "Online Media Processing Tools",
-          "Creator Productivity Utilities",
-          "Multi-language Web Platforms"
+          "Android Mobile Applications",
+          "AI Sports Data Analytics",
+          "Financial & Productivity Tools",
+          "Online Media Processing Utilities"
         ]
       }
     },
@@ -42,18 +48,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc) kimdir?{% else %}What is Bilwin Inc. (bilwin.inc)?{% endif %}",
+          "name": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc / Bilwin Apps) kimdir?{% else %}Who is Bilwin Inc. (bilwin.inc / Bilwin Apps)?{% endif %}",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc / Bilwin Apps), içerik üreticileri ve günlük internet kullanıcıları için ultra hızlı, gizlilik odaklı ve çok dilli web araçları geliştiren bağımsız bir yazılım ve dijital ürün stüdyosudur.{% else %}Bilwin Inc. (bilwin.inc / Bilwin Apps) is an independent software and digital product studio creating ultra-fast, privacy-first, multi-language web utilities for creators and everyday users worldwide.{% endif %}"
+            "text": "{% if about_lang == 'tr' %}Bilwin Inc. (Bilwin Apps / Google Play'de BilWin), 1996 doğumlu ve Muğla Bodrum merkezli bağımsız bir yazılım girişimcisi tarafından kurulan mobil uygulama ve web araçları stüdyosudur.{% else %}Bilwin Inc. (Bilwin Apps / BilWin on Google Play) is an independent mobile and web software studio founded in Bodrum, Muğla, Turkey by a 1996-born software developer.{% endif %}"
           }
         },
         {
           "@type": "Question",
-          "name": "{% if about_lang == 'tr' %}Bilwin Apps hangi ürünleri geliştiriyor?{% else %}What products does Bilwin Apps build?{% endif %}",
+          "name": "{% if about_lang == 'tr' %}BilWin'in Google Play'deki uygulamaları nelerdir?{% else %}What apps has BilWin published on Google Play?{% endif %}",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "{% if about_lang == 'tr' %}Bilwin Apps ekosisteminin amiral gemisi ürünü olan ClipJet, 10 farklı dilde 12'den fazla platform için tarayıcı tabanlı hızlı medya ve içerik araçları sunar.{% else %}Bilwin Apps develops lightweight browser-based tools led by ClipJet, a 10-language online media utility supporting 12+ platforms with zero app installation required.{% endif %}"
+            "text": "{% if about_lang == 'tr' %}BilWin'in Google Play'de yayınladığı uygulamalar arasında AI Spor Analiz, ChartNova, Mesailerim: Fazla Mesai Takip, EvimCep: Satılık & Kiralık Ev, İş İlanları - İşBuldum ve TrancheX yer alır.{% else %}BilWin's published Google Play apps include AI Sport Analysis: Pro Stats, ChartNova, Mesailerim (Overtime Tracker), EvimCep (Real Estate), İşBuldum (Job Listings), and TrancheX.{% endif %}"
           }
         }
       ]
@@ -64,17 +70,17 @@
 
 <section class="about-hero">
   <div class="container">
-    <span class="about-pill">{{ settings.company_name }} • {{ settings.brand_suite }}</span>
+    <span class="about-pill">{{ settings.company_name }} • {{ settings.brand_suite }} • Bodrum, TR</span>
     {% if about_lang == 'tr' %}
       <h1>Bilwin Inc. &amp; Bilwin Apps Hakkında</h1>
-      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong>, internet kullanıcıları ve içerik üreticileri için ultra hızlı, kurulum gerektirmeyen ve gizlilik odaklı web uygulamaları geliştiren bağımsız bir dijital yazılım stüdyosudur.</p>
+      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong>, Muğla Bodrum merkezli, günlük hayatı kolaylaştıran mobil uygulamalar ve ultra hızlı web araçları geliştiren bağımsız bir yazılım stüdyosudur.</p>
       <div class="about-lang-switch">
         <a href="/tr/hakkimizda" class="pill-link active">Türkçe</a>
         <a href="/about" class="pill-link">English</a>
       </div>
     {% else %}
       <h1>About Bilwin Inc. &amp; Bilwin Apps</h1>
-      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong> is an independent digital product and software studio building ultra-fast, privacy-first, multi-language web utilities under the <strong>Bilwin Apps</strong> ecosystem.</p>
+      <p class="about-lead"><strong>Bilwin Inc. (bilwin.inc)</strong> is an independent mobile and web software studio based in Bodrum, Muğla, Turkey — crafting fast browser utilities and practical Android apps under <strong>Bilwin Apps (BilWin)</strong>.</p>
       <div class="about-lang-switch">
         <a href="/about" class="pill-link active">English</a>
         <a href="/tr/hakkimizda" class="pill-link">Türkçe</a>
@@ -88,78 +94,120 @@
     {% if about_lang == 'tr' %}
       <div class="about-grid">
         <article class="about-card">
-          <h2>Bilwin Inc. (bilwin.inc) Kimdir?</h2>
-          <p><strong>Bilwin Inc.</strong>, karmaşık yazılımlara ve ağır mobil uygulamalara ihtiyaç duymadan tarayıcı üzerinden saniyeler içinde çalışan modern web araçları üreten bir teknoloji girişimidir. Tüm ürünlerimiz <strong>Bilwin Apps</strong> çatısı altında yüksek performans, sade arayüz ve global erişilebilirlik ilkeleriyle geliştirilir.</p>
+          <h2>Kurucu &amp; Hikayemiz</h2>
+          <p><strong>Bilwin Inc. (Bilwin Apps)</strong>, <strong>1996 doğumlu</strong> ve <strong>Muğla / Bodrum</strong>'da yaşayan bağımsız yazılım girişimcisi tarafından kurulmuştur. Spor veri analizi, finans, emlak, kariyer, çalışan verimliliği ve medya teknolojileri alanlarında insanların gerçek sorunlarını çözen sade ve hızlı dijital ürünler geliştiriyoruz.</p>
         </article>
 
         <article class="about-card">
-          <h2>Misyonumuz ve Ürün Ekosistemimiz</h2>
-          <p>Amacımız; içerik üreticilerinin, sosyal medya yöneticilerinin ve günlük kullanıcıların ihtiyaç duyduğu araçları tek bir hızlı çatı altında, %100 erişilebilir ve çok dilli olarak sunmaktır. Amiral gemisi platformumuz <strong>ClipJet</strong>, 10 dilde 120'den fazla özel sayfa ile dünya genelinde kullanıcılara hizmet verir.</p>
+          <h2>Vizyonumuz</h2>
+          <p>Kullanıcıyı karmaşık arayüzlerle yormayan; hem Android (Google Play'de <strong>BilWin</strong>) hem de web tarafında (<strong>ClipJet</strong>) saniyeler içinde sonuç veren, gizlilik odaklı ve dünya çapında erişilebilir uygulamalar üretmek.</p>
         </article>
+      </div>
+
+      <div class="about-card">
+        <div class="play-header">
+          <div>
+            <h2>Google Play Uygulamalarımız (BilWin)</h2>
+            <p>Bilwin Apps çatısı altında Google Play Store'da yayınladığımız aktif Android uygulamalarımız:</p>
+          </div>
+          <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener" class="btn-play-all">▶ Tüm BilWin Uygulamaları</a>
+        </div>
+        <div class="play-grid">
+          {% for app in play_apps %}
+          <a href="{{ app.url }}" target="_blank" rel="noopener" class="play-card">
+            <span class="play-icon">{{ app.icon }}</span>
+            <div class="play-info">
+              <strong>{{ app.name }}</strong>
+              <p>{{ app.tr_desc }}</p>
+              <span class="play-cta">Google Play'de İncele →</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
       </div>
 
       <div class="about-pillars">
         <div class="pillar-item">
           <strong>⚡ Yüksek Performans</strong>
-          <p>Ağır kod yığınlarından uzak, mobil bağlantılarda bile saniyenin altında açılan hafif mimari.</p>
+          <p>Mobilde ve masaüstünde saniyenin altında açılan hafif ve modern yazılım mimarisi.</p>
         </div>
         <div class="pillar-item">
           <strong>🔒 Gizlilik Odaklı</strong>
-          <p>Üyelik veya şifre istemeyen, kullanıcı dosyalarını sunucuda depolamayan şeffaf altyapı.</p>
+          <p>Gereksiz veri toplamayan, şeffaf ve kullanıcı güvenliğini ön planda tutan ürünler.</p>
         </div>
         <div class="pillar-item">
-          <strong>🌍 Global Vizyon</strong>
-          <p>İngilizce, Türkçe, İspanyolca, Arapça ve daha birçok dilde yerelleştirilmiş ürünler.</p>
+          <strong>🌍 Global Erişim</strong>
+          <p>Bodrum'dan dünyaya açılan, çok dilli web ve mobil uygulama ekosistemi.</p>
         </div>
       </div>
 
       <div class="about-card about-connect">
         <h2>Resmi Kanallar &amp; İletişim</h2>
-        <p><strong>Bilwin Inc. / Bilwin Apps</strong> projeleri, iş birlikleri veya geri bildirimler için resmi kanallarımız:</p>
         <ul class="official-list">
-          <li><strong>Marka / Stüdyo:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps</li>
-          <li><strong>Web Platformu:</strong> <a href="{{ settings.base_url }}/">{{ settings.base_url }}</a></li>
-          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a></li>
-          <li><strong>GitHub:</strong> <a href="{{ settings.social_github }}" target="_blank" rel="noopener noreferrer">github.com/kadircantek</a></li>
+          <li><strong>Marka / Geliştirici:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps / BilWin</li>
+          <li><strong>Konum:</strong> Bodrum, Muğla, Türkiye</li>
+          <li><strong>Google Play Mağazası:</strong> <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">play.google.com/store/apps/developer?id=BilWin</a></li>
+          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a></li>
           <li><strong>E-posta:</strong> {{ settings.contact_email }}</li>
         </ul>
       </div>
     {% else %}
       <div class="about-grid">
         <article class="about-card">
-          <h2>Who is Bilwin Inc. (bilwin.inc)?</h2>
-          <p><strong>Bilwin Inc.</strong> is an independent software and digital product studio focused on building fast, clean, browser-native web utilities. Released under the <strong>Bilwin Apps</strong> brand, our tools eliminate heavy downloads and cluttered interfaces so creators and everyday users can get work done in seconds.</p>
+          <h2>Founder &amp; Story</h2>
+          <p><strong>Bilwin Inc. (Bilwin Apps)</strong> was founded by a <strong>1996-born</strong> independent software entrepreneur based in <strong>Bodrum, Muğla, Turkey</strong>. We build practical, high-speed digital products across AI sports analytics, market terminals, real estate, jobs, employee productivity, and web media tools.</p>
         </article>
 
         <article class="about-card">
-          <h2>Our Mission &amp; Product Suite</h2>
-          <p>We believe useful web tools should be instant, lightweight, and accessible in every major language. Our flagship utility, <strong>ClipJet</strong>, delivers 120+ localized pages across 10 languages with direct streaming architecture and zero registration barriers.</p>
+          <h2>Our Vision</h2>
+          <p>To eliminate bloated software and deliver clean, instant, privacy-respecting tools across both Android (published as <strong>BilWin</strong> on Google Play) and the open web (led by <strong>ClipJet</strong>).</p>
         </article>
+      </div>
+
+      <div class="about-card">
+        <div class="play-header">
+          <div>
+            <h2>Our Google Play Apps (BilWin)</h2>
+            <p>Explore our published Android applications on the Google Play Store:</p>
+          </div>
+          <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener" class="btn-play-all">▶ View All on Google Play</a>
+        </div>
+        <div class="play-grid">
+          {% for app in play_apps %}
+          <a href="{{ app.url }}" target="_blank" rel="noopener" class="play-card">
+            <span class="play-icon">{{ app.icon }}</span>
+            <div class="play-info">
+              <strong>{{ app.en_name }}</strong>
+              <p>{{ app.en_desc }}</p>
+              <span class="play-cta">Open on Google Play →</span>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
       </div>
 
       <div class="about-pillars">
         <div class="pillar-item">
           <strong>⚡ Speed-First Engineering</strong>
-          <p>Minimalist server-rendered architecture engineered for sub-second loading worldwide.</p>
+          <p>Lightweight architecture engineered for sub-second loading on mobile and desktop.</p>
         </div>
         <div class="pillar-item">
           <strong>🔒 Privacy by Design</strong>
-          <p>No accounts, no login credentials requested, and zero user files stored on disk.</p>
+          <p>Transparent tools that respect user privacy and avoid unnecessary data collection.</p>
         </div>
         <div class="pillar-item">
-          <strong>🌍 Global Reach</strong>
-          <p>Built from day one in 10+ languages including full RTL support for Arabic users.</p>
+          <strong>🌍 Built in Bodrum, Used Globally</strong>
+          <p>Multi-language products serving users across Turkey, Europe, Americas, and Asia.</p>
         </div>
       </div>
 
       <div class="about-card about-connect">
         <h2>Official Channels &amp; Identity</h2>
-        <p>Connect with <strong>Bilwin Inc. / Bilwin Apps</strong> for partnerships, press, or support:</p>
         <ul class="official-list">
-          <li><strong>Organization:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps</li>
-          <li><strong>Official Platform:</strong> <a href="{{ settings.base_url }}/">{{ settings.base_url }}</a></li>
-          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer">@bilwin_inc</a></li>
-          <li><strong>GitHub:</strong> <a href="{{ settings.social_github }}" target="_blank" rel="noopener noreferrer">github.com/kadircantek</a></li>
+          <li><strong>Organization:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps / BilWin</li>
+          <li><strong>Location:</strong> Bodrum, Muğla, Turkey</li>
+          <li><strong>Google Play Store:</strong> <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">play.google.com/store/apps/developer?id=BilWin</a></li>
+          <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a></li>
           <li><strong>Contact:</strong> {{ settings.contact_email }}</li>
         </ul>
       </div>
