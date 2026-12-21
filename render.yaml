@@ -8,6 +8,6 @@ services:
       - key: SITE_NAME
         value: ClipJet
       - key: BASE_URL
-        value: https://clipjet.onrender.com
+        value: https://clipjet-ix0n.onrender.com
       - key: CONTACT_EMAIL
         value: contact@clipjet.example
