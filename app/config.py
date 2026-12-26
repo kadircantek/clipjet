@@ -119,6 +119,11 @@ TOOLS: dict[str, dict[str, str]] = {
     "wa_qr": {"slug": "wa-qr", "icon": "📲", "badge": "wa.me & QR"},
     "srt_fixer": {"slug": "srt-fixer", "icon": "⏱️", "badge": "Sync .SRT"},
     "studio_3d": {"slug": "3d-studio", "icon": "🧊", "badge": "GLB/OBJ/STL"},
+    "pdf_tools": {"slug": "pdf-tools", "icon": "📄", "badge": "Merge & JPG→PDF"},
+    "overtime_calc": {"slug": "overtime-calculator", "icon": "💼", "badge": "Mesai / Pay"},
+    "loan_calc": {"slug": "loan-calculator", "icon": "🏠", "badge": "Loan & Rent"},
+    "crypto_dca": {"slug": "crypto-dca", "icon": "📈", "badge": "DCA & ROI"},
+    "quick_calc": {"slug": "quick-calc", "icon": "🧮", "badge": "% / KDV / Pass"},
 }
 
 SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}

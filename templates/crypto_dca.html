@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.crypto_dca.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.crypto_dca.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <div class="ir-controls">
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}1. Alım Fiyatı:{% else %}Buy #1 Price:{% endif %}</label>
+          <input id="dca-p1" type="number" step="any" class="tool-text-input" value="100" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}1. Alım Tutarı ($/TL):{% else %}Buy #1 Amount:{% endif %}</label>
+          <input id="dca-a1" type="number" step="any" class="tool-text-input" value="500" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}2. Alım Fiyatı:{% else %}Buy #2 Price:{% endif %}</label>
+          <input id="dca-p2" type="number" step="any" class="tool-text-input" value="80" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}2. Alım Tutarı ($/TL):{% else %}Buy #2 Amount:{% endif %}</label>
+          <input id="dca-a2" type="number" step="any" class="tool-text-input" value="500" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}3. Alım Fiyatı (Opsiyonel):{% else %}Buy #3 Price (Optional):{% endif %}</label>
+          <input id="dca-p3" type="number" step="any" class="tool-text-input" value="65" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}3. Alım Tutarı:{% else %}Buy #3 Amount:{% endif %}</label>
+          <input id="dca-a3" type="number" step="any" class="tool-text-input" value="500" />
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label class="creator-label" for="dca-target">{% if lang == 'tr' %}Güncel / Hedef Satış Fiyatı:{% else %}Current / Target Sell Price:{% endif %}</label>
+        <input id="dca-target" type="number" step="any" class="tool-text-input" value="110" />
+      </div>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Ortalama Maliyet{% else %}Average Entry{% endif %}</small>
+          <h3 id="dca-avg" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Adet / Yatırım{% else %}Total Units / Cost{% endif %}</small>
+          <h3 id="dca-qty" style="margin-top:6px;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Net Kâr / Zarar (ROI){% else %}Net PnL (ROI){% endif %}</small>
+          <h3 id="dca-pnl" style="margin-top:6px;">—</h3>
+        </div>
+      </div>
+
+      <div class="invis-bar">
+        <span>📈 {% if lang == 'tr' %}670+ canlı grafik için <strong>ChartNova</strong> ve 3 kademeli akıllı emir için <strong>TrancheX</strong> uygulamalarımızı dene!{% else %}Track 670+ live charts with <strong>ChartNova</strong> &amp; structured 3-tier orders with <strong>TrancheX</strong>!{% endif %}</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="https://play.google.com/store/apps/details?id=app.chartnova.terminal&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all">ChartNova</a>
+          <a href="https://play.google.com/store/apps/details?id=app.tranchex.smartguard&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all" style="background:#059669;">TrancheX</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ids = ["dca-p1", "dca-a1", "dca-p2", "dca-a2", "dca-p3", "dca-a3", "dca-target"];
+  const calc = () => {
+    const pairs = [
+      [parseFloat(document.getElementById("dca-p1").value) || 0, parseFloat(document.getElementById("dca-a1").value) || 0],
+      [parseFloat(document.getElementById("dca-p2").value) || 0, parseFloat(document.getElementById("dca-a2").value) || 0],
+      [parseFloat(document.getElementById("dca-p3").value) || 0, parseFloat(document.getElementById("dca-a3").value) || 0],
+    ];
+    let totalCost = 0, totalUnits = 0;
+    pairs.forEach(([p, a]) => {
+      if (p > 0 && a > 0) { totalCost += a; totalUnits += a / p; }
+    });
+    const avg = totalUnits > 0 ? totalCost / totalUnits : 0;
+    const target = parseFloat(document.getElementById("dca-target").value) || 0;
+    const pnl = totalUnits * target - totalCost;
+    const roi = totalCost > 0 ? (pnl / totalCost) * 100 : 0;
+
+    document.getElementById("dca-avg").textContent = avg.toFixed(4);
+    document.getElementById("dca-qty").textContent = `${totalUnits.toFixed(3)} / ${totalCost.toFixed(0)}`;
+    const pnlEl = document.getElementById("dca-pnl");
+    pnlEl.textContent = `${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)} (${roi >= 0 ? "+" : ""}${roi.toFixed(1)}%)`;
+    pnlEl.style.color = pnl >= 0 ? "#059669" : "#dc2626";
+  };
+  ids.forEach(id => document.getElementById(id).addEventListener("input", calc));
+  calc();
+});
+</script>
+{% endblock %}

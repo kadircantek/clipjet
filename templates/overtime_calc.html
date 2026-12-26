@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.overtime_calc.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.overtime_calc.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <div class="about-card">
+      <div class="ir-controls">
+        <div>
+          <label class="creator-label" for="ot-salary">{% if lang == 'tr' %}Aylık Net Maaş:{% else %}Monthly Salary:{% endif %}</label>
+          <input id="ot-salary" type="number" class="tool-text-input" value="35000" min="0" />
+        </div>
+        <div>
+          <label class="creator-label" for="ot-monthly-hrs">{% if lang == 'tr' %}Aylık Standart Çalışma Saati (TR: 225):{% else %}Monthly Standard Hours (e.g. 160 / 225):{% endif %}</label>
+          <input id="ot-monthly-hrs" type="number" class="tool-text-input" value="{% if lang == 'tr' %}225{% else %}160{% endif %}" min="1" />
+        </div>
+        <div>
+          <label class="creator-label" for="ot-normal-hrs">{% if lang == 'tr' %}Normal Fazla Mesai Saati (1.5×):{% else %}Regular Overtime Hours (1.5×):{% endif %}</label>
+          <input id="ot-normal-hrs" type="number" class="tool-text-input" value="12" min="0" step="0.5" />
+        </div>
+        <div>
+          <label class="creator-label" for="ot-holiday-hrs">{% if lang == 'tr' %}Resmi Tatil / Bayram Mesaisi (2×):{% else %}Holiday / Weekend Overtime (2×):{% endif %}</label>
+          <input id="ot-holiday-hrs" type="number" class="tool-text-input" value="4" min="0" step="0.5" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 20px;">
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Saatlik Ücret{% else %}Hourly Rate{% endif %}</small>
+          <h3 id="ot-hourly" style="margin-top:6px;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Mesai Kazancı{% else %}Total Overtime Pay{% endif %}</small>
+          <h3 id="ot-extra" style="margin-top:6px; color:#059669;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Aylık Gelir{% else %}Total Monthly Pay{% endif %}</small>
+          <h3 id="ot-total" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+      </div>
+
+      <div class="invis-bar">
+        <span>⏱️ {% if lang == 'tr' %}<strong>Mesailerim</strong> Android uygulamamızla günlük mesai ve vardiyalarını otomatik takip et!{% else %}Track daily shifts &amp; overtime automatically with our free <strong>Mesailerim</strong> Android app!{% endif %}</span>
+        <a href="https://play.google.com/store/apps/details?id=app.mesailerim.android&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all" style="background:#059669;">▶ Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const els = ["ot-salary", "ot-monthly-hrs", "ot-normal-hrs", "ot-holiday-hrs"].map(id => document.getElementById(id));
+  const fmt = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const calc = () => {
+    const sal = parseFloat(els[0].value) || 0;
+    const baseH = Math.max(1, parseFloat(els[1].value) || 225);
+    const normH = Math.max(0, parseFloat(els[2].value) || 0);
+    const holH = Math.max(0, parseFloat(els[3].value) || 0);
+    const hourly = sal / baseH;
+    const extra = (normH * hourly * 1.5) + (holH * hourly * 2.0);
+    document.getElementById("ot-hourly").textContent = fmt(hourly);
+    document.getElementById("ot-extra").textContent = "+" + fmt(extra);
+    document.getElementById("ot-total").textContent = fmt(sal + extra);
+  };
+  els.forEach(el => el.addEventListener("input", calc));
+  calc();
+});
+</script>
+{% endblock %}

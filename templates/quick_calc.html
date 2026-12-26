@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.quick_calc.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.quick_calc.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <!-- 1. Percentage -->
+    <div class="about-card">
+      <h2>% {% if lang == 'tr' %}Yüzde Hesaplama{% else %}Percentage Calculator{% endif %}</h2>
+      <div class="ir-controls" style="margin-top:10px;">
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}Sayı:{% else %}Number:{% endif %}</label>
+          <input id="pct-num" type="number" class="tool-text-input" value="1000" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}Oran (%):{% else %}Percent (%):{% endif %}</label>
+          <input id="pct-rate" type="number" class="tool-text-input" value="20" />
+        </div>
+      </div>
+      <div class="stats-bar" style="margin-top: 12px;">
+        <span class="stat-pill" id="pct-of">—</span>
+        <span class="stat-pill stat-er" id="pct-plus">—</span>
+        <span class="stat-pill" id="pct-minus">—</span>
+      </div>
+    </div>
+
+    <!-- 2. VAT / KDV -->
+    <div class="about-card">
+      <h2>🧾 {% if lang == 'tr' %}KDV Hesaplama (Dahil / Hariç){% else %}VAT / Tax Calculator{% endif %}</h2>
+      <div class="ir-controls" style="margin-top:10px;">
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}Tutar:{% else %}Amount:{% endif %}</label>
+          <input id="kdv-amt" type="number" class="tool-text-input" value="1000" />
+        </div>
+        <div>
+          <label class="creator-label">{% if lang == 'tr' %}KDV Oranı (%):{% else %}VAT Rate (%):{% endif %}</label>
+          <select id="kdv-rate" class="tool-text-input">
+            <option value="20">%20</option>
+            <option value="10">%10</option>
+            <option value="1">%1</option>
+            <option value="18">%18</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-bar" style="margin-top: 12px;">
+        <span class="stat-pill stat-er" id="kdv-add">—</span>
+        <span class="stat-pill" id="kdv-rem">—</span>
+      </div>
+    </div>
+
+    <!-- 3. Secure Password Generator -->
+    <div class="about-card">
+      <h2>🔐 {% if lang == 'tr' %}Güçlü Şifre Oluşturucu{% else %}Strong Password Generator{% endif %}</h2>
+      <div class="creator-row" style="margin-top:10px;">
+        <input id="pw-out" type="text" class="tool-text-input" style="margin-top:0; font-family:monospace; font-weight:700;" readonly />
+        <button type="button" class="btn-mini-copy" data-copy-target="pw-out">{% if lang == 'tr' %}Kopyala{% else %}Copy{% endif %}</button>
+        <button type="button" id="pw-gen-btn" class="btn-play-all">↻ {% if lang == 'tr' %}Yeni{% else %}New{% endif %}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const fmt = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const calcPct = () => {
+    const num = parseFloat(document.getElementById("pct-num").value) || 0;
+    const rate = parseFloat(document.getElementById("pct-rate").value) || 0;
+    const part = num * (rate / 100);
+    document.getElementById("pct-of").textContent = `%${rate} = ${fmt(part)}`;
+    document.getElementById("pct-plus").textContent = `+%${rate} = ${fmt(num + part)}`;
+    document.getElementById("pct-minus").textContent = `-%${rate} = ${fmt(num - part)}`;
+  };
+  document.getElementById("pct-num").addEventListener("input", calcPct);
+  document.getElementById("pct-rate").addEventListener("input", calcPct);
+  calcPct();
+
+  const calcKdv = () => {
+    const amt = parseFloat(document.getElementById("kdv-amt").value) || 0;
+    const r = parseFloat(document.getElementById("kdv-rate").value) || 20;
+    const added = amt * (1 + r / 100);
+    const removed = amt / (1 + r / 100);
+    document.getElementById("kdv-add").textContent = `+KDV (%${r}): ${fmt(added)} (KDV: ${fmt(added - amt)})`;
+    document.getElementById("kdv-rem").textContent = `KDV Hariç: ${fmt(removed)} (KDV: ${fmt(amt - removed)})`;
+  };
+  document.getElementById("kdv-amt").addEventListener("input", calcKdv);
+  document.getElementById("kdv-rate").addEventListener("change", calcKdv);
+  calcKdv();
+
+  const genPw = () => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+    const arr = new Uint32Array(16);
+    crypto.getRandomValues(arr);
+    document.getElementById("pw-out").value = Array.from(arr, x => chars[x % chars.length]).join("");
+  };
+  document.getElementById("pw-gen-btn").addEventListener("click", genPw);
+  genPw();
+});
+</script>
+{% endblock %}

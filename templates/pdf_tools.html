@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.pdf_tools.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.pdf_tools.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <!-- 1. Merge PDFs -->
+    <div class="about-card">
+      <h2>📄 {% if lang == 'tr' %}1. PDF Dosyalarını Birleştir{% else %}1. Merge Multiple PDFs{% endif %}</h2>
+      <p class="sz-note">{% if lang == 'tr' %}Birden fazla PDF seç, tek tıkla tek bir PDF dosyasında birleştir (%100 tarayıcıda).{% else %}Select 2 or more PDF files to combine into a single PDF locally in your browser.{% endif %}</p>
+      <label class="sz-upload-btn">
+        📁 {% if lang == 'tr' %}PDF Dosyalarını Seç (Çoklu){% else %}Select PDF Files (Multiple){% endif %}
+        <input type="file" id="pdf-merge-input" accept="application/pdf" multiple hidden />
+      </label>
+      <p id="pdf-merge-status" class="sz-note" style="margin-top:10px;"></p>
+      <button type="button" id="pdf-merge-btn" class="dl-btn dl-btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;" hidden>
+        ⬇ {% if lang == 'tr' %}PDF'leri Birleştir &amp; İndir{% else %}Merge &amp; Download PDF{% endif %}
+      </button>
+    </div>
+
+    <!-- 2. Images to PDF -->
+    <div class="about-card">
+      <h2>🖼️ {% if lang == 'tr' %}2. Fotoğrafları PDF Yap (JPG / PNG → PDF){% else %}2. Convert Images to PDF (JPG / PNG → PDF){% endif %}</h2>
+      <p class="sz-note">{% if lang == 'tr' %}İstediğin kadar JPG veya PNG fotoğraf seç — her biri temiz bir sayfa olarak tek PDF'e dönüşsün.{% else %}Pick one or more JPG/PNG images to turn into a crisp multi-page PDF instantly.{% endif %}</p>
+      <label class="sz-upload-btn" style="background:#059669;">
+        📁 {% if lang == 'tr' %}Fotoğrafları Seç (Çoklu){% else %}Select Images (Multiple){% endif %}
+        <input type="file" id="img-pdf-input" accept="image/jpeg,image/png" multiple hidden />
+      </label>
+      <p id="img-pdf-status" class="sz-note" style="margin-top:10px;"></p>
+      <button type="button" id="img-pdf-btn" class="dl-btn dl-btn-secondary" style="width:100%; justify-content:center; border:none; cursor:pointer;" hidden>
+        ⬇ {% if lang == 'tr' %}PDF Oluştur &amp; İndir{% else %}Create &amp; Download PDF{% endif %}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const savePdf = (bytes, name) => {
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  const mergeIn = document.getElementById("pdf-merge-input");
+  const mergeSt = document.getElementById("pdf-merge-status");
+  const mergeBtn = document.getElementById("pdf-merge-btn");
+  let pdfFiles = [];
+
+  mergeIn.addEventListener("change", () => {
+    pdfFiles = Array.from(mergeIn.files || []);
+    mergeSt.textContent = pdfFiles.length ? `✅ ${pdfFiles.length} PDF: ${pdfFiles.map(f => f.name).join(", ")}` : "";
+    mergeBtn.hidden = pdfFiles.length < 2;
+  });
+
+  mergeBtn.addEventListener("click", async () => {
+    if (pdfFiles.length < 2 || !window.PDFLib) return;
+    mergeSt.textContent = "⏳ Merging PDFs...";
+    try {
+      const merged = await PDFLib.PDFDocument.create();
+      for (const f of pdfFiles) {
+        const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+        const pages = await merged.copyPages(doc, doc.getPageIndices());
+        pages.forEach((p) => merged.addPage(p));
+      }
+      savePdf(await merged.save(), "bilwinapps_merged.pdf");
+      mergeSt.textContent = "✅ Merged PDF downloaded!";
+    } catch {
+      mergeSt.textContent = "⚠️ Could not merge one of the PDF files (encrypted/corrupt).";
+    }
+  });
+
+  const imgIn = document.getElementById("img-pdf-input");
+  const imgSt = document.getElementById("img-pdf-status");
+  const imgBtn = document.getElementById("img-pdf-btn");
+  let imgFiles = [];
+
+  imgIn.addEventListener("change", () => {
+    imgFiles = Array.from(imgIn.files || []);
+    imgSt.textContent = imgFiles.length ? `✅ ${imgFiles.length} image(s) selected.` : "";
+    imgBtn.hidden = imgFiles.length < 1;
+  });
+
+  imgBtn.addEventListener("click", async () => {
+    if (!imgFiles.length || !window.PDFLib) return;
+    imgSt.textContent = "⏳ Building PDF...";
+    try {
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      for (const f of imgFiles) {
+        const bytes = await f.arrayBuffer();
+        const img = f.type === "image/png" ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+        const page = pdfDoc.addPage([img.width, img.height]);
+        page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+      }
+      savePdf(await pdfDoc.save(), "bilwinapps_images.pdf");
+      imgSt.textContent = "✅ Image PDF downloaded!";
+    } catch {
+      imgSt.textContent = "⚠️ Please select standard JPG or PNG images.";
+    }
+  });
+});
+</script>
+{% endblock %}

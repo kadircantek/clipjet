@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.loan_calc.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.loan_calc.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap">
+    <!-- 1. Loan Calculator -->
+    <div class="about-card">
+      <h2>🏦 {% if lang == 'tr' %}Kredi Taksit &amp; Geri Ödeme Hesaplama{% else %}Loan / Mortgage Payment Calculator{% endif %}</h2>
+      <div class="ir-controls" style="margin-top:12px;">
+        <div>
+          <label class="creator-label" for="ln-amount">{% if lang == 'tr' %}Kredi Tutarı:{% else %}Loan Amount:{% endif %}</label>
+          <input id="ln-amount" type="number" class="tool-text-input" value="500000" min="0" />
+        </div>
+        <div>
+          <label class="creator-label" for="ln-rate">{% if lang == 'tr' %}Aylık Faiz Oranı (%):{% else %}Monthly Interest Rate (%):{% endif %}</label>
+          <input id="ln-rate" type="number" class="tool-text-input" value="3.05" min="0" step="0.05" />
+        </div>
+        <div>
+          <label class="creator-label" for="ln-months">{% if lang == 'tr' %}Vade (Ay):{% else %}Term (Months):{% endif %}</label>
+          <input id="ln-months" type="number" class="tool-text-input" value="60" min="1" max="360" />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Aylık Taksit{% else %}Monthly Payment{% endif %}</small>
+          <h3 id="ln-monthly" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Faiz{% else %}Total Interest{% endif %}</small>
+          <h3 id="ln-interest" style="margin-top:6px; color:#dc2626;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Geri Ödeme{% else %}Total Repayment{% endif %}</small>
+          <h3 id="ln-total" style="margin-top:6px;">—</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Rent Increase Calculator -->
+    <div class="about-card">
+      <h2>🏠 {% if lang == 'tr' %}Kira Artış Hesaplama{% else %}Rent Increase Calculator{% endif %}</h2>
+      <div class="ir-controls" style="margin-top:12px;">
+        <div>
+          <label class="creator-label" for="rt-current">{% if lang == 'tr' %}Mevcut Kira:{% else %}Current Rent:{% endif %}</label>
+          <input id="rt-current" type="number" class="tool-text-input" value="20000" min="0" />
+        </div>
+        <div>
+          <label class="creator-label" for="rt-pct">{% if lang == 'tr' %}Artış Oranı (%):{% else %}Increase Rate (%):{% endif %}</label>
+          <input id="rt-pct" type="number" class="tool-text-input" value="45" min="0" step="0.5" />
+        </div>
+      </div>
+      <div class="stats-bar" style="margin-top: 14px;">
+        <span class="stat-pill" id="rt-diff">—</span>
+        <span class="stat-pill stat-er" id="rt-new">—</span>
+      </div>
+
+      <div class="invis-bar">
+        <span>🏠 {% if lang == 'tr' %}81 ilde satılık &amp; kiralık ev fırsatları için ücretsiz <strong>EvimCep</strong> uygulamamızı incele!{% else %}Browse homes for sale &amp; rent with our free <strong>EvimCep</strong> Android app!{% endif %}</span>
+        <a href="https://play.google.com/store/apps/details?id=app.evimcep.android&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all" style="background:#059669;">▶ Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const fmt = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const calcLoan = () => {
+    const P = Math.max(0, parseFloat(document.getElementById("ln-amount").value) || 0);
+    const r = Math.max(0, parseFloat(document.getElementById("ln-rate").value) || 0) / 100;
+    const n = Math.max(1, parseInt(document.getElementById("ln-months").value, 10) || 1);
+    const monthly = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const total = monthly * n;
+    document.getElementById("ln-monthly").textContent = fmt(monthly);
+    document.getElementById("ln-interest").textContent = fmt(Math.max(0, total - P));
+    document.getElementById("ln-total").textContent = fmt(total);
+  };
+  const calcRent = () => {
+    const cur = Math.max(0, parseFloat(document.getElementById("rt-current").value) || 0);
+    const pct = Math.max(0, parseFloat(document.getElementById("rt-pct").value) || 0);
+    const diff = cur * (pct / 100);
+    document.getElementById("rt-diff").textContent = `+${fmt(diff)}`;
+    document.getElementById("rt-new").textContent = `New: ${fmt(cur + diff)}`;
+  };
+  ["ln-amount", "ln-rate", "ln-months"].forEach(id => document.getElementById(id).addEventListener("input", calcLoan));
+  ["rt-current", "rt-pct"].forEach(id => document.getElementById(id).addEventListener("input", calcRent));
+  calcLoan();
+  calcRent();
+});
+</script>
+{% endblock %}

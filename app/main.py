@@ -115,6 +115,11 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
         "wa_qr": "wa_qr.html",
         "srt_fixer": "srt_fixer.html",
         "studio_3d": "studio_3d.html",
+        "pdf_tools": "pdf_tools.html",
+        "overtime_calc": "overtime_calc.html",
+        "loan_calc": "loan_calc.html",
+        "crypto_dca": "crypto_dca.html",
+        "quick_calc": "quick_calc.html",
     }
     tpl_name = template_map.get(tool, "index.html")
     return templates.TemplateResponse(request, tpl_name, ctx)
