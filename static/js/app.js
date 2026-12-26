@@ -386,7 +386,7 @@ function downloadTextFile(elementId, filename) {
   URL.revokeObjectURL(a.href);
 }
 
-function resetBilwin Apps() {
+function resetClipJet() {
   const result = document.getElementById("result-area");
   const seo = document.getElementById("seo-content");
   const input = document.getElementById("media-url");
