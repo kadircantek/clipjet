@@ -722,6 +722,98 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 768px) {
   .studio3d-viewport { height: 340px; }
 }
+
+/* BilWin Google Play House-Ad Showcase */
+.house-promo {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+  border-top: 1px solid #c7d2fe;
+  padding: 36px 0;
+}
+.promo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.promo-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #059669;
+  background: #d1fae5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.promo-title { font-size: 1.25rem; color: var(--text); line-height: 1.3; }
+.promo-all-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.promo-all-btn:hover { background: var(--primary); }
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.promo-card {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.promo-card:hover {
+  border-color: #10b981;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14);
+}
+.promo-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+  background: #e2e8f0;
+}
+.promo-emoji {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  background: #eef2ff;
+  flex-shrink: 0;
+}
+.promo-info { min-width: 0; flex: 1; }
+.promo-info strong { display: block; font-size: 0.96rem; color: var(--text); margin-bottom: 3px; }
+.promo-info p { font-size: 0.84rem; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+.promo-cta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #047857;
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+@media (max-width: 768px) {
+  .promo-grid { grid-template-columns: 1fr; }
+}
 .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 14px; }
 .section-intro { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 30px; }

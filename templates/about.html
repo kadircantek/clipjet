@@ -117,10 +117,14 @@
         <div class="play-grid">
           {% for app in play_apps %}
           <a href="{{ app.url }}" target="_blank" rel="noopener" class="play-card">
-            <span class="play-icon">{{ app.icon }}</span>
+            {% if app.icon %}
+            <img src="{{ app.icon }}" alt="{{ app.name }}" class="promo-icon" loading="lazy" width="54" height="54" />
+            {% else %}
+            <span class="play-icon">{{ app.emoji }}</span>
+            {% endif %}
             <div class="play-info">
               <strong>{{ app.name }}</strong>
-              <p>{{ app.tr_desc }}</p>
+              <p>{{ app.desc }}</p>
               <span class="play-cta">Google Play'de İncele →</span>
             </div>
           </a>
@@ -177,10 +181,14 @@
         <div class="play-grid">
           {% for app in play_apps %}
           <a href="{{ app.url }}" target="_blank" rel="noopener" class="play-card">
-            <span class="play-icon">{{ app.icon }}</span>
+            {% if app.icon %}
+            <img src="{{ app.icon }}" alt="{{ app.name }}" class="promo-icon" loading="lazy" width="54" height="54" />
+            {% else %}
+            <span class="play-icon">{{ app.emoji }}</span>
+            {% endif %}
             <div class="play-info">
-              <strong>{{ app.en_name }}</strong>
-              <p>{{ app.en_desc }}</p>
+              <strong>{{ app.name }}</strong>
+              <p>{{ app.desc }}</p>
               <span class="play-cta">Open on Google Play →</span>
             </div>
           </a>

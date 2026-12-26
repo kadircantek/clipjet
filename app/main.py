@@ -1,5 +1,8 @@
+import asyncio
+import random
 import subprocess
 import sys
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -14,10 +17,20 @@ from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANG
 from app.guides import GUIDES, get_guide
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
 from app.media import extract_media_info, extract_transcript, get_download_token
+from app.play_store import get_cached_play_apps, get_promo_copy, refresh_play_apps
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-app = FastAPI(title=settings.site_name, docs_url=None, redoc_url=None)
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Sunucu açılırken TR ve EN Google Play uygulamalarını arka planda çek
+    asyncio.create_task(refresh_play_apps("tr"))
+    asyncio.create_task(refresh_play_apps("en"))
+    yield
+
+
+app = FastAPI(title=settings.site_name, docs_url=None, redoc_url=None, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
@@ -63,6 +76,13 @@ def _base_context(request: Request, lang: str, tool: str = "video") -> dict[str,
         for key, meta in TOOLS.items()
         if key != "video"
     ]
+    all_play_apps = get_cached_play_apps(lang)
+    promo_apps = list(all_play_apps)
+    if len(promo_apps) > 4:
+        # Her sayfada farklı oyun/uygulamalar öne çıksın (deterministik + çeşitli)
+        rng = random.Random(f"{lang}:{tool}")
+        promo_apps = rng.sample(promo_apps, 4)
+
     return {
         "request": request,
         "settings": settings,
@@ -77,6 +97,9 @@ def _base_context(request: Request, lang: str, tool: str = "video") -> dict[str,
         "nav_urls": {key: build_lang_url(lang, meta["slug"]) for key, meta in TOOLS.items()},
         "lang_urls": {code: build_lang_url(code, tool_slug) for code in SUPPORTED_LANGS},
         "platform_cards": platform_cards,
+        "promo_apps": promo_apps,
+        "promo_copy": get_promo_copy(lang),
+        "all_play_apps": all_play_apps,
     }
 
 
@@ -301,7 +324,7 @@ async def guide_detail_tr(request: Request, slug: str) -> HTMLResponse:
 async def about_en(request: Request) -> HTMLResponse:
     ctx = _base_context(request, "en", "video")
     ctx["about_lang"] = "en"
-    ctx["play_apps"] = BILWIN_PLAY_APPS
+    ctx["play_apps"] = ctx["all_play_apps"]
     ctx["canonical_url"] = f"{settings.base_url}/about"
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/about"},
@@ -318,7 +341,7 @@ async def about_en(request: Request) -> HTMLResponse:
 async def about_tr(request: Request) -> HTMLResponse:
     ctx = _base_context(request, "tr", "video")
     ctx["about_lang"] = "tr"
-    ctx["play_apps"] = BILWIN_PLAY_APPS
+    ctx["play_apps"] = ctx["all_play_apps"]
     ctx["canonical_url"] = f"{settings.base_url}/tr/hakkimizda"
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/about"},

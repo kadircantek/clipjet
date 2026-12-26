@@ -154,6 +154,36 @@
     {% block content %}{% endblock %}
   </main>
 
+  {% if not settings.adsense_client_id and promo_apps %}
+  <section class="house-promo" aria-label="{{ promo_copy.eyebrow }}">
+    <div class="container">
+      <div class="promo-head">
+        <div>
+          <span class="promo-eyebrow">▶ {{ promo_copy.eyebrow }}</span>
+          <h2 class="promo-title">{{ promo_copy.title }}</h2>
+        </div>
+        <a href="{{ settings.google_play_dev }}&hl={{ lang }}" target="_blank" rel="noopener" class="promo-all-btn">{{ promo_copy.all_cta }}</a>
+      </div>
+      <div class="promo-grid">
+        {% for app in promo_apps %}
+        <a href="{{ app.url }}" target="_blank" rel="noopener" class="promo-card">
+          {% if app.icon %}
+          <img src="{{ app.icon }}" alt="{{ app.name }}" class="promo-icon" loading="lazy" width="58" height="58" />
+          {% else %}
+          <span class="promo-emoji">{{ app.emoji }}</span>
+          {% endif %}
+          <div class="promo-info">
+            <strong>{{ app.name }}</strong>
+            <p>{{ app.desc }}</p>
+            <span class="promo-cta">▶ {{ promo_copy.cta }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <footer class="site-footer">
     <div class="container">
       {% if settings.adsense_client_id and settings.adsense_slot_footer %}
