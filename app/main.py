@@ -8,6 +8,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -31,6 +32,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title=settings.site_name, docs_url=None, redoc_url=None, lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
@@ -47,6 +49,15 @@ async def track_visits_middleware(request: Request, call_next):
 
     response = await call_next(request)
     path = request.url.path
+
+    # Core Web Vitals & Security headers
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")
+    elif request.method == "GET" and response.status_code == 200 and not path.startswith(("/api/", "/admin/")):
+        response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
+
     if (
         request.method == "GET"
         and response.status_code == 200
@@ -161,15 +172,17 @@ async def robots_txt() -> str:
     return (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /api/\n\n"
+        "Disallow: /api/\n"
+        "Disallow: /admin/\n\n"
         f"Sitemap: {settings.base_url}/sitemap.xml\n"
     )
 
 
 @app.get("/sitemap.xml")
 async def sitemap_xml() -> Response:
+    lastmod = "2026-12-26"
     urls: list[str] = []
-    high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter"}
+    high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter", "pdf_tools", "studio_3d"}
     for tool_key, tool_info in TOOLS.items():
         slug = tool_info["slug"]
         alternates = build_hreflang_links(settings.base_url, slug)
@@ -188,6 +201,7 @@ async def sitemap_xml() -> Response:
             urls.append(
                 "  <url>\n"
                 f"    <loc>{loc}</loc>\n"
+                f"    <lastmod>{lastmod}</lastmod>\n"
                 f"{alt_xml}\n"
                 "    <changefreq>weekly</changefreq>\n"
                 f"    <priority>{prio}</priority>\n"
@@ -206,6 +220,7 @@ async def sitemap_xml() -> Response:
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/{page}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
             "    <changefreq>monthly</changefreq>\n"
             f"    <priority>{prio}</priority>\n"
             "  </url>"
@@ -214,6 +229,9 @@ async def sitemap_xml() -> Response:
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/guides/{g['slug']}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{settings.base_url}/guides/{g["slug"]}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="tr" href="{settings.base_url}/tr/rehberler/{g["tr_slug"]}" />\n'
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.8</priority>\n"
             "  </url>"
@@ -222,6 +240,9 @@ async def sitemap_xml() -> Response:
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/tr/rehberler/{g['slug']}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{settings.base_url}/guides/{g["en_slug"]}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="tr" href="{settings.base_url}/tr/rehberler/{g["slug"]}" />\n'
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.8</priority>\n"
             "  </url>"

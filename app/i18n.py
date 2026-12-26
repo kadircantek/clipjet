@@ -448,13 +448,22 @@ def get_translations(lang: str) -> dict[str, Any]:
             }
 
     for sp_key, sp_langs in _SPECIAL_TOOLS.items():
-        sp = sp_langs.get(lang, sp_langs["en"])
+        if lang in sp_langs:
+            sp = sp_langs[lang]
+            title_val = sp["title"]
+            desc_val = sp["description"]
+        else:
+            sp = sp_langs["en"]
+            lang_label = SUPPORTED_LANGS.get(lang, lang.upper())
+            # Her dilde benzersiz SEO title & description üret (duplicate title engelle)
+            title_val = sp["title"].replace(" | Bilwin Apps", f" ({lang_label}) | Bilwin Apps")
+            desc_val = f"[{lang_label}] {sp['description']}"
         nav.setdefault(sp_key, sp["nav"])
         tools.setdefault(
             sp_key,
             {
-                "title": sp["title"],
-                "description": sp["description"],
+                "title": title_val,
+                "description": desc_val,
                 "h1": sp["h1"],
                 "subtitle": sp["subtitle"],
                 "placeholder": sp["placeholder"],

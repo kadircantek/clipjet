@@ -1,6 +1,23 @@
 {% extends "base.html" %}
 
 {% block title %}{{ legal_type | upper }} - {{ settings.site_name }}{% endblock %}
+{% block description %}{{ settings.site_name }} ({{ settings.company_name }}) official {{ legal_type }} information and user policy guidelines.{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "{{ legal_type | upper }} - {{ settings.site_name }}",
+  "url": "{{ canonical_url }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ settings.company_name }}",
+    "alternateName": "{{ settings.brand_suite }}"
+  }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <section class="section">
