@@ -54,7 +54,8 @@ async def track_visits_middleware(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     if path.startswith("/static/"):
-        response.headers.setdefault("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")
+        response.headers.setdefault("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400")
+        response.headers.setdefault("CDN-Cache-Control", "public, max-age=2592000")
     elif request.method == "GET" and response.status_code == 200 and not path.startswith(("/api/", "/admin/")):
         response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
 
