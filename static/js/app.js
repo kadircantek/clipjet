@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const ext = mime === "image/webp" ? "webp" : (mime === "image/png" ? "png" : "jpg");
         irPreview.src = url;
         irDownload.href = url;
-        irDownload.download = `clipjet_${tw}x${th}.${ext}`;
+        irDownload.download = `bilwinapps_${tw}x${th}.${ext}`;
         irOrigSize.textContent = `Original: ${(origBytes / 1024).toFixed(1)} KB`;
         irNewSize.textContent = `New: ${(blob.size / 1024).toFixed(1)} KB`;
         irDims.textContent = `${tw} × ${th} px`;
@@ -386,7 +386,7 @@ function downloadTextFile(elementId, filename) {
   URL.revokeObjectURL(a.href);
 }
 
-function resetClipJet() {
+function resetBilwin Apps() {
   const result = document.getElementById("result-area");
   const seo = document.getElementById("seo-content");
   const input = document.getElementById("media-url");

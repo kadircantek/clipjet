@@ -21,7 +21,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "transcript": {
         "en": {
             "nav": "Transcript",
-            "title": "Free Video Transcript & Subtitle Extractor (TXT / SRT) | ClipJet",
+            "title": "Free Video Transcript & Subtitle Extractor (TXT / SRT) | Bilwin Apps",
             "description": "Extract clean text transcripts and SRT subtitles from public TikTok, YouTube, and social media video links online for free.",
             "h1": "Video Transcript & Subtitle Extractor",
             "subtitle": "Paste a public video link to extract spoken text (.TXT) and timed subtitles (.SRT) in seconds.",
@@ -30,7 +30,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "Altyazı / Metin",
-            "title": "Ücretsiz Video Altyazı & Metin Çıkarıcı (TXT / SRT) | ClipJet",
+            "title": "Ücretsiz Video Altyazı & Metin Çıkarıcı (TXT / SRT) | Bilwin Apps",
             "description": "Herkese açık TikTok, YouTube ve sosyal medya videolarından konuşma metnini (.TXT) ve altyazıyı (.SRT) tek tıkla ücretsiz çıkar.",
             "h1": "Video Altyazı & Metin Çıkarıcı",
             "subtitle": "Video bağlantısını yapıştır, konuşma metnini (.TXT) ve zaman kodlu altyazıyı (.SRT) saniyeler içinde al.",
@@ -41,7 +41,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "safe_zone": {
         "en": {
             "nav": "Safe Zone",
-            "title": "TikTok, Reels & Shorts Safe Zone Checker + Hook Timer | ClipJet",
+            "title": "TikTok, Reels & Shorts Safe Zone Checker + Hook Timer | Bilwin Apps",
             "description": "Preview your vertical video or image with real TikTok, Instagram Reels, and YouTube Shorts UI overlays + 3-second hook timer. 100% free in your browser.",
             "h1": "TikTok, Reels & Shorts Safe Zone Checker",
             "subtitle": "Check if your captions or graphics get covered by app buttons before posting — 100% private in your browser.",
@@ -50,7 +50,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "Güvenli Alan",
-            "title": "TikTok, Reels & Shorts Güvenli Alan (Safe Zone) Önizleyici | ClipJet",
+            "title": "TikTok, Reels & Shorts Güvenli Alan (Safe Zone) Önizleyici | Bilwin Apps",
             "description": "Videonu paylaşmadan önce yazıların TikTok, Instagram Reels ve YouTube Shorts butonlarının altında kalıyor mu canlı test et + 3 saniye hook süre hesaplayıcı.",
             "h1": "TikTok, Reels & Shorts Güvenli Alan Önizleyici",
             "subtitle": "Paylaşmadan önce yazılarının ve kapaklarının uygulama butonlarına takılıp takılmadığını tarayıcıda anında gör.",
@@ -61,7 +61,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "fonts": {
         "en": {
             "nav": "Fonts",
-            "title": "Fancy Font Generator & Invisible Space Copy for TikTok / Instagram | ClipJet",
+            "title": "Fancy Font Generator & Invisible Space Copy for TikTok / Instagram | Bilwin Apps",
             "description": "Create stylish Unicode bio fonts and copy invisible blank space characters for TikTok, Instagram, X, and YouTube profiles free online.",
             "h1": "Fancy Font & Invisible Space Generator",
             "subtitle": "Type your bio or username to generate 14+ copy-paste stylish fonts and invisible spaces instantly.",
@@ -70,7 +70,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "Şık Yazı",
-            "title": "Şık Yazı Tipi & Görünmez Boşluk Kopyalama (Instagram / TikTok) | ClipJet",
+            "title": "Şık Yazı Tipi & Görünmez Boşluk Kopyalama (Instagram / TikTok) | Bilwin Apps",
             "description": "Instagram, TikTok ve YouTube biyografileri için 14+ şekilli yazı tipi oluştur ve görünmez boşluk karakterini tek tıkla kopyala.",
             "h1": "Şık Yazı Tipi & Görünmez Boşluk Üretici",
             "subtitle": "Metnini yaz, 14 farklı şekilli yazı stilini ve Instagram/TikTok görünmez boşluğunu tek tıkla kopyala.",
@@ -81,7 +81,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "char_counter": {
         "en": {
             "nav": "Char Counter",
-            "title": "Social Media Character Counter (TikTok, YouTube, X, Instagram Limits) | ClipJet",
+            "title": "Social Media Character Counter (TikTok, YouTube, X, Instagram Limits) | Bilwin Apps",
             "description": "Live character, word, and hashtag counter with real-time limit bars for TikTok, Instagram, YouTube Titles, X (Twitter), and LinkedIn.",
             "h1": "Social Media Character & Limit Counter",
             "subtitle": "Check exact character limits for TikTok, YouTube Titles, Instagram, X, and LinkedIn in real time.",
@@ -90,7 +90,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "Karakter Sayacı",
-            "title": "Sosyal Medya Karakter & Limit Sayacı (TikTok, YouTube, X, Instagram) | ClipJet",
+            "title": "Sosyal Medya Karakter & Limit Sayacı (TikTok, YouTube, X, Instagram) | Bilwin Apps",
             "description": "TikTok, Instagram, YouTube Başlık, X (Twitter) ve LinkedIn karakter limitlerini canlı çubuklarla anında kontrol et.",
             "h1": "Sosyal Medya Karakter & Limit Sayacı",
             "subtitle": "Başlık, açıklama veya biyografini yapıştır — tüm platformların karakter sınırlarını anında gör.",
@@ -101,7 +101,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "image_resizer": {
         "en": {
             "nav": "Image Resizer",
-            "title": "YouTube Thumbnail Compressor (<2MB) & Social Image Resizer | ClipJet",
+            "title": "YouTube Thumbnail Compressor (<2MB) & Social Image Resizer | Bilwin Apps",
             "description": "Resize and compress images for YouTube Thumbnails (1280x720 under 2MB), Instagram Reels (1080x1920), and WebP/JPG 100% free in your browser.",
             "h1": "Social Image Resizer & <2MB Compressor",
             "subtitle": "Resize for YouTube, Instagram, or TikTok and compress under 2MB — 100% private in your browser.",
@@ -110,7 +110,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "Görsel Boyutla",
-            "title": "YouTube 2 MB Altı Kapak & Sosyal Medya Görsel Sıkıştırıcı | ClipJet",
+            "title": "YouTube 2 MB Altı Kapak & Sosyal Medya Görsel Sıkıştırıcı | Bilwin Apps",
             "description": "YouTube kapaklarını 1280x720 ve 2 MB altına düşür, Instagram Story/Post boyutuna kırp ve JPG/WebP sıkıştır — %100 tarayıcıda ücretsiz.",
             "h1": "Sosyal Medya Görsel Boyutlandırıcı & Sıkıştırıcı",
             "subtitle": "YouTube (<2 MB), Instagram Story/Post veya WebP/JPG sıkıştırma — dosyan sunucuya yüklenmez.",
@@ -121,7 +121,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "wa_qr": {
         "en": {
             "nav": "WhatsApp & QR",
-            "title": "WhatsApp Direct Link (wa.me) & Free QR Code Generator | ClipJet",
+            "title": "WhatsApp Direct Link (wa.me) & Free QR Code Generator | Bilwin Apps",
             "description": "Create clickable WhatsApp direct message links (wa.me) for Instagram/TikTok bios and download crisp QR codes in PNG format for free.",
             "h1": "WhatsApp Link (wa.me) & QR Code Generator",
             "subtitle": "Generate instant WhatsApp chat links with pre-filled messages and downloadable QR codes for your bio or business.",
@@ -130,7 +130,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "WhatsApp & QR",
-            "title": "WhatsApp Hazır Mesaj Linki (wa.me) & Ücretsiz QR Kod Üretici | ClipJet",
+            "title": "WhatsApp Hazır Mesaj Linki (wa.me) & Ücretsiz QR Kod Üretici | Bilwin Apps",
             "description": "Instagram ve TikTok biyografin için WhatsApp hazır mesajlı sipariş/iletişim linki (wa.me) ve indirilebilir QR kod oluştur.",
             "h1": "WhatsApp Linki (wa.me) & QR Kod Üretici",
             "subtitle": "Numaranı ve karşılama mesajını yaz — biyografin veya işletmen için anında WhatsApp linki ve QR kod üret.",
@@ -141,7 +141,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
     "srt_fixer": {
         "en": {
             "nav": "SRT Sync",
-            "title": "Free Online SRT Subtitle Time Shifter & Sync Fixer | ClipJet",
+            "title": "Free Online SRT Subtitle Time Shifter & Sync Fixer | Bilwin Apps",
             "description": "Fix out-of-sync .SRT subtitle files online in seconds. Shift timestamps forward or backward (+/- seconds) 100% free in your browser.",
             "h1": "SRT Subtitle Time Shifter & Sync Fixer",
             "subtitle": "Upload or paste your .SRT file, shift timing by +/- seconds, and download the synced subtitle instantly.",
@@ -150,7 +150,7 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
         },
         "tr": {
             "nav": "SRT Senkron",
-            "title": "Ücretsiz Online SRT Altyazı Zaman Kaydırıcı & Senkron Düzeltici | ClipJet",
+            "title": "Ücretsiz Online SRT Altyazı Zaman Kaydırıcı & Senkron Düzeltici | Bilwin Apps",
             "description": "Önden veya geriden gelen .SRT altyazı dosyalarını saniyeler içinde +/- saniye kaydırarak senkronize et — %100 tarayıcıda ücretsiz.",
             "h1": "SRT Altyazı Zaman Kaydırıcı & Senkron Düzeltici",
             "subtitle": ".SRT dosyanı seç veya yapıştır, +/- saniye kaydır ve düzelmiş altyazıyı anında indir.",

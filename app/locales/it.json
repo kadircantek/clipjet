@@ -2,14 +2,14 @@
   "lang_name": "Italiano",
   "nav": {"video": "Video", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "Copertina"},
   "tools": {
-    "video": {"title": "ClipJet - Scarica Video Online Gratis in HD MP4", "description": "Scarica video pubblici dai social in HD MP4 o MP3 gratis e velocemente dal browser.", "h1": "Scarica Video Online", "subtitle": "Salva video pubblici in HD MP4 gratis, veloce e senza installare app.", "placeholder": "Incolla il link del video qui...", "cta": "Scarica"},
+    "video": {"title": "Bilwin Apps - Scarica Video Online Gratis in HD MP4", "description": "Scarica video pubblici dai social in HD MP4 o MP3 gratis e velocemente dal browser.", "h1": "Scarica Video Online", "subtitle": "Salva video pubblici in HD MP4 gratis, veloce e senza installare app.", "placeholder": "Incolla il link del video qui...", "cta": "Scarica"},
     "tiktok": {"title": "Scarica Video TikTok Senza Filigrana Gratis HD", "description": "Scarica video pubblici TikTok senza filigrana in HD MP4 gratis su iPhone, Android e PC.", "h1": "Scarica TikTok Senza Filigrana", "subtitle": "Salva video pubblici TikTok senza logo in HD MP4 in pochi secondi.", "placeholder": "Incolla il link TikTok qui...", "cta": "Scarica TikTok"},
     "instagram": {"title": "Scarica Reels e Video Instagram Gratis HD", "description": "Salva Reels e video pubblici Instagram in HD MP4 gratis online.", "h1": "Scarica Instagram Reels & Video", "subtitle": "Scarica Reels pubblici Instagram in alta definizione MP4.", "placeholder": "Incolla il link Instagram qui...", "cta": "Scarica Reels"},
     "twitter": {"title": "Scarica Video Twitter (X) Gratis in HD MP4", "description": "Scarica video pubblici X (Twitter) in HD MP4 direttamente dal browser.", "h1": "Scarica Video X (Twitter)", "subtitle": "Salva video pubblici X / Twitter in HD MP4 in un attimo.", "placeholder": "Incolla il link X (Twitter) qui...", "cta": "Scarica"},
-    "mp3": {"title": "ClipJet MP3 - Estrai Audio da Video Online Gratis", "description": "Estrai e scarica l'audio da video pubblici in alta qualità.", "h1": "Converti Video in Audio (MP3)", "subtitle": "Estrai audio pulito da link video pubblici in pochi secondi.", "placeholder": "Incolla il link del video...", "cta": "Estrai Audio"},
-    "thumbnail": {"title": "ClipJet Copertina - Scarica Thumbnail HD Video", "description": "Salva l'immagine di copertina HD di qualsiasi video pubblico con un clic.", "h1": "Scarica Copertina HD", "subtitle": "Salva miniature in alta risoluzione istantaneamente.", "placeholder": "Incolla il link del video qui...", "cta": "Ottieni Copertina"}
+    "mp3": {"title": "Bilwin Apps MP3 - Estrai Audio da Video Online Gratis", "description": "Estrai e scarica l'audio da video pubblici in alta qualità.", "h1": "Converti Video in Audio (MP3)", "subtitle": "Estrai audio pulito da link video pubblici in pochi secondi.", "placeholder": "Incolla il link del video...", "cta": "Estrai Audio"},
+    "thumbnail": {"title": "Bilwin Apps Copertina - Scarica Thumbnail HD Video", "description": "Salva l'immagine di copertina HD di qualsiasi video pubblico con un clic.", "h1": "Scarica Copertina HD", "subtitle": "Salva miniature in alta risoluzione istantaneamente.", "placeholder": "Incolla il link del video qui...", "cta": "Ottieni Copertina"}
   },
-  "ui": {"paste": "Incolla", "loading": "Analisi del link...", "download_another": "Scarica un altro video", "disclaimer_short": "ClipJet è uno strumento indipendente per contenuti pubblici.", "ad_label": "Pubblicità"},
+  "ui": {"paste": "Incolla", "loading": "Analisi del link...", "download_another": "Scarica un altro video", "disclaimer_short": "Bilwin Apps è uno strumento indipendente per contenuti pubblici.", "ad_label": "Pubblicità"},
   "highlights": [
     {"icon": "⚡", "title": "Ultra Veloce", "desc": "Download diretto senza attese."},
     {"icon": "HD", "title": "Alta Qualità", "desc": "Video HD MP4 e audio nitido su ogni dispositivo."},
@@ -17,15 +17,15 @@
   ],
   "howto": {
     "h2": "Come scaricare video online?",
-    "intro": "ClipJet funziona direttamente nel browser su Android, iPhone, Windows e Mac:",
+    "intro": "Bilwin Apps funziona direttamente nel browser su Android, iPhone, Windows e Mac:",
     "steps": [
       {"title": "Copia il link", "desc": "Apri il video pubblico e tocca Condividi → Copia link."},
-      {"title": "Incolla in ClipJet", "desc": "Tocca Incolla e poi premi Scarica."},
+      {"title": "Incolla in Bilwin Apps", "desc": "Tocca Incolla e poi premi Scarica."},
       {"title": "Salva sul dispositivo", "desc": "Scegli HD MP4 o Audio e salva subito."}
     ]
   },
   "features": {
-    "h2": "Perché usare ClipJet?",
+    "h2": "Perché usare Bilwin Apps?",
     "items": [
       {"title": "Nessuna App", "desc": "Funziona su Chrome, Safari e Firefox."},
       {"title": "Mobile e PC", "desc": "Caricamento istantaneo su ogni connessione."},
@@ -39,12 +39,12 @@
     "mobile_h3": "Scaricare su iPhone e Android",
     "mobile_text": "Copia il link del video pubblico dal telefono e incollalo sopra in Safari o Chrome.",
     "pc_h3": "Scaricare su Windows e Mac",
-    "pc_text": "Copia l'URL dal browser, incollalo in ClipJet e scegli il formato preferito."
+    "pc_text": "Copia l'URL dal browser, incollalo in Bilwin Apps e scegli il formato preferito."
   },
   "faq": {
     "h2": "Domande Frequenti",
     "items": [
-      {"q": "ClipJet è gratuito?", "a": "Sì, 100% gratuito e senza registrazione."},
+      {"q": "Bilwin Apps è gratuito?", "a": "Sì, 100% gratuito e senza registrazione."},
       {"q": "Funziona con profili privati?", "a": "No, supporta solo link pubblici."},
       {"q": "Dove vengono salvati i file?", "a": "Nella cartella Download del tuo browser."}
     ]

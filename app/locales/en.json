@@ -10,7 +10,7 @@
   },
   "tools": {
     "video": {
-      "title": "ClipJet - Free Online Social Media Video Downloader (HD MP4)",
+      "title": "Bilwin Apps - Free Online Social Media Video Downloader (HD MP4)",
       "description": "Fast, free online video downloader. Save public social media videos in HD MP4 or MP3 in two taps with no app required.",
       "h1": "Online Video Downloader",
       "subtitle": "Save public social media videos in HD MP4 — fast, free, and no app needed.",
@@ -42,7 +42,7 @@
       "cta": "Download Video"
     },
     "mp3": {
-      "title": "ClipJet MP3 - Extract Audio from Public Videos Online Free",
+      "title": "Bilwin Apps MP3 - Extract Audio from Public Videos Online Free",
       "description": "Convert and save audio from public social media videos online in high quality. Works on mobile and PC.",
       "h1": "Video to Audio (MP3)",
       "subtitle": "Extract clean audio tracks from public video links in seconds.",
@@ -50,7 +50,7 @@
       "cta": "Extract Audio"
     },
     "thumbnail": {
-      "title": "ClipJet Thumbnail - Download HD Video Cover Images Free",
+      "title": "Bilwin Apps Thumbnail - Download HD Video Cover Images Free",
       "description": "Grab full-resolution HD cover images and thumbnails from public video links instantly.",
       "h1": "HD Thumbnail Downloader",
       "subtitle": "Download crisp cover images from public videos with one click.",
@@ -62,7 +62,7 @@
     "paste": "Paste",
     "loading": "Analyzing link...",
     "download_another": "Download Another Video",
-    "disclaimer_short": "ClipJet is an independent tool for publicly accessible media. Only download content you own or have permission to save.",
+    "disclaimer_short": "Bilwin Apps is an independent tool for publicly accessible media. Only download content you own or have permission to save.",
     "ad_label": "Advertisement"
   },
   "highlights": [
@@ -72,15 +72,15 @@
   ],
   "howto": {
     "h2": "How to download videos online?",
-    "intro": "ClipJet works directly in your browser on Android, iPhone, Windows, and Mac. Follow three quick steps:",
+    "intro": "Bilwin Apps works directly in your browser on Android, iPhone, Windows, and Mac. Follow three quick steps:",
     "steps": [
       {"title": "Copy the link", "desc": "Open the public video you want to save and tap Share → Copy Link."},
-      {"title": "Paste into ClipJet", "desc": "Return to ClipJet, tap the Paste button, and hit Download."},
+      {"title": "Paste into Bilwin Apps", "desc": "Return to Bilwin Apps, tap the Paste button, and hit Download."},
       {"title": "Save to your device", "desc": "Pick HD MP4, Audio, or Thumbnail and save instantly."}
     ]
   },
   "features": {
-    "h2": "Why use ClipJet?",
+    "h2": "Why use Bilwin Apps?",
     "items": [
       {"title": "No App Needed", "desc": "Everything runs cleanly in Chrome, Safari, Firefox, or Edge."},
       {"title": "Mobile & Desktop Ready", "desc": "Built to load in under a second even on slow mobile data."},
@@ -94,16 +94,16 @@
     "mobile_h3": "Download videos on iPhone & Android",
     "mobile_text": "Open the share menu on your phone, copy the public video URL, and paste it into the box above in Safari or Chrome. Your file saves directly into your Downloads folder.",
     "pc_h3": "Download videos on Windows, Mac & Linux",
-    "pc_text": "Copy the link from your browser address bar, paste it into ClipJet, and choose your preferred resolution. No extensions or desktop software required."
+    "pc_text": "Copy the link from your browser address bar, paste it into Bilwin Apps, and choose your preferred resolution. No extensions or desktop software required."
   },
   "faq": {
     "h2": "Frequently Asked Questions",
     "items": [
-      {"q": "Is ClipJet completely free to use?", "a": "Yes, ClipJet is 100% free with no account registration required."},
-      {"q": "Do I need to install an extension or app?", "a": "No. ClipJet runs directly in any modern web browser on mobile or desktop."},
-      {"q": "Can ClipJet download videos from private accounts?", "a": "No. ClipJet only supports publicly accessible links and respects account privacy."},
+      {"q": "Is Bilwin Apps completely free to use?", "a": "Yes, Bilwin Apps is 100% free with no account registration required."},
+      {"q": "Do I need to install an extension or app?", "a": "No. Bilwin Apps runs directly in any modern web browser on mobile or desktop."},
+      {"q": "Can Bilwin Apps download videos from private accounts?", "a": "No. Bilwin Apps only supports publicly accessible links and respects account privacy."},
       {"q": "Where are downloaded files saved?", "a": "Files are saved to your browser's default Downloads folder (or Files app on iPhone)."},
-      {"q": "Is it safe to use ClipJet?", "a": "Yes. We do not store your downloads or ask for any login credentials."}
+      {"q": "Is it safe to use Bilwin Apps?", "a": "Yes. We do not store your downloads or ask for any login credentials."}
     ]
   },
   "errors": {

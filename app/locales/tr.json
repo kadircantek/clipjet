@@ -10,7 +10,7 @@
   },
   "tools": {
     "video": {
-      "title": "ClipJet - Ücretsiz Online Sosyal Medya Video İndirici (HD MP4)",
+      "title": "Bilwin Apps - Ücretsiz Online Sosyal Medya Video İndirici (HD MP4)",
       "description": "En hızlı ücretsiz online video indirici! Herkese açık sosyal medya videolarını programsız, saniyeler içinde HD MP4 veya MP3 olarak indir.",
       "h1": "Online Video İndirici",
       "subtitle": "Herkese açık sosyal medya videolarını HD MP4 olarak anında indir — ücretsiz ve programsız.",
@@ -42,7 +42,7 @@
       "cta": "Video İndir"
     },
     "mp3": {
-      "title": "ClipJet MP3 - Videodan Ücretsiz Ses İndirme Aracı",
+      "title": "Bilwin Apps MP3 - Videodan Ücretsiz Ses İndirme Aracı",
       "description": "Herkese açık videolardan yüksek kaliteli ses / MP3 dosyasını tarayıcıdan saniyeler içinde çıkar ve indir.",
       "h1": "Videodan Ses İndir (MP3)",
       "subtitle": "Video bağlantısından sadece ses dosyasını saniyeler içinde çıkar.",
@@ -50,7 +50,7 @@
       "cta": "Sesi Çıkar"
     },
     "thumbnail": {
-      "title": "ClipJet Kapak - HD Video Kapak Resmi İndirici",
+      "title": "Bilwin Apps Kapak - HD Video Kapak Resmi İndirici",
       "description": "Herkese açık video bağlantılarından yüksek çözünürlüklü HD kapak görselini tek tıkla indir.",
       "h1": "HD Kapak Resmi İndirici",
       "subtitle": "Videoların orijinal yüksek kaliteli kapak görsellerini tek tıkla kaydet.",
@@ -62,7 +62,7 @@
     "paste": "Yapıştır",
     "loading": "Bağlantı analiz ediliyor...",
     "download_another": "Başka Video İndir",
-    "disclaimer_short": "ClipJet, yalnızca herkese açık medyalar için bağımsız bir araçtır. Sadece kendi içeriğinizi veya izinli içerikleri indirin.",
+    "disclaimer_short": "Bilwin Apps, yalnızca herkese açık medyalar için bağımsız bir araçtır. Sadece kendi içeriğinizi veya izinli içerikleri indirin.",
     "ad_label": "Reklam"
   },
   "highlights": [
@@ -72,15 +72,15 @@
   ],
   "howto": {
     "h2": "Online video nasıl indirilir?",
-    "intro": "ClipJet; Android, iPhone, Windows ve Mac tarayıcılarında ek program gerektirmeden çalışır. 3 kolay adımı izle:",
+    "intro": "Bilwin Apps; Android, iPhone, Windows ve Mac tarayıcılarında ek program gerektirmeden çalışır. 3 kolay adımı izle:",
     "steps": [
       {"title": "Bağlantıyı kopyala", "desc": "Kaydetmek istediğin herkese açık videoda Paylaş → Bağlantıyı Kopyala seçeneğine dokun."},
-      {"title": "ClipJet'e yapıştır", "desc": "Sayfaya dön, Yapıştır butonuna bas ve İndir tuşuna tıkla."},
+      {"title": "Bilwin Apps'e yapıştır", "desc": "Sayfaya dön, Yapıştır butonuna bas ve İndir tuşuna tıkla."},
       {"title": "Cihazına kaydet", "desc": "İstediğin HD MP4, Ses veya Kapak seçeneğine basıp anında indir."}
     ]
   },
   "features": {
-    "h2": "Neden ClipJet?",
+    "h2": "Neden Bilwin Apps?",
     "items": [
       {"title": "Program Gerektirmez", "desc": "Chrome, Safari, Firefox ve Edge üzerinden doğrudan çalışır."},
       {"title": "Mobil & PC Uyumlu", "desc": "Zayıf mobil internette bile 1 saniyenin altında açılacak şekilde optimize edildi."},
@@ -94,16 +94,16 @@
     "mobile_h3": "iPhone (iOS) ve Android'de Video İndirme",
     "mobile_text": "Telefonunda paylaş menüsünden herkese açık video linkini kopyala, Safari veya Chrome'da yukarıdaki kutuya yapıştır. İndirilen dosya doğrudan İndirilenler / Dosyalar klasörüne kaydedilir.",
     "pc_h3": "Bilgisayarda (Windows / Mac) Video İndirme",
-    "pc_text": "Tarayıcının adres çubuğundan bağlantıyı kopyalayıp ClipJet'e yapıştır ve istediğin kaliteyi seç. Eklenti veya masaüstü programı kurmana gerek kalmaz."
+    "pc_text": "Tarayıcının adres çubuğundan bağlantıyı kopyalayıp Bilwin Apps'e yapıştır ve istediğin kaliteyi seç. Eklenti veya masaüstü programı kurmana gerek kalmaz."
   },
   "faq": {
     "h2": "Sıkça Sorulan Sorular",
     "items": [
-      {"q": "ClipJet tamamen ücretsiz mi?", "a": "Evet, ClipJet tamamen ücretsizdir ve herhangi bir üyelik gerektirmez."},
+      {"q": "Bilwin Apps tamamen ücretsiz mi?", "a": "Evet, Bilwin Apps tamamen ücretsizdir ve herhangi bir üyelik gerektirmez."},
       {"q": "Eklenti veya uygulama kurmam gerekiyor mu?", "a": "Hayır. Telefon veya bilgisayardaki herhangi bir tarayıcıdan anında kullanabilirsin."},
-      {"q": "Gizli hesaplardaki videolar indirilebilir mi?", "a": "Hayır. ClipJet yalnızca herkese açık bağlantıları destekler ve hesap gizliliğine saygı duyar."},
+      {"q": "Gizli hesaplardaki videolar indirilebilir mi?", "a": "Hayır. Bilwin Apps yalnızca herkese açık bağlantıları destekler ve hesap gizliliğine saygı duyar."},
       {"q": "İndirdiğim videolar nereye kaydedilir?", "a": "Tarayıcının varsayılan İndirilenler klasörüne (iPhone'da Dosyalar uygulamasına) kaydedilir."},
-      {"q": "ClipJet güvenli mi?", "a": "Evet. Giriş bilgisi istemeyiz ve indirdiğin dosyaları sunucularımızda depolamayız."}
+      {"q": "Bilwin Apps güvenli mi?", "a": "Evet. Giriş bilgisi istemeyiz ve indirdiğin dosyaları sunucularımızda depolamayız."}
     ]
   },
   "errors": {

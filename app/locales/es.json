@@ -10,7 +10,7 @@
   },
   "tools": {
     "video": {
-      "title": "ClipJet - Descargador de Videos Online Gratis en HD MP4",
+      "title": "Bilwin Apps - Descargador de Videos Online Gratis en HD MP4",
       "description": "Descarga videos públicos de redes sociales en HD MP4 o MP3 gratis y rápido desde tu navegador.",
       "h1": "Descargador de Videos Online",
       "subtitle": "Guarda videos públicos en HD MP4 gratis, rápido y sin instalar apps.",
@@ -42,7 +42,7 @@
       "cta": "Descargar"
     },
     "mp3": {
-      "title": "ClipJet MP3 - Extraer Audio de Videos Online Gratis",
+      "title": "Bilwin Apps MP3 - Extraer Audio de Videos Online Gratis",
       "description": "Extrae y descarga el audio de videos públicos en segundos desde móvil o PC.",
       "h1": "Convertir Video a Audio (MP3)",
       "subtitle": "Extrae audio limpio de enlaces públicos en segundos.",
@@ -50,7 +50,7 @@
       "cta": "Extraer Audio"
     },
     "thumbnail": {
-      "title": "ClipJet Miniatura - Descargar Portada HD de Videos",
+      "title": "Bilwin Apps Miniatura - Descargar Portada HD de Videos",
       "description": "Obtén la imagen de portada en alta resolución de cualquier video público con un clic.",
       "h1": "Descargar Miniatura HD",
       "subtitle": "Guarda portadas de videos públicos en máxima calidad.",
@@ -62,7 +62,7 @@
     "paste": "Pegar",
     "loading": "Analizando enlace...",
     "download_another": "Descargar otro video",
-    "disclaimer_short": "ClipJet es una herramienta independiente para contenido público. Descarga solo contenido propio o con permiso.",
+    "disclaimer_short": "Bilwin Apps es una herramienta independiente para contenido público. Descarga solo contenido propio o con permiso.",
     "ad_label": "Publicidad"
   },
   "highlights": [
@@ -72,15 +72,15 @@
   ],
   "howto": {
     "h2": "¿Cómo descargar videos online?",
-    "intro": "ClipJet funciona en Android, iPhone, Windows y Mac en 3 pasos:",
+    "intro": "Bilwin Apps funciona en Android, iPhone, Windows y Mac en 3 pasos:",
     "steps": [
       {"title": "Copia el enlace", "desc": "Abre el video público y pulsa Compartir → Copiar enlace."},
-      {"title": "Pega en ClipJet", "desc": "Pulsa Pegar y luego haz clic en Descargar."},
+      {"title": "Pega en Bilwin Apps", "desc": "Pulsa Pegar y luego haz clic en Descargar."},
       {"title": "Guarda el archivo", "desc": "Elige HD MP4 o Audio y guárdalo al instante."}
     ]
   },
   "features": {
-    "h2": "¿Por qué usar ClipJet?",
+    "h2": "¿Por qué usar Bilwin Apps?",
     "items": [
       {"title": "Sin Aplicaciones", "desc": "Funciona directamente en Chrome, Safari y Firefox."},
       {"title": "Móvil y PC", "desc": "Optimizado para cargar en menos de un segundo."},
@@ -94,12 +94,12 @@
     "mobile_h3": "Descargar en iPhone y Android",
     "mobile_text": "Copia el enlace del video público desde tu teléfono y pégalo en el cuadro superior en Safari o Chrome.",
     "pc_h3": "Descargar en Windows y Mac",
-    "pc_text": "Copia la URL desde tu navegador, pégala en ClipJet y elige tu formato preferido."
+    "pc_text": "Copia la URL desde tu navegador, pégala en Bilwin Apps y elige tu formato preferido."
   },
   "faq": {
     "h2": "Preguntas Frecuentes",
     "items": [
-      {"q": "¿Es gratis ClipJet?", "a": "Sí, es 100% gratuito y sin registro."},
+      {"q": "¿Es gratis Bilwin Apps?", "a": "Sí, es 100% gratuito y sin registro."},
       {"q": "¿Funciona con cuentas privadas?", "a": "No, solo procesa enlaces públicos."},
       {"q": "¿Dónde se guardan los videos?", "a": "En la carpeta Descargas de tu navegador."}
     ]

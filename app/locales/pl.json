@@ -2,14 +2,14 @@
   "lang_name": "Polski",
   "nav": {"video": "Wideo", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "Miniatura"},
   "tools": {
-    "video": {"title": "ClipJet - Darmowy Pobieracz Wideo Online HD MP4", "description": "Pobieraj publiczne filmy z mediów społecznościowych w HD MP4 lub MP3 za darmo bez aplikacji.", "h1": "Pobieracz Wideo Online", "subtitle": "Zapisuj publiczne wideo w HD MP4 szybko, za darmo i bez instalacji.", "placeholder": "Wklej link do wideo tutaj...", "cta": "Pobierz"},
+    "video": {"title": "Bilwin Apps - Darmowy Pobieracz Wideo Online HD MP4", "description": "Pobieraj publiczne filmy z mediów społecznościowych w HD MP4 lub MP3 za darmo bez aplikacji.", "h1": "Pobieracz Wideo Online", "subtitle": "Zapisuj publiczne wideo w HD MP4 szybko, za darmo i bez instalacji.", "placeholder": "Wklej link do wideo tutaj...", "cta": "Pobierz"},
     "tiktok": {"title": "Pobierz Wideo z TikToka Bez Znaku Wodnego HD Za Darmo", "description": "Pobieraj publiczne filmy TikTok bez znaku wodnego w HD MP4 na telefon i komputer.", "h1": "Pobierz TikTok Bez Znaku Wodnego", "subtitle": "Zapisuj publiczne filmy TikTok bez logo w jakości HD MP4 w kilka sekund.", "placeholder": "Wklej link z TikToka...", "cta": "Pobierz TikTok"},
     "instagram": {"title": "Pobierz Reels i Wideo z Instagrama Za Darmo HD", "description": "Zapisuj publiczne rolki (Reels) i wideo z Instagrama w HD MP4 online.", "h1": "Pobierz Instagram Reels i Wideo", "subtitle": "Pobieraj publiczne rolki Instagram w pełnej jakości HD MP4.", "placeholder": "Wklej link z Instagrama...", "cta": "Pobierz Reels"},
     "twitter": {"title": "Pobierz Wideo z Twittera (X) Za Darmo HD MP4", "description": "Zapisuj publiczne filmy z X (Twitter) w HD MP4 prosto w przeglądarce.", "h1": "Pobierz Wideo z X (Twitter)", "subtitle": "Zapisuj publiczne wideo z X w jakości HD MP4.", "placeholder": "Wklej link z X...", "cta": "Pobierz"},
-    "mp3": {"title": "ClipJet MP3 - Wyodrębnij Audio z Wideo Online", "description": "Pobierz czysty dźwięk z publicznych filmów w wysokiej jakości.", "h1": "Wideo na Audio (MP3)", "subtitle": "Wyodrębnij ścieżkę dźwiękową w kilka sekund.", "placeholder": "Wklej link do wideo...", "cta": "Pobierz Audio"},
-    "thumbnail": {"title": "ClipJet - Pobierz Miniaturę Wideo HD", "description": "Zapisz okładkę wideo w wysokiej rozdzielczości jednym kliknięciem.", "h1": "Pobierz Miniaturę HD", "subtitle": "Zapisuj miniatury publicznych filmów w pełnej rozdzielczości.", "placeholder": "Wklej link do wideo...", "cta": "Pobierz Okładkę"}
+    "mp3": {"title": "Bilwin Apps MP3 - Wyodrębnij Audio z Wideo Online", "description": "Pobierz czysty dźwięk z publicznych filmów w wysokiej jakości.", "h1": "Wideo na Audio (MP3)", "subtitle": "Wyodrębnij ścieżkę dźwiękową w kilka sekund.", "placeholder": "Wklej link do wideo...", "cta": "Pobierz Audio"},
+    "thumbnail": {"title": "Bilwin Apps - Pobierz Miniaturę Wideo HD", "description": "Zapisz okładkę wideo w wysokiej rozdzielczości jednym kliknięciem.", "h1": "Pobierz Miniaturę HD", "subtitle": "Zapisuj miniatury publicznych filmów w pełnej rozdzielczości.", "placeholder": "Wklej link do wideo...", "cta": "Pobierz Okładkę"}
   },
-  "ui": {"paste": "Wklej", "loading": "Analizowanie linku...", "download_another": "Pobierz kolejne wideo", "disclaimer_short": "ClipJet to niezależne narzędzie do treści publicznych.", "ad_label": "Reklama"},
+  "ui": {"paste": "Wklej", "loading": "Analizowanie linku...", "download_another": "Pobierz kolejne wideo", "disclaimer_short": "Bilwin Apps to niezależne narzędzie do treści publicznych.", "ad_label": "Reklama"},
   "highlights": [
     {"icon": "⚡", "title": "Błyskawicznie", "desc": "Bezpośrednie pobieranie bez kolejek."},
     {"icon": "HD", "title": "Jakość HD", "desc": "Wyraźne wideo MP4 i czysty dźwięk."},
@@ -17,15 +17,15 @@
   ],
   "howto": {
     "h2": "Jak pobrać wideo online?",
-    "intro": "ClipJet działa w przeglądarce na Androidzie, iPhonie, Windowsie i Macu:",
+    "intro": "Bilwin Apps działa w przeglądarce na Androidzie, iPhonie, Windowsie i Macu:",
     "steps": [
       {"title": "Skopiuj link", "desc": "Otwórz publiczny film i wybierz Udostępnij → Kopiuj link."},
-      {"title": "Wklej w ClipJet", "desc": "Kliknij Wklej, a następnie Pobierz."},
+      {"title": "Wklej w Bilwin Apps", "desc": "Kliknij Wklej, a następnie Pobierz."},
       {"title": "Zapisz plik", "desc": "Wybierz HD MP4 lub Audio i zapisz na urządzeniu."}
     ]
   },
   "features": {
-    "h2": "Dlaczego ClipJet?",
+    "h2": "Dlaczego Bilwin Apps?",
     "items": [
       {"title": "Bez Aplikacji", "desc": "Działa prosto w Chrome, Safari i Firefox."},
       {"title": "Telefon i Komputer", "desc": "Ładuje się w ułamku sekundy."},
@@ -39,12 +39,12 @@
     "mobile_h3": "Pobieranie na iPhone i Android",
     "mobile_text": "Skopiuj publiczny link na telefonie i wklej go powyżej w Safari lub Chrome.",
     "pc_h3": "Pobieranie na Windows i Mac",
-    "pc_text": "Skopiuj adres URL z przeglądarki, wklej w ClipJet i wybierz format."
+    "pc_text": "Skopiuj adres URL z przeglądarki, wklej w Bilwin Apps i wybierz format."
   },
   "faq": {
     "h2": "Najczęstsze Pytania",
     "items": [
-      {"q": "Czy ClipJet jest darmowy?", "a": "Tak, w 100% darmowy i bez rejestracji."},
+      {"q": "Czy Bilwin Apps jest darmowy?", "a": "Tak, w 100% darmowy i bez rejestracji."},
       {"q": "Czy obsługuje konta prywatne?", "a": "Nie, tylko publiczne linki."},
       {"q": "Gdzie zapisywane są pliki?", "a": "W domyślnym folderze Pobrane Twojej przeglądarki."}
     ]

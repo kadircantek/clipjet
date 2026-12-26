@@ -6,10 +6,10 @@ services:
     healthCheckPath: /health
     envVars:
       - key: SITE_NAME
-        value: ClipJet
+        value: Bilwin Apps
       - key: BASE_URL
-        value: https://clipjet-ix0n.onrender.com
+        value: https://bilwinapps.com
       - key: CONTACT_EMAIL
-        value: contact@bilwin.inc
+        value: contact@bilwinapps.com
       - key: GA4_ID
         value: G-0RNXJ8XW4T

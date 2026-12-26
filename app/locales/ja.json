@@ -2,14 +2,14 @@
   "lang_name": "日本語",
   "nav": {"video": "動画保存", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "サムネ"},
   "tools": {
-    "video": {"title": "ClipJet - 無料オンライン動画ダウンローダー (HD MP4)", "description": "アプリ不要で公開SNS動画をHD MP4やMP3で高速・無料保存。", "h1": "オンライン動画ダウンローダー", "subtitle": "公開SNS動画をアプリ不要でHD MP4保存。", "placeholder": "動画のURLを貼り付け...", "cta": "ダウンロード"},
+    "video": {"title": "Bilwin Apps - 無料オンライン動画ダウンローダー (HD MP4)", "description": "アプリ不要で公開SNS動画をHD MP4やMP3で高速・無料保存。", "h1": "オンライン動画ダウンローダー", "subtitle": "公開SNS動画をアプリ不要でHD MP4保存。", "placeholder": "動画のURLを貼り付け...", "cta": "ダウンロード"},
     "tiktok": {"title": "TikTok動画保存 - ロゴなし高画質無料ダウンローダー", "description": "公開TikTok動画をウォーターマーク（ロゴ）なしでHD MP4無料保存。", "h1": "TikTok動画保存（ロゴなし）", "subtitle": "TikTok動画を透かしなしのHD MP4で数秒保存。", "placeholder": "TikTokのURLを貼り付け...", "cta": "TikTokを保存"},
     "instagram": {"title": "Instagram リール・動画保存 無料 HD MP4", "description": "公開Instagramリールと動画をアプリ不要で高画質保存。", "h1": "Instagram リール・動画保存", "subtitle": "公開リール動画をワンタップでHD MP4保存。", "placeholder": "InstagramのURLを貼り付け...", "cta": "リールを保存"},
     "twitter": {"title": "Twitter (X) 動画保存 無料 HD MP4", "description": "公開X (Twitter) 動画をブラウザから高画質MP4で直接保存。", "h1": "X (Twitter) 動画保存", "subtitle": "公開X動画をHD MP4で即座に保存。", "placeholder": "XのURLを貼り付け...", "cta": "保存する"},
-    "mp3": {"title": "ClipJet MP3 - 動画から音声を無料抽出", "description": "公開動画から高品質な音声ファイルをオンラインで抽出。", "h1": "動画から音声抽出 (MP3)", "subtitle": "動画リンクから音声のみを数秒で保存。", "placeholder": "動画URLを貼り付け...", "cta": "音声を抽出"},
-    "thumbnail": {"title": "ClipJet - 動画サムネイル高画質保存", "description": "公開動画のHDサムネイル画像をワンクリックで保存。", "h1": "HDサムネイル保存", "subtitle": "動画のカバー画像を高解像度で保存。", "placeholder": "動画URLを貼り付け...", "cta": "画像を取得"}
+    "mp3": {"title": "Bilwin Apps MP3 - 動画から音声を無料抽出", "description": "公開動画から高品質な音声ファイルをオンラインで抽出。", "h1": "動画から音声抽出 (MP3)", "subtitle": "動画リンクから音声のみを数秒で保存。", "placeholder": "動画URLを貼り付け...", "cta": "音声を抽出"},
+    "thumbnail": {"title": "Bilwin Apps - 動画サムネイル高画質保存", "description": "公開動画のHDサムネイル画像をワンクリックで保存。", "h1": "HDサムネイル保存", "subtitle": "動画のカバー画像を高解像度で保存。", "placeholder": "動画URLを貼り付け...", "cta": "画像を取得"}
   },
-  "ui": {"paste": "貼り付け", "loading": "リンクを解析中...", "download_another": "別の動画を保存", "disclaimer_short": "ClipJetは公開メディア向けの独立ツールです。著作権を尊重してご利用ください。", "ad_label": "広告"},
+  "ui": {"paste": "貼り付け", "loading": "リンクを解析中...", "download_another": "別の動画を保存", "disclaimer_short": "Bilwin Appsは公開メディア向けの独立ツールです。著作権を尊重してご利用ください。", "ad_label": "広告"},
   "highlights": [
     {"icon": "⚡", "title": "超高速", "desc": "待ち時間なしでダイレクト保存。"},
     {"icon": "HD", "title": "高画質", "desc": "鮮明なHD MP4とクリアな音声。"},
@@ -20,12 +20,12 @@
     "intro": "iPhone、Android、Windows、Macのブラウザで3ステップ：",
     "steps": [
       {"title": "リンクをコピー", "desc": "公開動画の「共有」→「リンクをコピー」をタップ。"},
-      {"title": "ClipJetに貼り付け", "desc": "貼り付けボタンを押してダウンロードをクリック。"},
+      {"title": "Bilwin Appsに貼り付け", "desc": "貼り付けボタンを押してダウンロードをクリック。"},
       {"title": "端末に保存", "desc": "HD MP4または音声を選んで保存。"}
     ]
   },
   "features": {
-    "h2": "ClipJetが選ばれる理由",
+    "h2": "Bilwin Appsが選ばれる理由",
     "items": [
       {"title": "アプリ不要", "desc": "ChromeやSafariでそのまま動作。"},
       {"title": "スマホ・PC対応", "desc": "軽量設計で1秒以内に表示。"},
@@ -39,12 +39,12 @@
     "mobile_h3": "iPhone・Androidでの保存方法",
     "mobile_text": "スマホで公開動画のリンクをコピーし、SafariまたはChromeで上の枠に貼り付けてください。",
     "pc_h3": "Windows・Macでの保存方法",
-    "pc_text": "ブラウザのURLをコピーしてClipJetに貼り付け、画質を選んで保存します。"
+    "pc_text": "ブラウザのURLをコピーしてBilwin Appsに貼り付け、画質を選んで保存します。"
   },
   "faq": {
     "h2": "よくある質問",
     "items": [
-      {"q": "ClipJetは無料ですか？", "a": "はい、登録不要で完全無料です。"},
+      {"q": "Bilwin Appsは無料ですか？", "a": "はい、登録不要で完全無料です。"},
       {"q": "非公開アカウントの動画は保存できますか？", "a": "いいえ、公開リンクのみ対応しています。"},
       {"q": "保存先はどこですか？", "a": "ブラウザの標準ダウンロードフォルダに保存されます。"}
     ]

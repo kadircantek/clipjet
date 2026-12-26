@@ -10,7 +10,7 @@
   },
   "tools": {
     "video": {
-      "title": "ClipJet - Download Video Sosial Media Online Gratis HD MP4",
+      "title": "Bilwin Apps - Download Video Sosial Media Online Gratis HD MP4",
       "description": "Download video publik sosial media dalam format HD MP4 atau MP3 gratis, cepat, dan tanpa aplikasi.",
       "h1": "Download Video Online",
       "subtitle": "Simpan video publik dalam kualitas HD MP4 — cepat, gratis, tanpa aplikasi.",
@@ -42,7 +42,7 @@
       "cta": "Unduh"
     },
     "mp3": {
-      "title": "ClipJet MP3 - Ekstrak Audio dari Video Online Gratis",
+      "title": "Bilwin Apps MP3 - Ekstrak Audio dari Video Online Gratis",
       "description": "Ubah dan unduh audio dari tautan video publik secara gratis di HP dan PC.",
       "h1": "Video ke Audio (MP3)",
       "subtitle": "Ekstrak audio jernih dari tautan video publik dalam hitungan detik.",
@@ -50,7 +50,7 @@
       "cta": "Ambil Audio"
     },
     "thumbnail": {
-      "title": "ClipJet Thumbnail - Unduh Gambar Sampul Video HD",
+      "title": "Bilwin Apps Thumbnail - Unduh Gambar Sampul Video HD",
       "description": "Unduh gambar thumbnail HD dari tautan video publik dengan satu klik.",
       "h1": "Unduh Thumbnail HD",
       "subtitle": "Simpan gambar sampul video kualitas tinggi secara instan.",
@@ -62,7 +62,7 @@
     "paste": "Tempel",
     "loading": "Menganalisis tautan...",
     "download_another": "Unduh Video Lain",
-    "disclaimer_short": "ClipJet adalah alat independen untuk media publik. Hanya unduh konten milik Anda atau yang memiliki izin.",
+    "disclaimer_short": "Bilwin Apps adalah alat independen untuk media publik. Hanya unduh konten milik Anda atau yang memiliki izin.",
     "ad_label": "Iklan"
   },
   "highlights": [
@@ -72,15 +72,15 @@
   ],
   "howto": {
     "h2": "Cara download video online?",
-    "intro": "ClipJet berjalan langsung di browser Android, iPhone, Windows, dan Mac:",
+    "intro": "Bilwin Apps berjalan langsung di browser Android, iPhone, Windows, dan Mac:",
     "steps": [
       {"title": "Salin tautan", "desc": "Buka video publik lalu pilih Bagikan → Salin Tautan."},
-      {"title": "Tempel di ClipJet", "desc": "Klik tombol Tempel lalu tekan Unduh."},
+      {"title": "Tempel di Bilwin Apps", "desc": "Klik tombol Tempel lalu tekan Unduh."},
       {"title": "Simpan ke perangkat", "desc": "Pilih format HD MP4 atau Audio dan simpan."}
     ]
   },
   "features": {
-    "h2": "Kenapa memilih ClipJet?",
+    "h2": "Kenapa memilih Bilwin Apps?",
     "items": [
       {"title": "Tanpa Aplikasi", "desc": "Langsung jalan di Chrome, Safari, dan Firefox."},
       {"title": "HP & Komputer", "desc": "Ringan dan cepat di semua jaringan internet."},
@@ -94,12 +94,12 @@
     "mobile_h3": "Download di iPhone & Android",
     "mobile_text": "Salin tautan video publik di HP Anda lalu tempel pada kolom di atas menggunakan Safari atau Chrome.",
     "pc_h3": "Download di Windows & Mac",
-    "pc_text": "Salin URL dari browser komputer Anda, tempel di ClipJet, lalu pilih kualitas yang diinginkan."
+    "pc_text": "Salin URL dari browser komputer Anda, tempel di Bilwin Apps, lalu pilih kualitas yang diinginkan."
   },
   "faq": {
     "h2": "Pertanyaan Umum",
     "items": [
-      {"q": "Apakah ClipJet gratis?", "a": "Ya, 100% gratis tanpa perlu mendaftar."},
+      {"q": "Apakah Bilwin Apps gratis?", "a": "Ya, 100% gratis tanpa perlu mendaftar."},
       {"q": "Bisa mengunduh dari akun privat?", "a": "Tidak, hanya tautan publik yang didukung."},
       {"q": "Di mana file disimpan?", "a": "Di folder Unduhan (Downloads) default browser Anda."}
     ]

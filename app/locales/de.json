@@ -2,14 +2,14 @@
   "lang_name": "Deutsch",
   "nav": {"video": "Video", "tiktok": "TikTok", "instagram": "Instagram", "twitter": "X / Twitter", "mp3": "MP3", "thumbnail": "Thumbnail"},
   "tools": {
-    "video": {"title": "ClipJet - Kostenloser Online Video Downloader (HD MP4)", "description": "Öffentliche Social-Media-Videos kostenlos und schnell in HD MP4 oder MP3 herunterladen.", "h1": "Online Video Downloader", "subtitle": "Speichere öffentliche Videos in HD MP4 – kostenlos, schnell und ohne App.", "placeholder": "Videolink hier einfügen...", "cta": "Herunterladen"},
+    "video": {"title": "Bilwin Apps - Kostenloser Online Video Downloader (HD MP4)", "description": "Öffentliche Social-Media-Videos kostenlos und schnell in HD MP4 oder MP3 herunterladen.", "h1": "Online Video Downloader", "subtitle": "Speichere öffentliche Videos in HD MP4 – kostenlos, schnell und ohne App.", "placeholder": "Videolink hier einfügen...", "cta": "Herunterladen"},
     "tiktok": {"title": "TikTok Video Downloader - Ohne Wasserzeichen HD Kostenlos", "description": "Lade öffentliche TikTok-Videos ohne Wasserzeichen in HD MP4 kostenlos herunter.", "h1": "TikTok Downloader (Ohne Wasserzeichen)", "subtitle": "Öffentliche TikTok-Videos ohne Wasserzeichen sofort als HD MP4 speichern.", "placeholder": "TikTok-Link hier einfügen...", "cta": "TikTok Laden"},
     "instagram": {"title": "Instagram Reels & Video Downloader - Kostenlos HD", "description": "Öffentliche Instagram Reels und Videos kostenlos in HD MP4 herunterladen.", "h1": "Instagram Reels & Video Downloader", "subtitle": "Speichere öffentliche Instagram Reels in voller HD-Qualität.", "placeholder": "Instagram-Link hier einfügen...", "cta": "Reels Laden"},
     "twitter": {"title": "Twitter (X) Video Downloader - HD MP4 Kostenlos", "description": "Öffentliche X (Twitter) Videos schnell als HD MP4 direkt im Browser speichern.", "h1": "X (Twitter) Video Downloader", "subtitle": "Lade öffentliche X / Twitter Videos in HD MP4 herunter.", "placeholder": "X (Twitter) Link hier einfügen...", "cta": "Herunterladen"},
-    "mp3": {"title": "ClipJet MP3 - Audio aus Videos Online Extrahieren", "description": "Extrahiere kostenlos Audio aus öffentlichen Videos in hoher Qualität.", "h1": "Video zu Audio (MP3)", "subtitle": "Audio aus öffentlichen Videolinks in Sekunden extrahieren.", "placeholder": "Videolink für Audio einfügen...", "cta": "Audio Laden"},
-    "thumbnail": {"title": "ClipJet Thumbnail - HD Video-Vorschaubild Herunterladen", "description": "Lade hochauflösende HD-Vorschaubilder öffentlicher Videos herunter.", "h1": "HD Thumbnail Downloader", "subtitle": "Speichere HD-Titelbilder mit einem Klick.", "placeholder": "Videolink hier einfügen...", "cta": "Bild Laden"}
+    "mp3": {"title": "Bilwin Apps MP3 - Audio aus Videos Online Extrahieren", "description": "Extrahiere kostenlos Audio aus öffentlichen Videos in hoher Qualität.", "h1": "Video zu Audio (MP3)", "subtitle": "Audio aus öffentlichen Videolinks in Sekunden extrahieren.", "placeholder": "Videolink für Audio einfügen...", "cta": "Audio Laden"},
+    "thumbnail": {"title": "Bilwin Apps Thumbnail - HD Video-Vorschaubild Herunterladen", "description": "Lade hochauflösende HD-Vorschaubilder öffentlicher Videos herunter.", "h1": "HD Thumbnail Downloader", "subtitle": "Speichere HD-Titelbilder mit einem Klick.", "placeholder": "Videolink hier einfügen...", "cta": "Bild Laden"}
   },
-  "ui": {"paste": "Einfügen", "loading": "Link wird analysiert...", "download_another": "Weiteres Video laden", "disclaimer_short": "ClipJet ist ein unabhängiges Tool für öffentlich zugängliche Medien.", "ad_label": "Werbung"},
+  "ui": {"paste": "Einfügen", "loading": "Link wird analysiert...", "download_another": "Weiteres Video laden", "disclaimer_short": "Bilwin Apps ist ein unabhängiges Tool für öffentlich zugängliche Medien.", "ad_label": "Werbung"},
   "highlights": [
     {"icon": "⚡", "title": "Ultraschnell", "desc": "Direktes Streaming ohne Warteschlangen."},
     {"icon": "HD", "title": "Hohe Qualität", "desc": "Klare HD MP4 Videos und sauberer Ton."},
@@ -17,7 +17,7 @@
   ],
   "howto": {
     "h2": "Wie lädt man Videos online herunter?",
-    "intro": "ClipJet funktioniert direkt im Browser auf iPhone, Android, Windows und Mac:",
+    "intro": "Bilwin Apps funktioniert direkt im Browser auf iPhone, Android, Windows und Mac:",
     "steps": [
       {"title": "Link kopieren", "desc": "Öffne das Video und wähle Teilen → Link kopieren."},
       {"title": "Einfügen", "desc": "Klicke auf Einfügen und dann auf Herunterladen."},
@@ -25,7 +25,7 @@
     ]
   },
   "features": {
-    "h2": "Warum ClipJet?",
+    "h2": "Warum Bilwin Apps?",
     "items": [
       {"title": "Keine App nötig", "desc": "Funktioniert direkt in Chrome, Safari und Firefox."},
       {"title": "Mobil & PC", "desc": "Lädt in unter einer Sekunde auf jedem Gerät."},
@@ -39,12 +39,12 @@
     "mobile_h3": "Download auf iPhone & Android",
     "mobile_text": "Kopiere den öffentlichen Videolink auf deinem Handy und füge ihn oben in Safari oder Chrome ein.",
     "pc_h3": "Download auf Windows & Mac",
-    "pc_text": "Kopiere die URL aus dem Browser, füge sie bei ClipJet ein und wähle dein Format."
+    "pc_text": "Kopiere die URL aus dem Browser, füge sie bei Bilwin Apps ein und wähle dein Format."
   },
   "faq": {
     "h2": "Häufig gestellte Fragen",
     "items": [
-      {"q": "Ist ClipJet kostenlos?", "a": "Ja, 100% kostenlos und ohne Anmeldung."},
+      {"q": "Ist Bilwin Apps kostenlos?", "a": "Ja, 100% kostenlos und ohne Anmeldung."},
       {"q": "Funktioniert es bei privaten Konten?", "a": "Nein, nur öffentliche Links werden unterstützt."},
       {"q": "Wo werden Dateien gespeichert?", "a": "Im Standard-Download-Ordner deines Browsers."}
     ]

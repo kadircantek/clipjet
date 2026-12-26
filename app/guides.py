@@ -12,7 +12,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "TikTok İndiriciyi Aç →",
             "sections": [
                 ("Neden TikTok Videolarında Filigran Çıkar?", "TikTok uygulaması içinden doğrudan kaydettiğiniz videoların köşesinde kullanıcı adı ve logo bulunur. Kendi videolarınızı Instagram Reels veya YouTube Shorts'ta yeniden paylaşırken bu filigran algoritmanın erişimini düşürebilir."),
-                ("Programsız Filigransız İndirme (3 Adım)", "1) TikTok'ta herkese açık videonun Paylaş → Bağlantıyı Kopyala butonuna basın. 2) ClipJet TikTok İndirici sayfasını açıp Yapıştır ve İndir tuşuna tıklayın. 3) En üstte çıkan 'Download MP4 (No Watermark)' seçeneğiyle HD videoyu cihazınıza kaydedin."),
+                ("Programsız Filigransız İndirme (3 Adım)", "1) TikTok'ta herkese açık videonun Paylaş → Bağlantıyı Kopyala butonuna basın. 2) Bilwin Apps TikTok İndirici sayfasını açıp Yapıştır ve İndir tuşuna tıklayın. 3) En üstte çıkan 'Download MP4 (No Watermark)' seçeneğiyle HD videoyu cihazınıza kaydedin."),
                 ("iPhone (iOS) ve Android İpucu", "iPhone'da Safari üzerinden indirdiğiniz dosyalar doğrudan Dosyalar → İndirilenler klasörüne düşer; oradan 'Videoyu Kaydet' diyerek galerinize alabilirsiniz. Android'de ise doğrudan Galeri / İndirilenler klasörüne kaydedilir."),
             ],
         },
@@ -26,7 +26,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "Bluesky & Threads İndir →",
             "sections": [
                 ("Yeni Platformlarda Neden İndirme Butonu Yok?", "Bluesky, Meta Threads ve RedNote (Xiaohongshu) 2026'da hızla büyüyen platformlar olmasına rağmen tarayıcıda doğrudan MP4 indirme seçeneği sunmuyor."),
-                ("Tek Araçla Hepsini İndirin", "ClipJet; Bluesky, Threads, RedNote, Kick, Reddit ve Pinterest dahil 12'den fazla platformun herkese açık bağlantılarını tek kutuda otomatik tanır ve yüksek kaliteli MP4 akışını cihazınıza aktarır."),
+                ("Tek Araçla Hepsini İndirin", "Bilwin Apps; Bluesky, Threads, RedNote, Kick, Reddit ve Pinterest dahil 12'den fazla platformun herkese açık bağlantılarını tek kutuda otomatik tanır ve yüksek kaliteli MP4 akışını cihazınıza aktarır."),
                 ("Hangi Formatlar Desteklenir?", "Videolar cihaz uyumluluğu en yüksek olan H.264 MP4 formatında indirilir; dilerseniz sadece ses dosyasını da alabilirsiniz."),
             ],
         },
@@ -40,7 +40,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "Altyazı / Metin Çıkarıcıyı Aç →",
             "sections": [
                 ("Video Metnini Çıkarmanın Faydaları", "Bir videodaki konuşmayı metne dökmek; blog yazısı hazırlarken, ders notu çıkarırken veya kendi kısa video senaryonuzu kurgularken saatlerce zaman kazandırır."),
-                ("Tek Tıkla .TXT ve .SRT Alma", "ClipJet Altyazı & Metin Çıkarıcı sayfasına herkese açık video linkini yapıştırın. Sistem mevcut manuel veya otomatik altyazıları analiz edip temiz düz metin (.TXT) ve CapCut/Premiere uyumlu zaman kodlu .SRT dosyasına dönüştürür."),
+                ("Tek Tıkla .TXT ve .SRT Alma", "Bilwin Apps Altyazı & Metin Çıkarıcı sayfasına herkese açık video linkini yapıştırın. Sistem mevcut manuel veya otomatik altyazıları analiz edip temiz düz metin (.TXT) ve CapCut/Premiere uyumlu zaman kodlu .SRT dosyasına dönüştürür."),
                 ("Konuşma Süresi ve Kelime Analizi", "Çıkarılan metnin kaç kelime olduğu ve ortalama kaç saniye sürdüğü otomatik hesaplanır; dilerseniz Safe Zone sayfamızdaki İlk 3 Saniye Hook aracında senaryonuzu test edebilirsiniz."),
             ],
         },
@@ -55,7 +55,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "sections": [
                 ("Safe Zone (Güvenli Alan) Nedir?", "1080×1920 (9:16) dikey videolarda ekranın üst kısmı durum çubuğu, sağ kenarı beğeni/yorum/paylaş butonları ve alt kısmı ise kullanıcı adı ile açıklama tarafından kapatılır. Yazılarınızı bu bölgelerin dışındaki yeşil güvenli alana yerleştirmeniz gerekir."),
                 ("2026 Standart Boşluk Ölçüleri (1080×1920)", "Üstten en az 250 px, alttan en az 420 px (Reels'te 480 px), sağ kenardan en az 180 px ve sol kenardan 60 px boşluk bırakmak tüm platformlarda güvenli görünüm sağlar."),
-                ("Yüklemeden Önce Canlı Test Edin", "ClipJet Güvenli Alan Önizleyici ile videonuzu veya kapağınızı sunucuya yüklemeden doğrudan tarayıcınızda TikTok, Reels ve Shorts maskeleriyle test edebilirsiniz."),
+                ("Yüklemeden Önce Canlı Test Edin", "Bilwin Apps Güvenli Alan Önizleyici ile videonuzu veya kapağınızı sunucuya yüklemeden doğrudan tarayıcınızda TikTok, Reels ve Shorts maskeleriyle test edebilirsiniz."),
             ],
         },
         {
@@ -69,7 +69,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "sections": [
                 ("Etkileşim Oranı (ER %) Formülü", "Video bazlı etkileşim oranı şu formülle hesaplanır: ((Beğeni + Yorum) ÷ İzlenme) × 100. Örneğin 10.000 izlenen bir video 800 beğeni ve 50 yorum aldıysa ER oranı %8.50'dir."),
                 ("Hangi Oran İyi Sayılır?", "TikTok ve Reels'te %3–%5 arası ortalama, %6–%10 arası güçlü, %10 üzeri ise yüksek viral potansiyel olarak kabul edilir."),
-                ("ClipJet ile Otomatik Hesaplama", "ClipJet'e herhangi bir herkese açık video linki yapıştırdığınızda izlenme, beğeni, yorum ve Etkileşim Oranı (%) otomatik hesaplanır; ayrıca videonun açıklamasını ve hashtag'lerini tek tıkla kopyalayabilirsiniz."),
+                ("Bilwin Apps ile Otomatik Hesaplama", "Bilwin Apps'e herhangi bir herkese açık video linki yapıştırdığınızda izlenme, beğeni, yorum ve Etkileşim Oranı (%) otomatik hesaplanır; ayrıca videonun açıklamasını ve hashtag'lerini tek tıkla kopyalayabilirsiniz."),
             ],
         },
     ],
@@ -84,7 +84,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "Open TikTok Downloader →",
             "sections": [
                 ("Why Remove Watermarks When Repurposing?", "When you save your own videos directly inside TikTok, an overlay logo is burned into the corners. Reposting watermarked clips onto Instagram Reels or YouTube Shorts can reduce organic reach."),
-                ("Save Clean HD MP4 in 3 Steps", "1) Tap Share → Copy Link on the public TikTok post. 2) Open ClipJet TikTok Downloader, click Paste, and hit Download. 3) Choose 'Download MP4 (No Watermark)' to save the clean H.264 video."),
+                ("Save Clean HD MP4 in 3 Steps", "1) Tap Share → Copy Link on the public TikTok post. 2) Open Bilwin Apps TikTok Downloader, click Paste, and hit Download. 3) Choose 'Download MP4 (No Watermark)' to save the clean H.264 video."),
                 ("iPhone & Android Saving Tips", "On iPhone Safari, downloads appear in the Files app under Downloads where you can tap Save Video to move them to Photos. On Android, files go straight into your Downloads folder."),
             ],
         },
@@ -98,7 +98,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "Open Bluesky & Threads Tool →",
             "sections": [
                 ("Why Legacy Downloaders Miss New Networks", "Fast-growing social networks like Bluesky, Threads, and RedNote do not provide native MP4 download buttons, and older legacy tools often fail to parse their media streams."),
-                ("One Tool for 12+ Platforms", "ClipJet natively supports public links from Bluesky, Threads, RedNote, Kick, Reddit, Pinterest, TikTok, Instagram, and X — all streamed cleanly without storing files on disk."),
+                ("One Tool for 12+ Platforms", "Bilwin Apps natively supports public links from Bluesky, Threads, RedNote, Kick, Reddit, Pinterest, TikTok, Instagram, and X — all streamed cleanly without storing files on disk."),
                 ("Universal Playback Compatibility", "Downloaded videos prioritize standard MP4 encoding so they play smoothly on iOS, Android, Windows, macOS, and video editors like CapCut or Premiere Pro."),
             ],
         },
@@ -112,8 +112,8 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "cta_label": "Open Transcript Extractor →",
             "sections": [
                 ("Why Creators Extract Video Scripts", "Pulling clean transcripts from public videos speeds up content repurposing, study notes, blog writing, and hook research without paying for expensive editing suites."),
-                ("Instant .TXT and .SRT Output", "Paste any public video link into ClipJet Transcript Extractor. Available manual or auto-generated caption tracks are parsed into clean readable text and ready-to-import .SRT subtitles."),
-                ("Check Word Count & Speaking Pace", "ClipJet automatically calculates total word count and estimated speaking time so you can immediately adapt scripts for 30-second or 60-second short-form clips."),
+                ("Instant .TXT and .SRT Output", "Paste any public video link into Bilwin Apps Transcript Extractor. Available manual or auto-generated caption tracks are parsed into clean readable text and ready-to-import .SRT subtitles."),
+                ("Check Word Count & Speaking Pace", "Bilwin Apps automatically calculates total word count and estimated speaking time so you can immediately adapt scripts for 30-second or 60-second short-form clips."),
             ],
         },
         {
@@ -127,7 +127,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "sections": [
                 ("What Is a Vertical Video Safe Zone?", "On 9:16 vertical videos (1080×1920), platform UI overlays cover the top bar, right-side engagement buttons, and bottom caption area. Keeping titles inside the center safe zone prevents awkward overlaps."),
                 ("Recommended 2026 Safe Margins (1080×1920)", "Leave at least 250px at the top, 420–480px at the bottom, 180px on the right edge, and 60px on the left edge for clean cross-platform framing."),
-                ("Preview Locally Before Posting", "Use ClipJet's 100% browser-based Safe Zone Checker to preview your draft video or cover image under real TikTok, Reels, and Shorts overlays — your files never leave your device."),
+                ("Preview Locally Before Posting", "Use Bilwin Apps's 100% browser-based Safe Zone Checker to preview your draft video or cover image under real TikTok, Reels, and Shorts overlays — your files never leave your device."),
             ],
         },
         {
@@ -141,7 +141,7 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
             "sections": [
                 ("The Video Engagement Rate Formula", "View-based Engagement Rate is calculated as ((Likes + Comments) ÷ Views) × 100. A clip with 10,000 views, 800 likes, and 50 comments achieves an 8.50% engagement rate."),
                 ("What Counts as a Good Engagement Rate?", "On short-form feeds like TikTok and Reels, 3%–5% is solid average performance, 6%–10% is strong, and 10%+ signals high viral momentum."),
-                ("Automatic Inspection in ClipJet", "Whenever you paste a public video link into ClipJet, we automatically display view/like/comment counts, calculated ER %, and 1-click Copy Caption & Copy Hashtags buttons."),
+                ("Automatic Inspection in Bilwin Apps", "Whenever you paste a public video link into Bilwin Apps, we automatically display view/like/comment counts, calculated ER %, and 1-click Copy Caption & Copy Hashtags buttons."),
             ],
         },
     ],

@@ -5,7 +5,7 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -24,6 +24,14 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 @app.middleware("http")
 async def track_visits_middleware(request: Request, call_next):
+    # Redirect www.bilwinapps.com -> https://bilwinapps.com (301 SEO canonical)
+    host = (request.headers.get("host") or "").lower()
+    if host == "www.bilwinapps.com":
+        target = f"https://bilwinapps.com{request.url.path}"
+        if request.url.query:
+            target += f"?{request.url.query}"
+        return RedirectResponse(url=target, status_code=301)
+
     response = await call_next(request)
     path = request.url.path
     if (

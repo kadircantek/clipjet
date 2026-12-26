@@ -25,17 +25,17 @@
     <button type="button" class="dl-btn dl-btn-primary" data-copy-target="transcript-plain">
       <span>📋 {% if lang == 'tr' %}Metni Kopyala{% else %}Copy Transcript{% endif %}</span>
     </button>
-    <button type="button" class="dl-btn dl-btn-secondary" onclick="downloadTextFile('transcript-plain', 'clipjet_transcript.txt')">
+    <button type="button" class="dl-btn dl-btn-secondary" onclick="downloadTextFile('transcript-plain', 'bilwinapps_transcript.txt')">
       <span>⬇ {% if lang == 'tr' %}.TXT İndir{% else %}Download .TXT{% endif %}</span>
     </button>
     {% if tr_data.srt_text %}
-    <button type="button" class="dl-btn dl-btn-audio" onclick="downloadTextFile('transcript-srt', 'clipjet_subtitles.srt')">
+    <button type="button" class="dl-btn dl-btn-audio" onclick="downloadTextFile('transcript-srt', 'bilwinapps_subtitles.srt')">
       <span>⬇ {% if lang == 'tr' %}.SRT Altyazı İndir{% else %}Download .SRT{% endif %}</span>
     </button>
     {% endif %}
   </div>
 
-  <button type="button" class="btn-reset" onclick="resetClipJet()">
+  <button type="button" class="btn-reset" onclick="resetBilwin Apps()">
     ↺ {{ t.ui.download_another }}
   </button>
 </div>

@@ -4,12 +4,12 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Settings:
-    site_name: str = os.getenv("SITE_NAME", "ClipJet")
+    site_name: str = os.getenv("SITE_NAME", "Bilwin Apps")
     company_name: str = os.getenv("COMPANY_NAME", "Bilwin Inc.")
     company_handle: str = os.getenv("COMPANY_HANDLE", "bilwin.inc")
     brand_suite: str = os.getenv("BRAND_SUITE", "Bilwin Apps")
-    base_url: str = os.getenv("BASE_URL", "http://localhost:8000").rstrip("/")
-    contact_email: str = os.getenv("CONTACT_EMAIL", "contact@bilwin.inc")
+    base_url: str = os.getenv("BASE_URL", "https://bilwinapps.com").rstrip("/")
+    contact_email: str = os.getenv("CONTACT_EMAIL", "contact@bilwinapps.com")
     social_tiktok: str = os.getenv("SOCIAL_TIKTOK", "https://www.tiktok.com/@bilwin_inc")
     google_play_dev: str = os.getenv(
         "GOOGLE_PLAY_DEV", "https://play.google.com/store/apps/developer?id=BilWin"
