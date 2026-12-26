@@ -158,6 +158,26 @@ _SPECIAL_TOOLS: dict[str, dict[str, dict[str, str]]] = {
             "cta": "Kaydır",
         },
     },
+    "studio_3d": {
+        "en": {
+            "nav": "3D Studio",
+            "title": "Free Online 3D Model Viewer, Rig Player & Converter (GLB / OBJ / STL / FBX) | Bilwin Apps",
+            "description": "Inspect 3D models (GLB, GLTF, OBJ, STL, FBX), preview skeleton rigs & animations, check triangle count, and convert GLB/OBJ/STL 100% free in your browser.",
+            "h1": "Online 3D Studio — Viewer, Rig Player & Converter",
+            "subtitle": "Preview GLB, GLTF, OBJ, STL & FBX models, inspect rigs/animations, and export GLB, OBJ, STL or PNG renders 100% locally.",
+            "placeholder": "",
+            "cta": "Open 3D",
+        },
+        "tr": {
+            "nav": "3D Stüdyo",
+            "title": "Ücretsiz Online 3D Model Görüntüleyici, Rig Oynatıcı & Dönüştürücü (GLB / OBJ / STL / FBX) | Bilwin Apps",
+            "description": "GLB, GLTF, OBJ, STL ve FBX 3D modellerini tarayıcıda görüntüle, iskelet (rig) ve animasyonları oynat, poligon sayısını ölç ve GLB/OBJ/STL olarak ücretsiz dönüştür.",
+            "h1": "Online 3D Stüdyo — Görüntüleyici, Rig & Dönüştürücü",
+            "subtitle": "GLB, GLTF, OBJ, STL ve FBX modellerini tarayıcıda aç; iskelet/animasyonları izle, GLB, OBJ, STL veya şeffaf PNG render indir.",
+            "placeholder": "",
+            "cta": "3D Aç",
+        },
+    },
 }
 
 _PLATFORM_TEMPLATES: dict[str, dict[str, str]] = {

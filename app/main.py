@@ -91,6 +91,7 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
         "image_resizer": "image_resizer.html",
         "wa_qr": "wa_qr.html",
         "srt_fixer": "srt_fixer.html",
+        "studio_3d": "studio_3d.html",
     }
     tpl_name = template_map.get(tool, "index.html")
     return templates.TemplateResponse(request, tpl_name, ctx)

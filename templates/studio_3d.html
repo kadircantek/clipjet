@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.studio_3d.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.studio_3d.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container studio3d-wrap">
+    <div class="studio3d-toolbar about-card">
+      <div class="studio3d-top">
+        <label class="sz-upload-btn" id="s3d-drop-label">
+          🧊 {% if lang == 'tr' %}3D Dosya Seç (.GLB / .GLTF / .OBJ / .STL / .FBX){% else %}Open 3D File (.GLB / .GLTF / .OBJ / .STL / .FBX){% endif %}
+          <input type="file" id="s3d-file" accept=".glb,.gltf,.obj,.stl,.fbx" hidden />
+        </label>
+
+        <div class="studio3d-toggles">
+          <button type="button" class="sz-tab" id="s3d-wire">🕸️ Wireframe</button>
+          <button type="button" class="sz-tab" id="s3d-rig">🦴 {% if lang == 'tr' %}İskelet (Rig){% else %}Skeleton (Rig){% endif %}</button>
+          <button type="button" class="sz-tab active" id="s3d-spin">🔄 {% if lang == 'tr' %}Döndür{% else %}Auto-Spin{% endif %}</button>
+        </div>
+      </div>
+
+      <div id="s3d-anim-bar" class="studio3d-anim" hidden>
+        <span class="creator-label">🎬 {% if lang == 'tr' %}Animasyonlar:{% else %}Animations:{% endif %}</span>
+        <select id="s3d-anim-select" class="tool-text-input" style="width:auto; margin:0; padding:7px 12px; font-size:0.9rem;"></select>
+        <button type="button" class="btn-mini-copy" id="s3d-anim-toggle">⏸ Pause</button>
+      </div>
+
+      <div class="stats-bar" id="s3d-stats" style="margin: 14px 0 0;">
+        <span class="stat-pill" id="s3d-tris">Triangles: —</span>
+        <span class="stat-pill" id="s3d-verts">Vertices: —</span>
+        <span class="stat-pill" id="s3d-meshes">Meshes: —</span>
+        <span class="stat-pill stat-er" id="s3d-bones">Bones (Rig): 0</span>
+        <span class="stat-pill" id="s3d-anims">Animations: 0</span>
+      </div>
+    </div>
+
+    <div class="studio3d-viewport" id="s3d-viewport">
+      <div class="s3d-hint" id="s3d-status">
+        {% if lang == 'tr' %}Sürükle-bırak ile kendi .GLB / .OBJ / .STL / .FBX modelini aç veya fareyle döndür{% else %}Drag &amp; drop a .GLB / .OBJ / .STL / .FBX file here or drag to orbit{% endif %}
+      </div>
+    </div>
+
+    <div class="about-card">
+      <h2 style="font-size:1.1rem; margin-bottom:12px;">{% if lang == 'tr' %}Dönüştür &amp; Dışa Aktar (%100 Tarayıcıda, Sunucuya Yüklenmez){% else %}Convert &amp; Export (100% Local in Browser){% endif %}</h2>
+      <div class="transcript-actions">
+        <button type="button" class="dl-btn dl-btn-primary" id="s3d-exp-glb">⬇ Export .GLB</button>
+        <button type="button" class="dl-btn dl-btn-secondary" id="s3d-exp-obj">⬇ Export .OBJ</button>
+        <button type="button" class="dl-btn dl-btn-audio" id="s3d-exp-stl">⬇ Export .STL (3D Print)</button>
+        <button type="button" class="dl-btn" style="background:#059669;" id="s3d-exp-png">📸 {% if lang == 'tr' %}Şeffaf PNG Render{% else %}Transparent PNG{% endif %}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { OBJExporter } from "three/addons/exporters/OBJExporter.js";
+import { STLExporter } from "three/addons/exporters/STLExporter.js";
+
+const viewport = document.getElementById("s3d-viewport");
+const statusEl = document.getElementById("s3d-status");
+const fileInput = document.getElementById("s3d-file");
+const wireBtn = document.getElementById("s3d-wire");
+const rigBtn = document.getElementById("s3d-rig");
+const spinBtn = document.getElementById("s3d-spin");
+const animBar = document.getElementById("s3d-anim-bar");
+const animSelect = document.getElementById("s3d-anim-select");
+const animToggle = document.getElementById("s3d-anim-toggle");
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, viewport.clientWidth / viewport.clientHeight, 0.05, 500);
+camera.position.set(2.8, 2.0, 3.6);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+viewport.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.6;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.35));
+const dir1 = new THREE.DirectionalLight(0xffffff, 1.6);
+dir1.position.set(5, 8, 6);
+scene.add(dir1);
+const dir2 = new THREE.DirectionalLight(0x67e8f9, 0.7);
+dir2.position.set(-5, 3, -4);
+scene.add(dir2);
+
+const grid = new THREE.GridHelper(8, 16, 0x4f46e5, 0x334155);
+grid.position.y = -1.0;
+scene.add(grid);
+
+let currentRoot = null;
+let skeletonHelper = null;
+let mixer = null;
+let clips = [];
+let activeAction = null;
+let isWireframe = false;
+let showRig = false;
+let animPaused = false;
+let baseName = "bilwinapps_model";
+
+const clock = new THREE.Clock();
+
+function updateStats(root, animList) {
+  let tris = 0, verts = 0, meshes = 0, bones = 0;
+  root.traverse((obj) => {
+    if (obj.isMesh && obj.geometry) {
+      meshes++;
+      const pos = obj.geometry.attributes.position;
+      if (pos) verts += pos.count;
+      if (obj.geometry.index) tris += obj.geometry.index.count / 3;
+      else if (pos) tris += pos.count / 3;
+    }
+    if (obj.isBone) bones++;
+  });
+  document.getElementById("s3d-tris").textContent = `Triangles: ${Math.round(tris).toLocaleString()}`;
+  document.getElementById("s3d-verts").textContent = `Vertices: ${verts.toLocaleString()}`;
+  document.getElementById("s3d-meshes").textContent = `Meshes: ${meshes}`;
+  document.getElementById("s3d-bones").textContent = `Bones (Rig): ${bones}`;
+  document.getElementById("s3d-anims").textContent = `Animations: ${animList.length}`;
+}
+
+function setModel(root, animList = [], label = "") {
+  if (currentRoot) scene.remove(currentRoot);
+  if (skeletonHelper) { scene.remove(skeletonHelper); skeletonHelper = null; }
+  if (mixer) { mixer.stopAllAction(); mixer = null; }
+
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+  const scale = 2.2 / maxDim;
+  root.scale.multiplyScalar(scale);
+  root.position.sub(center.multiplyScalar(scale));
+  const box2 = new THREE.Box3().setFromObject(root);
+  root.position.y -= box2.min.y + 1.0;
+
+  currentRoot = root;
+  scene.add(currentRoot);
+
+  // Skeleton helper if rigged
+  let hasSkinned = false;
+  currentRoot.traverse((o) => { if (o.isSkinnedMesh || o.isBone) hasSkinned = true; });
+  if (hasSkinned) {
+    skeletonHelper = new THREE.SkeletonHelper(currentRoot);
+    skeletonHelper.visible = showRig;
+    scene.add(skeletonHelper);
+  }
+
+  // Animations
+  clips = animList || [];
+  if (clips.length > 0) {
+    mixer = new THREE.AnimationMixer(currentRoot);
+    animSelect.innerHTML = clips.map((c, idx) => `<option value="${idx}">${c.name || "Clip " + (idx + 1)}</option>`).join("");
+    animBar.hidden = false;
+    animPaused = false;
+    animToggle.textContent = "⏸ Pause";
+    activeAction = mixer.clipAction(clips[0]);
+    activeAction.play();
+  } else {
+    animBar.hidden = true;
+  }
+
+  applyWireframe();
+  updateStats(currentRoot, clips);
+  if (label) statusEl.textContent = `✅ ${label}`;
+}
+
+function applyWireframe() {
+  if (!currentRoot) return;
+  currentRoot.traverse((obj) => {
+    if (obj.isMesh && obj.material) {
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((m) => { if ("wireframe" in m) m.wireframe = isWireframe; });
+    }
+  });
+}
+
+// Initial demo 3D model so viewport looks awesome on load
+const demoMesh = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(0.75, 0.24, 140, 24),
+  new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.35, roughness: 0.25 })
+);
+setModel(demoMesh, [], "");
+
+async function loadFile(file) {
+  if (!file) return;
+  const ext = file.name.split(".").pop().toLowerCase();
+  baseName = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]/g, "_") || "bilwinapps_model";
+  statusEl.textContent = `⏳ Loading ${file.name}...`;
+  const url = URL.createObjectURL(file);
+  try {
+    if (ext === "glb" || ext === "gltf") {
+      const gltf = await new GLTFLoader().loadAsync(url);
+      setModel(gltf.scene, gltf.animations || [], file.name);
+    } else if (ext === "obj") {
+      const obj = await new OBJLoader().loadAsync(url);
+      setModel(obj, [], file.name);
+    } else if (ext === "stl") {
+      const geom = await new STLLoader().loadAsync(url);
+      geom.computeVertexNormals();
+      const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.2, roughness: 0.4 }));
+      setModel(mesh, [], file.name);
+    } else if (ext === "fbx") {
+      const fbx = await new FBXLoader().loadAsync(url);
+      setModel(fbx, fbx.animations || [], file.name);
+    } else {
+      statusEl.textContent = "⚠️ Unsupported format. Use GLB, GLTF, OBJ, STL, or FBX.";
+    }
+  } catch (err) {
+    statusEl.textContent = `⚠️ Could not parse ${file.name}. Make sure it is a valid 3D file.`;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+viewport.addEventListener("dragover", (e) => { e.preventDefault(); viewport.classList.add("drag-over"); });
+viewport.addEventListener("dragleave", () => viewport.classList.remove("drag-over"));
+viewport.addEventListener("drop", (e) => {
+  e.preventDefault();
+  viewport.classList.remove("drag-over");
+  if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+});
+
+wireBtn.addEventListener("click", () => {
+  isWireframe = !isWireframe;
+  wireBtn.classList.toggle("active", isWireframe);
+  applyWireframe();
+});
+rigBtn.addEventListener("click", () => {
+  showRig = !showRig;
+  rigBtn.classList.toggle("active", showRig);
+  if (skeletonHelper) skeletonHelper.visible = showRig;
+});
+spinBtn.addEventListener("click", () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.classList.toggle("active", controls.autoRotate);
+});
+animSelect.addEventListener("change", () => {
+  if (!mixer || !clips[animSelect.value]) return;
+  mixer.stopAllAction();
+  activeAction = mixer.clipAction(clips[animSelect.value]);
+  activeAction.play();
+  animPaused = false;
+  animToggle.textContent = "⏸ Pause";
+});
+animToggle.addEventListener("click", () => {
+  if (!activeAction) return;
+  animPaused = !animPaused;
+  activeAction.paused = animPaused;
+  animToggle.textContent = animPaused ? "▶ Play" : "⏸ Pause";
+});
+
+function saveBlob(blob, filename) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+document.getElementById("s3d-exp-glb").addEventListener("click", () => {
+  if (!currentRoot) return;
+  new GLTFExporter().parse(
+    currentRoot,
+    (res) => saveBlob(new Blob([res], { type: "model/gltf-binary" }), `${baseName}.glb`),
+    () => { statusEl.textContent = "⚠️ GLB export failed."; },
+    { binary: true, animations: clips }
+  );
+});
+
+document.getElementById("s3d-exp-obj").addEventListener("click", () => {
+  if (!currentRoot) return;
+  const text = new OBJExporter().parse(currentRoot);
+  saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), `${baseName}.obj`);
+});
+
+document.getElementById("s3d-exp-stl").addEventListener("click", () => {
+  if (!currentRoot) return;
+  const res = new STLExporter().parse(currentRoot, { binary: true });
+  saveBlob(new Blob([res], { type: "application/octet-stream" }), `${baseName}.stl`);
+});
+
+document.getElementById("s3d-exp-png").addEventListener("click", () => {
+  grid.visible = false;
+  renderer.render(scene, camera);
+  renderer.domElement.toBlob((blob) => {
+    grid.visible = true;
+    if (blob) saveBlob(blob, `${baseName}_render.png`);
+  }, "image/png");
+});
+
+window.addEventListener("resize", () => {
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+  if (mixer) mixer.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+{% endblock %}

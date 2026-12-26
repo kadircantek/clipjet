@@ -118,6 +118,7 @@ TOOLS: dict[str, dict[str, str]] = {
     "image_resizer": {"slug": "image-resizer", "icon": "🖼️", "badge": "<2MB / HD"},
     "wa_qr": {"slug": "wa-qr", "icon": "📲", "badge": "wa.me & QR"},
     "srt_fixer": {"slug": "srt-fixer", "icon": "⏱️", "badge": "Sync .SRT"},
+    "studio_3d": {"slug": "3d-studio", "icon": "🧊", "badge": "GLB/OBJ/STL"},
 }
 
 SLUG_TO_TOOL: dict[str, str] = {meta["slug"]: key for key, meta in TOOLS.items() if meta["slug"]}
