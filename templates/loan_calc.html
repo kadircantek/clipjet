@@ -67,6 +67,25 @@
         <a href="https://play.google.com/store/apps/details?id=app.evimcep.android&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all" style="background:#059669;">▶ Google Play</a>
       </div>
     </div>
+
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}Kredi Taksit &amp; Kira Artış Hesaplama Rehberi{% else %}Loan &amp; Rent Calculator FAQ{% endif %}</h2>
+      <div class="faq-list" style="margin-top:12px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Aylık kredi taksiti nasıl hesaplanır?{% else %}How are monthly loan installments computed?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Eşit taksitli (anüite) kredi formülü kullanılarak anapara, aylık faiz oranı ve vade (ay) bilgisine göre aylık taksit ile toplam faiz maliyeti otomatik hesaplanır.{% else %}Using the standard amortization formula based on principal, monthly interest rate, and loan term in months.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Kira artış oranı neye göre belirlenir?{% else %}How does the rent increase calculation work?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Türkiye'de konut ve iş yeri kira artışlarında TÜİK tarafından açıklanan 12 aylık TÜFE ortalaması yasal tavan olarak dikkate alınır. Mevcut kiranızı ve oranı girerek yeni tutarı anında görebilirsiniz.{% else %}Enter your current rent and agreed annual increase percentage to instantly calculate the increase amount and new monthly rent.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.overtime_calc }}" class="btn-mini-copy">💼 {{ t.nav.overtime_calc }}</a>
+        <a href="{{ nav_urls.crypto_dca }}" class="btn-mini-copy">📈 {{ t.nav.crypto_dca }}</a>
+        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
+      </div>
+    </div>
   </div>
 </section>
 

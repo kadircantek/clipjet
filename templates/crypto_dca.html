@@ -66,6 +66,25 @@
         </div>
       </div>
     </div>
+
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}Kademeli Alım (DCA) ve Ortalama Maliyet Hakkında{% else %}DCA &amp; Average Entry Cost FAQ{% endif %}</h2>
+      <div class="faq-list" style="margin-top:12px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}DCA (Kademeli Alım) ortalama maliyeti nasıl hesaplanır?{% else %}How is DCA average cost calculated?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Her alımda harcanan toplam tutar, elde edilen toplam coin veya hisse adedine bölünür. Böylece düşüşlerde yapılan ek alımların maliyeti ne kadar aşağı çektiği net olarak görülür.{% else %}Total capital invested across all entries is divided by the total quantity acquired, giving your true break-even entry price.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Bu araç yatırım tavsiyesi içerir mi?{% else %}Is this financial advice?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Hayır. Yalnızca matematiksel ortalama maliyet ve kâr/zarar (ROI) hesaplama aracıdır; yatırım kararları kullanıcının kendi sorumluluğundadır.{% else %}No. This is strictly a mathematical average cost and ROI calculator for informational use.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.loan_calc }}" class="btn-mini-copy">🏠 {{ t.nav.loan_calc }}</a>
+        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
+        <a href="{{ nav_urls.overtime_calc }}" class="btn-mini-copy">💼 {{ t.nav.overtime_calc }}</a>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -207,11 +207,27 @@ async def sitemap_xml() -> Response:
                 f"    <priority>{prio}</priority>\n"
                 "  </url>"
             )
+    paired_pages = [
+        ("guides", "tr/rehberler", "0.8"),
+        ("about", "tr/hakkimizda", "0.8"),
+    ]
+    for en_p, tr_p, prio in paired_pages:
+        alt_pair = (
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{settings.base_url}/{en_p}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="tr" href="{settings.base_url}/{tr_p}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{settings.base_url}/{en_p}" />\n'
+        )
+        for loc_p in (en_p, tr_p):
+            urls.append(
+                "  <url>\n"
+                f"    <loc>{settings.base_url}/{loc_p}</loc>\n"
+                f"    <lastmod>{lastmod}</lastmod>\n"
+                f"{alt_pair}"
+                "    <changefreq>monthly</changefreq>\n"
+                f"    <priority>{prio}</priority>\n"
+                "  </url>"
+            )
     for page, prio in (
-        ("guides", "0.8"),
-        ("tr/rehberler", "0.8"),
-        ("about", "0.8"),
-        ("tr/hakkimizda", "0.8"),
         ("privacy", "0.3"),
         ("terms", "0.3"),
         ("dmca", "0.3"),
@@ -232,6 +248,7 @@ async def sitemap_xml() -> Response:
             f"    <lastmod>{lastmod}</lastmod>\n"
             f'    <xhtml:link rel="alternate" hreflang="en" href="{settings.base_url}/guides/{g["slug"]}" />\n'
             f'    <xhtml:link rel="alternate" hreflang="tr" href="{settings.base_url}/tr/rehberler/{g["tr_slug"]}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{settings.base_url}/guides/{g["slug"]}" />\n'
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.8</priority>\n"
             "  </url>"
@@ -243,6 +260,7 @@ async def sitemap_xml() -> Response:
             f"    <lastmod>{lastmod}</lastmod>\n"
             f'    <xhtml:link rel="alternate" hreflang="en" href="{settings.base_url}/guides/{g["en_slug"]}" />\n'
             f'    <xhtml:link rel="alternate" hreflang="tr" href="{settings.base_url}/tr/rehberler/{g["slug"]}" />\n'
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{settings.base_url}/guides/{g["en_slug"]}" />\n'
             "    <changefreq>monthly</changefreq>\n"
             "    <priority>0.8</priority>\n"
             "  </url>"

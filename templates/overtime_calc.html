@@ -50,6 +50,25 @@
         <a href="https://play.google.com/store/apps/details?id=app.mesailerim.android&hl={{ lang }}" target="_blank" rel="noopener" class="btn-play-all" style="background:#059669;">▶ Google Play</a>
       </div>
     </div>
+
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}Fazla Mesai Hesaplama Nasıl Yapılır? (2026){% else %}How Is Overtime Pay Calculated?{% endif %}</h2>
+      <div class="faq-list" style="margin-top:12px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Türkiye'de fazla mesai saat ücreti nasıl bulunur?{% else %}How is the hourly overtime rate calculated?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}4857 sayılı İş Kanunu'na göre aylık maaş 225 saate bölünerek saatlik ücret bulunur. Haftalık 45 saati aşan normal fazla mesai saatlik ücretin 1,5 katı (%50 zamlı), resmi tatil/bayram çalışması ise 2 katı olarak hesaplanır.{% else %}Divide your monthly salary by your standard monthly working hours (e.g., 160 or 225) to find your base hourly rate, then multiply by 1.5x for regular overtime or 2x for holidays.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Hesaplanan tutarlar resmi bordro yerine geçer mi?{% else %}Is this an official payroll statement?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Bu araç hızlı bilgilendirme ve ön hesaplama amaçlıdır; kesin bordro için SGK, vergi dilimi ve iş sözleşmenizi esas alınız.{% else %}This calculator provides quick estimates; consult your HR or payroll team for exact tax deductions.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.loan_calc }}" class="btn-mini-copy">🏠 {{ t.nav.loan_calc }}</a>
+        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
+        <a href="{{ nav_urls.pdf_tools }}" class="btn-mini-copy">📄 {{ t.nav.pdf_tools }}</a>
+      </div>
+    </div>
   </div>
 </section>
 

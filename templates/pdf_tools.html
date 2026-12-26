@@ -37,6 +37,27 @@
         ⬇ {% if lang == 'tr' %}PDF Oluştur &amp; İndir{% else %}Create &amp; Download PDF{% endif %}
       </button>
     </div>
+
+    <!-- SEO FAQ & Thematic Internal Links -->
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}PDF Birleştirme &amp; JPG → PDF Hakkında Sık Sorulanlar{% else %}PDF Tools FAQ{% endif %}</h2>
+      <div class="faq-list" style="margin-top:12px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}PDF dosyalarım sunucuya yükleniyor mu?{% else %}Are my PDF files uploaded to a server?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Hayır. Tüm birleştirme ve dönüştürme işlemleri doğrudan kendi tarayıcınızda (pdf-lib) yapılır; belgeleriniz cihazınızdan dışarı çıkmaz.{% else %}No. Merging and image-to-PDF conversion run 100% locally in your browser; files never leave your device.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Fotoğrafları tek PDF yapmak için sınır var mı?{% else %}Is there a limit on merging photos into PDF?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Üyelik veya günlük kota sınırı yoktur. İstediğiniz kadar JPG ve PNG fotoğrafı seçip tek seferde çok sayfalı PDF oluşturabilirsiniz.{% else %}No registration or daily cap. Select multiple JPG or PNG images and combine them into one multi-page PDF instantly.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.image_resizer }}" class="btn-mini-copy">🖼️ {{ t.nav.image_resizer }}</a>
+        <a href="{{ nav_urls.wa_qr }}" class="btn-mini-copy">📲 {{ t.nav.wa_qr }}</a>
+        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="btn-mini-copy">📚 {% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
+      </div>
+    </div>
   </div>
 </section>
 
