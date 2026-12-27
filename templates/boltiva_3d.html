@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{% if game_lang == 'tr' %}Boltiva 3D: Vida Bulmaca — Google Play'den Ücretsiz İndir | Bilwin Apps{% else %}Boltiva 3D: Screw Pin Puzzle — Free Download on Google Play | Bilwin Apps{% endif %}{% endblock %}
+{% block content %}
+<section style="max-width:680px;margin:28px auto 48px;padding:0 16px;">
+  <div style="background:linear-gradient(145deg,#0f172a 0%,#1e1b4b 100%);border:1px solid rgba(99,102,241,0.35);border-radius:24px;padding:28px 22px;text-align:center;color:#fff;box-shadow:0 20px 50px rgba(15,23,42,0.35);">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;font-size:13px;font-weight:700;margin-bottom:16px;">
+      <span>🔩</span>
+      <span>{% if game_lang == 'tr' %}BilWin Resmi Android Oyunu • Ücretsiz{% else %}Official BilWin Android Game • Free{% endif %}</span>
+    </div>
+
+    {% if boltiva_icon %}
+    <div style="margin:0 auto 14px;width:96px;height:96px;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.45);border:2px solid rgba(255,255,255,0.18);">
+      <img src="{{ boltiva_icon }}" alt="Boltiva 3D: Vida Bulmaca" width="96" height="96" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+    {% endif %}
+
+    <h1 style="font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 10px;font-weight:900;color:#ffffff;">
+      {% if game_lang == 'tr' %}Boltiva 3D: Vida Bulmaca{% else %}Boltiva 3D: Screw Pin Puzzle{% endif %}
+    </h1>
+    <p style="font-size:16px;line-height:1.5;color:#cbd5e1;margin:0 auto 22px;max-width:520px;">
+      {% if game_lang == 'tr' %}
+      Vidaları doğru sırayla sökebilir misin? Gerçekçi ahşap ve buzlu cam fiziğiyle 360° dönebilen 3D vida bulmaca oyunu şimdi Google Play'de ücretsiz!
+      {% else %}
+      Can you unscrew every bolt in the right order? Experience 360° rotatable 3D wood &amp; frosted glass physics — download free on Google Play!
+      {% endif %}
+    </p>
+
+    <a href="{{ play_url }}"
+       rel="noopener"
+       onclick="if(typeof gtag==='function'){gtag('event','play_store_click',{app_name:'boltiva_3d',source:'landing_cta'});}"
+       style="display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:380px;padding:18px 24px;border-radius:16px;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#ffffff;font-size:18px;font-weight:800;text-decoration:none;box-shadow:0 14px 32px rgba(16,185,129,0.45);letter-spacing:-0.01em;">
+      <span style="font-size:22px;">▶</span>
+      <span>{% if game_lang == 'tr' %}Google Play'den Ücretsiz İndir{% else %}Download Free on Google Play{% endif %}</span>
+    </a>
+
+    <div style="margin-top:12px;font-size:13px;color:#94a3b8;">
+      {% if game_lang == 'tr' %}Android • Ücretsiz • Hızlı İndirme (Google Play Resmi Mağaza){% else %}Android • Free • Fast Official Google Play Download{% endif %}
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;text-align:center;">
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 8px;">
+        <div style="font-size:22px;margin-bottom:4px;">🔄</div>
+        <div style="font-size:13px;font-weight:700;color:#f8fafc;">{% if game_lang == 'tr' %}360° 3D Fizik{% else %}360° 3D Physics{% endif %}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 8px;">
+        <div style="font-size:22px;margin-bottom:4px;">🧠</div>
+        <div style="font-size:13px;font-weight:700;color:#f8fafc;">{% if game_lang == 'tr' %}Zorlu Bölümler{% else %}Brain Levels{% endif %}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 8px;">
+        <div style="font-size:22px;margin-bottom:4px;">⚡</div>
+        <div style="font-size:13px;font-weight:700;color:#f8fafc;">{% if game_lang == 'tr' %}%100 Ücretsiz{% else %}100% Free{% endif %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

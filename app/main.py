@@ -398,6 +398,49 @@ async def about_tr(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(request, "about.html", ctx)
 
 
+# --- Dedicated Game Landing Page: Boltiva 3D (SEO + Meta Ads compliant) ---
+def _render_boltiva(request: Request, lang: str) -> HTMLResponse:
+    ctx = _base_context(request, lang, "video")
+    ctx["game_lang"] = lang
+    ctx["play_url"] = (
+        "https://play.google.com/store/apps/details?id=com.bilwin.boltiva3d"
+        "&referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dboltiva3d_ig"
+    )
+    boltiva_icon = ""
+    for a in ctx.get("all_play_apps", []):
+        if "boltiva" in (a.get("url") or "").lower() or "boltiva" in (a.get("name") or "").lower():
+            boltiva_icon = a.get("image") or ""
+            break
+    ctx["boltiva_icon"] = boltiva_icon
+    ctx["canonical_url"] = f"{settings.base_url}{'/tr' if lang == 'tr' else ''}/boltiva-3d"
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/boltiva-3d"},
+        {"lang": "tr", "href": f"{settings.base_url}/tr/boltiva-3d"},
+        {"lang": "x-default", "href": f"{settings.base_url}/boltiva-3d"},
+    ]
+    ctx["og_title"] = (
+        "Boltiva 3D: Vida Bulmaca — Google Play'den Ücretsiz İndir"
+        if lang == "tr"
+        else "Boltiva 3D: Screw Pin Puzzle — Free Download on Google Play"
+    )
+    ctx["og_description"] = (
+        "Gerçekçi ahşap ve buzlu cam fiziğiyle 360° dönebilen 3D vida bulmaca oyunu. Google Play'den ücretsiz indir!"
+        if lang == "tr"
+        else "360° rotatable 3D wood & frosted glass screw puzzle game by BilWin. Download free on Google Play!"
+    )
+    return templates.TemplateResponse(request, "boltiva_3d.html", ctx)
+
+
+@app.get("/boltiva-3d", response_class=HTMLResponse)
+async def boltiva_landing_en(request: Request) -> HTMLResponse:
+    return _render_boltiva(request, "en")
+
+
+@app.get("/tr/boltiva-3d", response_class=HTMLResponse)
+async def boltiva_landing_tr(request: Request) -> HTMLResponse:
+    return _render_boltiva(request, "tr")
+
+
 # --- Legal Pages (AdSense uyumu için zorunlu) ---
 def _render_legal(request: Request, legal_type: str) -> HTMLResponse:
     ctx = _base_context(request, "en", "video")
