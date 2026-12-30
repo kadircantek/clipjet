@@ -537,6 +537,8 @@ async def api_download(token: str) -> StreamingResponse:
                     "yt_dlp",
                     "--no-warnings",
                     "-q",
+                    "--extractor-args",
+                    "youtube:player_client=android,ios,tv_embedded,web",
                     "-f",
                     item.format_id,
                     "-o",

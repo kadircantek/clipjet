@@ -178,7 +178,139 @@ def _vtt_to_plain_and_srt(raw_vtt: str) -> tuple[str, str]:
     return plain_text, "\n".join(srt_blocks)
 
 
+def _extract_youtube_id(url: str) -> str:
+    m = re.search(
+        r"(?:youtube\.com/(?:watch\?.*?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})",
+        url,
+    )
+    return m.group(1) if m else ""
+
+
+def _fmt_srt_time(seconds: float) -> str:
+    ms_total = max(0, int(round(seconds * 1000)))
+    h, rem = divmod(ms_total, 3_600_000)
+    m, rem = divmod(rem, 60_000)
+    s, ms = divmod(rem, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def _extract_youtube_transcript_fallback(url: str, preferred_lang: str) -> dict[str, Any]:
+    vid = _extract_youtube_id(url)
+    if not vid:
+        raise RuntimeError("not_youtube")
+
+    # 1. Public oEmbed for title & thumbnail (never bot-blocked on cloud IPs)
+    title = "YouTube Video"
+    thumbnail = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    try:
+        oembed = httpx.get(
+            f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json",
+            timeout=10.0,
+        )
+        if oembed.status_code == 200:
+            oj = oembed.json()
+            title = oj.get("title") or title
+            thumbnail = oj.get("thumbnail_url") or thumbnail
+    except Exception:
+        pass
+
+    # 2. Fetch captions via youtube-transcript-api (v1.x or v0.6.x compatible)
+    from youtube_transcript_api import YouTubeTranscriptApi
+
+    lang_order = [preferred_lang, "tr", "en", "en-US", "es", "de", "fr", "pt", "ru", "ar", "ja", "ko"]
+    lang_order = list(dict.fromkeys([x for x in lang_order if x]))
+
+    snippets = None
+    caption_lang = preferred_lang
+    available_langs: list[str] = []
+
+    if hasattr(YouTubeTranscriptApi, "list"):
+        api = YouTubeTranscriptApi()
+        tlist = api.list(vid)
+        available_langs = [t.language_code for t in tlist][:12]
+        picked_t = None
+        for code in lang_order:
+            try:
+                picked_t = tlist.find_transcript([code])
+                break
+            except Exception:
+                continue
+        if picked_t is None:
+            for t in tlist:
+                picked_t = t
+                break
+        if picked_t is None:
+            raise RuntimeError("no_transcript_found")
+        caption_lang = picked_t.language_code
+        fetched = picked_t.fetch()
+        snippets = [
+            {
+                "text": getattr(s, "text", s["text"] if isinstance(s, dict) else ""),
+                "start": float(getattr(s, "start", s["start"] if isinstance(s, dict) else 0.0)),
+                "duration": float(getattr(s, "duration", s["duration"] if isinstance(s, dict) else 2.0)),
+            }
+            for s in fetched
+        ]
+    else:
+        tlist = YouTubeTranscriptApi.list_transcripts(vid)
+        available_langs = [t.language_code for t in tlist][:12]
+        picked_t = None
+        for code in lang_order:
+            try:
+                picked_t = tlist.find_transcript([code])
+                break
+            except Exception:
+                continue
+        if picked_t is None:
+            for t in tlist:
+                picked_t = t
+                break
+        if picked_t is None:
+            raise RuntimeError("no_transcript_found")
+        caption_lang = picked_t.language_code
+        snippets = picked_t.fetch()
+
+    plain_parts: list[str] = []
+    srt_blocks: list[str] = []
+    for idx, seg in enumerate(snippets or [], 1):
+        txt = html.unescape(str(seg.get("text", ""))).replace("\n", " ").strip()
+        if not txt:
+            continue
+        start = float(seg.get("start", 0.0))
+        dur = float(seg.get("duration", 2.0))
+        plain_parts.append(txt)
+        srt_blocks.append(f"{idx}\n{_fmt_srt_time(start)} --> {_fmt_srt_time(start + dur)}\n{txt}\n")
+
+    plain_text = re.sub(r"\s+", " ", " ".join(plain_parts)).strip()
+    if not plain_text:
+        raise RuntimeError("no_transcript_found")
+
+    words = len(plain_text.split())
+    est_seconds = max(1, round(words / 2.5))
+
+    return {
+        "title": title,
+        "platform": "YouTube",
+        "thumbnail": thumbnail,
+        "duration": "",
+        "caption_lang": caption_lang,
+        "available_langs": available_langs,
+        "plain_text": plain_text,
+        "srt_text": "\n".join(srt_blocks),
+        "word_count": words,
+        "est_seconds": est_seconds,
+        "has_subtitles": True,
+    }
+
+
 def _extract_transcript_sync(url: str, preferred_lang: str) -> dict[str, Any]:
+    # Fast path for YouTube URLs: try youtube-transcript-api first (bypasses yt-dlp cloud bot-checks)
+    if _extract_youtube_id(url):
+        try:
+            return _extract_youtube_transcript_fallback(url, preferred_lang)
+        except Exception:
+            pass
+
     ydl_opts = {
         "quiet": True,
         "no_warnings": True,
@@ -187,6 +319,7 @@ def _extract_transcript_sync(url: str, preferred_lang: str) -> dict[str, Any]:
         "writesubtitles": True,
         "writeautomaticsub": True,
         "socket_timeout": 15,
+        "extractor_args": {"youtube": {"player_client": ["android", "ios", "tv_embedded", "web"]}},
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
@@ -300,6 +433,7 @@ def _extract_sync(url: str, mode: str) -> dict[str, Any]:
         "skip_download": True,
         "socket_timeout": 15,
         "extract_flat": False,
+        "extractor_args": {"youtube": {"player_client": ["android", "ios", "tv_embedded", "web"]}},
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
