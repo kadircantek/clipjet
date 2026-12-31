@@ -10,7 +10,7 @@ class Settings:
     brand_suite: str = os.getenv("BRAND_SUITE", "Bilwin Apps")
     base_url: str = os.getenv("BASE_URL", "https://bilwinapps.com").rstrip("/")
     contact_email: str = os.getenv("CONTACT_EMAIL", "contact@bilwinapps.com")
-    whatsapp_phone: str = os.getenv("WHATSAPP_PHONE", "")
+    whatsapp_phone: str = os.getenv("WHATSAPP_PHONE", "905335823201")
     social_tiktok: str = os.getenv("SOCIAL_TIKTOK", "https://www.tiktok.com/@bilwin_inc")
     google_play_dev: str = os.getenv(
         "GOOGLE_PLAY_DEV", "https://play.google.com/store/apps/developer?id=BilWin"
