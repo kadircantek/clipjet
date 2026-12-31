@@ -346,7 +346,7 @@ class LiveAnalytics:
             return
 
         clean_path = (path or "/").strip()[:100]
-        if clean_path.startswith(("/admin", "/api", "/health")):
+        if clean_path.startswith(("/admin", "/api", "/health", "/ads.txt")):
             return
 
         now = time.time()

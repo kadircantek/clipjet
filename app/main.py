@@ -1,6 +1,8 @@
 import asyncio
 import json
+import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -432,22 +434,36 @@ async def llms_full_txt() -> str:
     )
 
 
-@app.get("/ads.txt", response_class=PlainTextResponse)
-async def ads_txt() -> str:
-    raw = (settings.adsense_client_id or "").strip()
-    if not raw:
-        return (
-            "# ads.txt — Bilwin Apps (https://bilwinapps.com)\n"
-            "# Operator: Bilwin Inc. (contact@bilwinapps.com)\n"
-            "# Set ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX in environment to publish authorized seller record.\n"
-        )
-    if raw.startswith("ca-pub-"):
-        pub_id = raw[3:]
-    elif raw.startswith("pub-"):
-        pub_id = raw
+def _resolve_adsense_pub_id() -> str:
+    raw = settings.adsense_client_id or os.getenv("ADSENSE_CLIENT_ID", "")
+    cleaned = (raw or "").strip().strip("\"'")
+    if not cleaned:
+        return ""
+    low = cleaned.lower()
+    if low.startswith("ca-pub-"):
+        suffix = cleaned[7:].strip()
+    elif low.startswith("pub-"):
+        suffix = cleaned[4:].strip()
     else:
-        pub_id = f"pub-{raw}"
-    return f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n"
+        suffix = cleaned
+    if not suffix or not re.fullmatch(r"[A-Za-z0-9_-]+", suffix):
+        return ""
+    return f"pub-{suffix}"
+
+
+@app.get("/ads.txt", response_class=PlainTextResponse)
+async def ads_txt() -> PlainTextResponse:
+    pub_id = _resolve_adsense_pub_id()
+    if not pub_id:
+        return PlainTextResponse(
+            content="Not Found\n",
+            status_code=404,
+            headers={"Cache-Control": "no-store"},
+        )
+    return PlainTextResponse(
+        content=f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n",
+        status_code=200,
+    )
 
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
