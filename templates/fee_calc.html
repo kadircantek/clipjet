@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "{{ settings.site_name }} - {{ t.tools.fee_calc.h1 }}",
+      "url": "{{ canonical_url }}",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "{{ lang }}",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "{{ settings.company_name }}" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Hedef net tutarı almak için müşteriden kaç para istemem gerektiği (ters komisyon) nasıl hesaplanır?"{% else %}"How do I reverse-calculate the exact price to charge so I receive my target net payout after fees?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Sadece yüzde eklemek eksik kalır çünkü ödeme kuruluşu yeni toplam üzerinden tekrar komisyon keser. Doğru ters formül: Satış Fiyatı = (Hedef Net Tutar + Sabit İşlem Ücreti) ÷ (1 − Komisyon Yüzdesi)." {% else %}"Adding the fee percentage naively leaves you short because the processor takes a cut of the added fee too. The exact reverse formula is: Gross Charge = (Target Net Payout + Fixed Fee) ÷ (1 − Percentage Rate)." {% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Google Play ve Apple App Store komisyonu %15 mi yoksa %30 mu?"{% else %}"Are Google Play and Apple App Store developer fees 15% or 30%?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Yıllık ilk 1 milyon ABD doları gelire kadar geliştiriciler Küçük İşletme Programı kapsamında %15 komisyon öder. 1 milyon doları aşan standart dilimde ise %30 uygulanır; araçta iki oranı da yan yana görebilirsiniz."{% else %}"Developers earning under $1M USD annually qualify for the 15% Small Business tier on both Google Play and the Apple App Store (and 15% on auto-renewing subscriptions after year one), while standard tier above $1M is 30%."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Etsy satıcı komisyonu neleri kapsar?"{% else %}"What fee layers are included in the Etsy Seller fee calculation?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Etsy standart satışlarda %6.5 işlem komisyonu, yaklaşık %3 + sabit ödeme işleme (Etsy Payments) kesintisi ve ürün başına $0.20 listeleme ücreti uygular."{% else %}"Etsy combines a 6.5% transaction fee on the sale total, Etsy Payments processing (~3% + $0.25 in the US, varying by region), and a $0.20 listing fee per item."{% endif %}
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.fee_calc.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.fee_calc.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap" style="max-width:960px;">
+    <div class="about-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0;">💳 {% if lang == 'tr' %}Komisyon, Net Tahsilat &amp; Ters Fiyat Hesaplayıcı{% else %}Payment Fee, Net Profit &amp; Reverse Price Calculator{% endif %}</h2>
+        <div class="sz-tabs" style="margin:0;">
+          <button type="button" class="sz-tab active" id="fc-mode-fwd">
+            {% if lang == 'tr' %}Satış Fiyatı → Net Kazanç{% else %}Sale Price → Net Payout{% endif %}
+          </button>
+          <button type="button" class="sz-tab" id="fc-mode-rev">
+            {% if lang == 'tr' %}Hedef Net → İstenmesi Gereken Fiyat{% else %}Target Net → Price to Charge{% endif %}
+          </button>
+        </div>
+      </div>
+
+      <div class="ir-controls" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:12px;">
+        <div>
+          <label class="creator-label" for="fc-platform">{% if lang == 'tr' %}Platform / Ödeme Altyapısı:{% else %}Platform / Processor:{% endif %}</label>
+          <select id="fc-platform" class="tool-text-input" style="padding:11px 12px; font-size:0.95rem;">
+            <option value="stripe">Stripe Standard (2.9% + 0.30)</option>
+            <option value="stripe_intl">Stripe International + FX (4.4% + 0.30)</option>
+            <option value="paypal">PayPal Commercial (3.49% + 0.49)</option>
+            <option value="shopify">Shopify Basic Online (2.9% + 0.30)</option>
+            <option value="etsy">Etsy Seller Total (~9.5% + 0.45)</option>
+            <option value="amazon">Amazon Referral Standard (15% + 0.00)</option>
+            <option value="appstore15">Google Play / App Store Small Biz (15%)</option>
+            <option value="appstore30">Google Play / App Store Standard (30%)</option>
+            <option value="lemon">LemonSqueezy / MoR (5.0% + 0.50)</option>
+            <option value="custom">{% if lang == 'tr' %}Özel Oran (POS / İyzico / PayTR){% else %}Custom Processor Rate{% endif %}</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="creator-label" for="fc-currency">{% if lang == 'tr' %}Para Birimi:{% else %}Currency:{% endif %}</label>
+          <select id="fc-currency" class="tool-text-input" style="padding:11px 12px; font-size:0.95rem;">
+            <option value="$" {% if lang != 'tr' %}selected{% endif %}>$ USD</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+            <option value="₺" {% if lang == 'tr' %}selected{% endif %}>₺ TRY</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="creator-label" for="fc-amount" id="fc-amount-label">
+            {% if lang == 'tr' %}Satış Fiyatı:{% else %}Sale / Invoice Price:{% endif %}
+          </label>
+          <input id="fc-amount" type="number" class="tool-text-input" value="100" min="0" step="0.5" />
+        </div>
+
+        <div>
+          <label class="creator-label" for="fc-cogs">{% if lang == 'tr' %}Ürün / Hizmet Maliyeti (COGS):{% else %}Product Cost / COGS:{% endif %}</label>
+          <input id="fc-cogs" type="number" class="tool-text-input" value="25" min="0" step="0.5" />
+        </div>
+
+        <div>
+          <label class="creator-label" for="fc-pct">{% if lang == 'tr' %}Komisyon Oranı (%):{% else %}Fee Rate (%):{% endif %}</label>
+          <input id="fc-pct" type="number" class="tool-text-input" value="2.9" min="0" max="95" step="0.01" />
+        </div>
+
+        <div>
+          <label class="creator-label" for="fc-fixed">{% if lang == 'tr' %}Sabit İşlem Ücreti:{% else %}Fixed Fee per Order:{% endif %}</label>
+          <input id="fc-fixed" type="number" class="tool-text-input" value="0.30" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <!-- 4 Highlight Result Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-top:18px;">
+        <div class="highlight-card">
+          <small class="creator-label" id="fc-card1-lbl">{% if lang == 'tr' %}Müşteriden Çekilen Brüt{% else %}Gross Charge Price{% endif %}</small>
+          <h3 id="fc-res-gross" style="margin-top:6px; color:var(--text);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Toplam Platform Kesintisi{% else %}Total Platform Fee{% endif %}</small>
+          <h3 id="fc-res-fee" style="margin-top:6px; color:#dc2626;">—</h3>
+          <small id="fc-res-eff" style="color:var(--muted); font-size:0.78rem;"></small>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Hesaba Geçen Net Tahsilat{% else %}Net Payout Received{% endif %}</small>
+          <h3 id="fc-res-payout" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Maliyet Sonrası Net Kâr &amp; Marj{% else %}Net Profit &amp; Margin (after COGS){% endif %}</small>
+          <h3 id="fc-res-profit" style="margin-top:6px; color:#059669;">—</h3>
+          <small id="fc-res-margin" style="color:#059669; font-weight:700; font-size:0.8rem;"></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side-by-Side 8-Platform Comparison Matrix -->
+    <div class="about-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">📊 {% if lang == 'tr' %}8 Platform Yan Yana Kesinti &amp; Net Kâr Karşılaştırması{% else %}8-Platform Side-by-Side Fee &amp; Net Margin Comparison{% endif %}</h2>
+        <button type="button" id="fc-copy-btn" class="btn-mini-copy">📋 {% if lang == 'tr' %}Özeti Kopyala{% else %}Copy Breakdown{% endif %}</button>
+      </div>
+      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; border:1px solid var(--border); border-radius:12px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem; min-width:560px;">
+          <thead style="background:#f8fafc;">
+            <tr>
+              <th style="padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Platform{% else %}Platform{% endif %}</th>
+              <th style="padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Standart Kesinti{% else %}Standard Rate{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Satış Fiyatı{% else %}Sale Price{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Kesinti{% else %}Fee{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Net Tahsilat{% else %}Net Payout{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Net Kâr (Marj){% else %}Net Profit (Margin){% endif %}</th>
+            </tr>
+          </thead>
+          <tbody id="fc-comp-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- High-Value Editorial Guide & FAQ -->
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}E-Ticaret, SaaS ve Mobil Uygulama Komisyon Rehberi{% else %}Seller Fee Optimization &amp; Reverse Pricing Guide{% endif %}</h2>
+      <p style="color:var(--muted); font-size:0.92rem; margin-top:8px; line-height:1.6;">
+        {% if lang == 'tr' %}
+          Dijital ürün, SaaS aboneliği, fiziksel e-ticaret ürünü veya Google Play / App Store uygulaması satarken brüt ciro ile bankaya yatan net tutar arasındaki en büyük fark ödeme ve pazaryeri komisyonlarıdır. Özellikle düşük tutarlı mikro satışlarda ($5–$15) sabit işlem ücreti ($0.30–$0.50) efektif kesintiyi %8'in üzerine çıkarabilir.
+        {% else %}
+          Whether you sell SaaS subscriptions via Stripe or LemonSqueezy, handmade goods on Etsy, physical products on Shopify and Amazon, or mobile games on Google Play and the Apple App Store, stacking percentage fees plus fixed per-order charges can quietly erode your unit economics — especially on $5–$20 micro-transactions.
+        {% endif %}
+      </p>
+      <div class="faq-list" style="margin-top:14px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}"Hedef Net → İstenmesi Gereken Fiyat" modu ne işe yarar?{% else %}How does Reverse Target Net Pricing work?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Serbest çalışan (freelancer) veya B2B ajans olarak hesabınıza tam 1.000$ net geçmesini istiyorsanız bu sekmeye geçin. Araç komisyonun komisyonunu da hesaba katarak faturaya yazmanız gereken kuruşu kuruşuna doğru brüt tutarı verir.{% else %}Switch to "Target Net → Price to Charge" when invoicing clients or pricing digital products so that after the processor deducts its percentage and fixed fee, you land on your exact desired net payout down to the cent.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}İyzico, PayTR veya özel banka sanal POS oranımı nasıl girerim?{% else %}Can I enter custom domestic POS or negotiated enterprise rates?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}"Komisyon Oranı (%)" ve "Sabit İşlem Ücreti" kutularını dilediğiniz gibi değiştirebilirsiniz; örneğin %2.49 ve 0 TL girerek yerel sanal POS net tahsilatınızı anında hesaplayabilirsiniz.{% else %}Yes — simply type any custom percentage and fixed fee directly into the Fee Rate (%) and Fixed Fee boxes to model negotiated enterprise or local gateway rates.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.pdf_to_excel }}" class="btn-mini-copy">📊 {{ t.nav.pdf_to_excel }}</a>
+        <a href="{{ nav_urls.ai_cost_calc }}" class="btn-mini-copy">🤖 {{ t.nav.ai_cost_calc }}</a>
+        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler/stripe-paypal-etsy-shopify-komisyon-kar-hesaplama{% else %}/guides/stripe-paypal-etsy-shopify-fee-and-profit-margin-guide{% endif %}" class="btn-mini-copy">📘 {% if lang == 'tr' %}Komisyon &amp; Kâr Marjı Rehberi{% else %}Full Fee &amp; Margin Guide{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isTR = {{ 'true' if lang == 'tr' else 'false' }};
+  const PRESETS = {
+    stripe:       { name: "Stripe Standard", pct: 2.9, fixed: 0.30 },
+    stripe_intl:  { name: "Stripe Intl + FX", pct: 4.4, fixed: 0.30 },
+    paypal:       { name: "PayPal Commercial", pct: 3.49, fixed: 0.49 },
+    shopify:      { name: "Shopify Basic", pct: 2.9, fixed: 0.30 },
+    etsy:         { name: "Etsy Seller (6.5% + Pay + List)", pct: 9.5, fixed: 0.45 },
+    amazon:       { name: "Amazon Referral", pct: 15.0, fixed: 0.00 },
+    appstore15:   { name: "Google Play / App Store (15%)", pct: 15.0, fixed: 0.00 },
+    appstore30:   { name: "Google Play / App Store (30%)", pct: 30.0, fixed: 0.00 },
+    lemon:        { name: "LemonSqueezy (MoR)", pct: 5.0, fixed: 0.50 }
+  };
+
+  let reverseMode = false;
+  const platEl = document.getElementById("fc-platform");
+  const curEl = document.getElementById("fc-currency");
+  const amtEl = document.getElementById("fc-amount");
+  const cogsEl = document.getElementById("fc-cogs");
+  const pctEl = document.getElementById("fc-pct");
+  const fixEl = document.getElementById("fc-fixed");
+  const fwdBtn = document.getElementById("fc-mode-fwd");
+  const revBtn = document.getElementById("fc-mode-rev");
+  const amtLbl = document.getElementById("fc-amount-label");
+  const compBody = document.getElementById("fc-comp-body");
+  const copyBtn = document.getElementById("fc-copy-btn");
+
+  const fmtLocale = isTR ? "tr-TR" : "en-US";
+  const fmt = (sym, n) => `${sym}${n.toLocaleString(fmtLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  function computeRow(amount, cogs, pct, fixed, isRev) {
+    const r = Math.min(0.95, Math.max(0, pct / 100));
+    let gross = 0, fee = 0, payout = 0;
+    if (amount <= 0) {
+      return { gross: 0, fee: 0, payout: 0, profit: -cogs, effPct: 0, marginPct: 0 };
+    }
+    if (!isRev) {
+      gross = amount;
+      fee = gross * r + fixed;
+      payout = Math.max(0, gross - fee);
+    } else {
+      payout = amount;
+      gross = (payout + fixed) / (1 - r);
+      fee = Math.max(0, gross - payout);
+    }
+    const profit = payout - cogs;
+    const effPct = gross > 0 ? (fee / gross) * 100 : 0;
+    const marginPct = gross > 0 ? (profit / gross) * 100 : 0;
+    return { gross, fee, payout, profit, effPct, marginPct };
+  }
+
+  function recalc() {
+    const sym = curEl.value;
+    const amt = Math.max(0, parseFloat(amtEl.value) || 0);
+    const cogs = Math.max(0, parseFloat(cogsEl.value) || 0);
+    const pct = Math.max(0, parseFloat(pctEl.value) || 0);
+    const fixed = Math.max(0, parseFloat(fixEl.value) || 0);
+
+    const res = computeRow(amt, cogs, pct, fixed, reverseMode);
+    document.getElementById("fc-res-gross").textContent = fmt(sym, res.gross);
+    document.getElementById("fc-res-fee").textContent = `-${fmt(sym, res.fee)}`;
+    document.getElementById("fc-res-eff").textContent = isTR
+      ? `Efektif kesinti: %${res.effPct.toFixed(2)}`
+      : `Effective fee: ${res.effPct.toFixed(2)}%`;
+    document.getElementById("fc-res-payout").textContent = fmt(sym, res.payout);
+    document.getElementById("fc-res-profit").textContent = fmt(sym, res.profit);
+    document.getElementById("fc-res-profit").style.color = res.profit >= 0 ? "#059669" : "#dc2626";
+    document.getElementById("fc-res-margin").textContent = isTR
+      ? `Net Kâr Marjı: %${res.marginPct.toFixed(1)}`
+      : `Net Margin: ${res.marginPct.toFixed(1)}%`;
+    document.getElementById("fc-res-margin").style.color = res.profit >= 0 ? "#059669" : "#dc2626";
+
+    compBody.innerHTML = "";
+    Object.entries(PRESETS).forEach(([key, p]) => {
+      const r = computeRow(amt, cogs, p.pct, p.fixed, reverseMode);
+      const tr = document.createElement("tr");
+      if (key === platEl.value) tr.style.background = "#eef2ff";
+      const profColor = r.profit >= 0 ? "#059669" : "#dc2626";
+      tr.innerHTML = `
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); font-weight:700;">${p.name}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); color:var(--muted);">${p.pct}% + ${sym}${p.fixed.toFixed(2)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:600;">${fmt(sym, r.gross)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; color:#dc2626;">-${fmt(sym, r.fee)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:700; color:var(--primary);">${fmt(sym, r.payout)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:700; color:${profColor};">${fmt(sym, r.profit)} (${r.marginPct.toFixed(1)}%)</td>
+      `;
+      compBody.appendChild(tr);
+    });
+  }
+
+  platEl.addEventListener("change", () => {
+    const p = PRESETS[platEl.value];
+    if (p) {
+      pctEl.value = p.pct;
+      fixEl.value = p.fixed.toFixed(2);
+    }
+    recalc();
+  });
+
+  [pctEl, fixEl].forEach(el => el.addEventListener("input", () => {
+    platEl.value = "custom";
+    recalc();
+  }));
+  [curEl, amtEl, cogsEl].forEach(el => el.addEventListener("input", recalc));
+
+  fwdBtn.addEventListener("click", () => {
+    reverseMode = false;
+    fwdBtn.classList.add("active");
+    revBtn.classList.remove("active");
+    amtLbl.textContent = isTR ? "Satış Fiyatı:" : "Sale / Invoice Price:";
+    recalc();
+  });
+
+  revBtn.addEventListener("click", () => {
+    reverseMode = true;
+    revBtn.classList.add("active");
+    fwdBtn.classList.remove("active");
+    amtLbl.textContent = isTR ? "Elinize Geçmesini İstediğiniz Net:" : "Target Net Payout Desired:";
+    recalc();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const sym = curEl.value;
+    const txt = `Gross: ${document.getElementById("fc-res-gross").textContent} | Fee: ${document.getElementById("fc-res-fee").textContent} | Net Payout: ${document.getElementById("fc-res-payout").textContent} | Net Profit: ${document.getElementById("fc-res-profit").textContent} (${document.getElementById("fc-res-margin").textContent}) — via Bilwin Apps`;
+    try {
+      await navigator.clipboard.writeText(txt);
+      const old = copyBtn.textContent;
+      copyBtn.textContent = isTR ? "✅ Kopyalandı!" : "✅ Copied!";
+      setTimeout(() => { copyBtn.textContent = old; }, 1800);
+    } catch (_) {}
+  });
+
+  recalc();
+});
+</script>
+{% endblock %}

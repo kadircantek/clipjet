@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "{{ settings.site_name }} - {{ t.tools.ai_cost_calc.h1 }}",
+      "url": "{{ canonical_url }}",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "inLanguage": "{{ lang }}",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "{{ settings.company_name }}" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Lokal yapay zeka (LLM) çalıştırmak için gereken ekran kartı VRAM miktarı nasıl hesaplanır?"{% else %}"How do you calculate the exact GPU VRAM required to run a local LLM?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Toplam VRAM ihtiyacı üç bileşenden oluşur: Model Ağırlığı (Parametre Sayısı × Kuantizasyon Biti ÷ 8) + KV Cache (Bağlam penceresi token uzunluğu ve eşzamanlı istek sayısı) + yaklaşık 1.2 GB CUDA/Metal çalışma alanı."{% else %}"Total GPU VRAM equals Model Weights (Parameters × Bits_per_Weight ÷ 8) + KV Context Cache (scaled by context window length and batch size) + ~1.2 GB CUDA/Metal runtime buffer."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"70B parametreli bir LLM modeli (Llama 3.3 70B / Qwen 72B) RTX 4090 (24 GB) üzerinde çalışır mı?"{% else %}"Can a single 24 GB RTX 4090 run a 70B LLM like Llama 3.3 70B?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Standart Q4_K_M kuantizasyonda 70B bir model yaklaşık 42–45 GB VRAM gerektirir; bu nedenle tek 24 GB kart yerine 2× RTX 3090/4090 (48 GB), 64 GB Mac Unified Memory veya A100 80 GB önerilir."{% else %}"In recommended Q4_K_M quantization, a 70B model requires ~42–45 GB of VRAM including context cache, so it needs dual 24 GB GPUs (48 GB), a 64 GB Unified Memory Mac, or an 80 GB A100/H100."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"LLM API token fiyatları ne sıklıkla güncelleniyor?"{% else %}"How often is the LLM API token pricing database updated?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Fiyat veritabanımız haftalık otomatik iş akışı ile sağlayıcıların güncel 1 milyon girdi/çıktı token tarifelerine göre senkronize edilir."{% else %}"Our model pricing JSON is automatically checked and refreshed weekly against public provider and OpenRouter token rates."{% endif %}
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.ai_cost_calc.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.ai_cost_calc.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap" style="max-width:980px;">
+    <!-- Top Mode Switcher -->
+    <div class="about-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div class="sz-tabs" style="margin:0;">
+          <button type="button" class="sz-tab active" id="ai-tab-api">
+            ☁️ {% if lang == 'tr' %}1. LLM API Aylık Maliyet Karşılaştırma{% else %}1. Cloud LLM API Cost Matrix{% endif %}
+          </button>
+          <button type="button" class="sz-tab" id="ai-tab-vram">
+            🖥️ {% if lang == 'tr' %}2. Lokal Ekran Kartı (GPU VRAM) Hesaplayıcı{% else %}2. Local GPU VRAM &amp; Hardware Calculator{% endif %}
+          </button>
+        </div>
+        <span class="stat-pill" id="ai-updated-badge">🔄 {% if lang == 'tr' %}Güncel Tarife: 2026-12-31{% else %}Rates Verified: 2026-12-31{% endif %}</span>
+      </div>
+    </div>
+
+    <!-- PANEL 1: LLM API Cost Calculator -->
+    <div class="about-card" id="ai-panel-api">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">☁️ {% if lang == 'tr' %}Aylık Yapay Zeka (LLM) API Fatura Hesaplayıcı{% else %}Monthly LLM API Token Bill Estimator{% endif %}</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn-mini-copy ai-preset" data-req="1000" data-in="1200" data-out="450" data-cache="25">🚀 {% if lang == 'tr' %}Başlangıç (1K/gün){% else %}Startup (1K/day){% endif %}</button>
+          <button type="button" class="btn-mini-copy ai-preset" data-req="15000" data-in="2500" data-out="600" data-cache="50">🏢 {% if lang == 'tr' %}SaaS / RAG (15K/gün){% else %}SaaS RAG (15K/day){% endif %}</button>
+          <button type="button" class="btn-mini-copy ai-preset" data-req="2500" data-in="12000" data-out="2200" data-cache="65">🧑‍💻 {% if lang == 'tr' %}Kod Ajanı (Ağır Bağlam){% else %}Coding Agent (12K ctx){% endif %}</button>
+        </div>
+      </div>
+
+      <div class="ir-controls" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:12px;">
+        <div>
+          <label class="creator-label" for="ai-reqs">{% if lang == 'tr' %}Günlük İstek (API Çağrısı):{% else %}Requests per Day:{% endif %}</label>
+          <input id="ai-reqs" type="number" class="tool-text-input" value="5000" min="1" step="100" />
+        </div>
+        <div>
+          <label class="creator-label" for="ai-in-tok">{% if lang == 'tr' %}İstek Başı Girdi (Input Token):{% else %}Avg Input Tokens / Req:{% endif %}</label>
+          <input id="ai-in-tok" type="number" class="tool-text-input" value="1500" min="1" step="100" />
+        </div>
+        <div>
+          <label class="creator-label" for="ai-out-tok">{% if lang == 'tr' %}İstek Başı Çıktı (Output Token):{% else %}Avg Output Tokens / Req:{% endif %}</label>
+          <input id="ai-out-tok" type="number" class="tool-text-input" value="500" min="1" step="50" />
+        </div>
+        <div>
+          <label class="creator-label" for="ai-cache">
+            {% if lang == 'tr' %}Prompt Cache İsabeti:{% else %}Prompt Cache Hit Rate:{% endif %}
+            <span id="ai-cache-val">30%</span>
+          </label>
+          <input id="ai-cache" type="range" min="0" max="90" step="5" value="30" style="width:100%; margin-top:12px;" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:16px 0;">
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Aylık Toplam Token Hacmi{% else %}Monthly Total Tokens (30d){% endif %}</small>
+          <h3 id="ai-tot-tokens" style="margin-top:6px;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}En Ekonomik Model{% else %}Lowest Monthly API Cost{% endif %}</small>
+          <h3 id="ai-cheapest" style="margin-top:6px; color:#059669;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}En Pahalıya Göre Tasarruf{% else %}Max Monthly Savings{% endif %}</small>
+          <h3 id="ai-savings" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; border:1px solid var(--border); border-radius:12px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.87rem; min-width:580px;">
+          <thead style="background:#f8fafc;">
+            <tr>
+              <th style="padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Model{% else %}Model{% endif %}</th>
+              <th style="padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Seviye / Bağlam{% else %}Tier / Context{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">Input / 1M</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">Output / 1M</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}1.000 İstek{% else %}Per 1K Calls{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Aylık Fatura{% else %}Monthly (30d){% endif %}</th>
+            </tr>
+          </thead>
+          <tbody id="ai-api-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Local GPU VRAM & Hardware Sizing Calculator -->
+    <div class="about-card" id="ai-panel-vram" hidden>
+      <h2 style="margin-bottom:12px;">🖥️ {% if lang == 'tr' %}Lokal LLM Ekran Kartı VRAM &amp; Donanım Uyumluluk Hesaplayıcı{% else %}Local LLM GPU VRAM &amp; Hardware Compatibility Calculator{% endif %}</h2>
+
+      <div class="ir-controls" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:12px;">
+        <div>
+          <label class="creator-label" for="vr-preset">{% if lang == 'tr' %}Model Boyutu Şablonu:{% else %}Model Architecture Preset:{% endif %}</label>
+          <select id="vr-preset" class="tool-text-input" style="padding:11px 12px; font-size:0.94rem;">
+            <option value="8">Llama 3.1 / Qwen 8B</option>
+            <option value="14">Qwen 2.5 / Phi-4 14B</option>
+            <option value="32" selected>Qwen 2.5 / DeepSeek Distill 32B</option>
+            <option value="70">Llama 3.3 / Qwen 70B–72B</option>
+            <option value="123">Mistral Large 123B</option>
+            <option value="671">DeepSeek V3 / R1 671B MoE</option>
+            <option value="custom">{% if lang == 'tr' %}Özel Parametre Sayısı{% else %}Custom Parameter Count{% endif %}</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="creator-label" for="vr-params">{% if lang == 'tr' %}Parametre Sayısı (Milyar / B):{% else %}Parameters (Billions):{% endif %}</label>
+          <input id="vr-params" type="number" class="tool-text-input" value="32" min="0.5" max="2000" step="0.5" />
+        </div>
+
+        <div>
+          <label class="creator-label" for="vr-quant">{% if lang == 'tr' %}Kuantizasyon (GGUF / AWQ / FP16):{% else %}Quantization Format:{% endif %}</label>
+          <select id="vr-quant" class="tool-text-input" style="padding:11px 12px; font-size:0.94rem;">
+            <option value="16">FP16 / BF16 (16-bit Full)</option>
+            <option value="8.5">Q8_0 / FP8 (8.5 bits/weight)</option>
+            <option value="6.6">Q6_K (6.6 bits/weight — Near Lossless)</option>
+            <option value="5.7">Q5_K_M (5.7 bits/weight)</option>
+            <option value="4.85" selected>Q4_K_M / AWQ 4-bit (4.85 bpw — Recommended)</option>
+            <option value="3.5">IQ3_XS (3.5 bits/weight — Extreme Compression)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="creator-label" for="vr-ctx">{% if lang == 'tr' %}Bağlam Penceresi (Context):{% else %}Context Window (Tokens):{% endif %}</label>
+          <select id="vr-ctx" class="tool-text-input" style="padding:11px 12px; font-size:0.94rem;">
+            <option value="4096">4,096 (4K Chat)</option>
+            <option value="8192" selected>8,192 (8K Standard)</option>
+            <option value="16384">16,384 (16K RAG / Docs)</option>
+            <option value="32768">32,768 (32K Coding Agent)</option>
+            <option value="65536">65,536 (64K Long Context)</option>
+            <option value="131072">131,072 (128K Max Context)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:18px 0;">
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Model Ağırlığı{% else %}Model Weights{% endif %}</small>
+          <h3 id="vr-weights" style="margin-top:6px;">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}KV Cache + CUDA Payı{% else %}KV Cache + Overhead{% endif %}</small>
+          <h3 id="vr-kv" style="margin-top:6px; color:var(--muted);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Gereken Toplam VRAM{% else %}Total Required VRAM{% endif %}</small>
+          <h3 id="vr-total" style="margin-top:6px; color:var(--primary);">—</h3>
+        </div>
+        <div class="highlight-card">
+          <small class="creator-label">{% if lang == 'tr' %}Önerilen Minimum Kart{% else %}Minimum Recommended Tier{% endif %}</small>
+          <h3 id="vr-rec" style="margin-top:6px; color:#059669; font-size:1.05rem;">—</h3>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; border:1px solid var(--border); border-radius:12px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.87rem; min-width:540px;">
+          <thead style="background:#f8fafc;">
+            <tr>
+              <th style="padding:10px 12px; text-align:left; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}GPU / Sistem{% else %}GPU / Hardware Tier{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">VRAM</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Bellek Bant Genişliği{% else %}Bandwidth{% endif %}</th>
+              <th style="padding:10px 12px; text-align:center; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Durum{% else %}Fit Status{% endif %}</th>
+              <th style="padding:10px 12px; text-align:right; border-bottom:1px solid var(--border);">{% if lang == 'tr' %}Tahmini Hız{% else %}Est. Speed{% endif %}</th>
+            </tr>
+          </thead>
+          <tbody id="vr-gpu-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- High-Value Editorial Guide & FAQ -->
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}Bulut LLM API mi Yoksa Lokal GPU Sunucu mu? (2026 Mühendislik Rehberi){% else %}Cloud LLM APIs vs Self-Hosted Local GPUs: Engineering Break-Even Guide{% endif %}</h2>
+      <p style="color:var(--muted); font-size:0.92rem; margin-top:8px; line-height:1.6;">
+        {% if lang == 'tr' %}
+          Yapay zeka tabanlı bir SaaS veya otomasyon sistemi kurarken en kritik mimari karar bulut API (OpenAI, Claude, Gemini, DeepSeek) kullanmak ile kendi GPU sunucunuzda (Ollama, vLLM, llama.cpp) açık ağırlıklı bir model çalıştırmak arasındaki başabaş noktasıdır. Günde 10.000 isteğin altındaki değişken trafikte Prompt Caching destekli API'ler çok daha ucuzken, 7/24 yüksek hacimli veya veri gizliliği zorunlu iş yüklerinde Q4_K_M / FP8 lokal GPU kurulumları sabit maliyet avantajı sağlar.
+        {% else %}
+          Choosing between commercial LLM APIs and self-hosted open-weight models on dedicated GPUs comes down to token volume, latency targets, and data residency. Below ~10,000 requests/day, prompt-cached cloud APIs like Gemini Flash, GPT-4.1 mini, and DeepSeek V3 typically cost far less than idle GPU instances. Above sustained 24/7 throughput — or under strict on-premise privacy rules — sizing the right VRAM footprint with Q4_K_M or FP8 quantization unlocks predictable flat-rate inference.
+        {% endif %}
+      </p>
+      <div class="faq-list" style="margin-top:14px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Tahmini üretim hızı (tok/sn) neye göre hesaplanıyor?{% else %}How is the estimated token generation speed (tok/s) calculated?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Tek kullanıcılı (batch=1) LLM çıkarımı bellek bant genişliği (Memory Bandwidth GB/s) ile sınırlıdır. Pratik hız formülü: Bellek Bant Genişliği (GB/s) ÷ Aktif Model Ağırlığı (GB) × ~0.72 verimlilik katsayısıdır.{% else %}Single-stream LLM token generation is memory-bandwidth bound. Estimated tok/s ≈ (GPU Memory Bandwidth in GB/s ÷ Active Model Weights in GB) × ~0.72 kernel efficiency(MoE models like DeepSeek 671B activate ~37B parameters per token).{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Q4_K_M ile FP16 arasında kalite farkı çok büyük mü?{% else %}Should I run Q4_K_M, Q8_0, or full FP16 locally?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}GGUF Q4_K_M kuantizasyonu model belleğini %70 küçültürken doğruluk (perplexity) kaybını %1–%2 seviyesinde tutar; bu yüzden tüketici ekran kartlarında (RTX 4090/5090) altın standart olarak kabul edilir.{% else %}Q4_K_M reduces VRAM footprint by ~70% compared to 16-bit FP16 with minimal perplexity loss, making a 32B Q4_K_M model almost always smarter than a smaller 14B FP16 model in the same 24 GB VRAM budget.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.fee_calc }}" class="btn-mini-copy">💳 {{ t.nav.fee_calc }}</a>
+        <a href="{{ nav_urls.pdf_to_excel }}" class="btn-mini-copy">📊 {{ t.nav.pdf_to_excel }}</a>
+        <a href="{{ nav_urls.studio_3d }}" class="btn-mini-copy">🧊 {{ t.nav.studio_3d }}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler/yapay-zeka-api-maliyeti-ve-lokal-llm-ekran-karti-vram-rehberi{% else %}/guides/llm-api-pricing-vs-local-gpu-vram-sizing-guide-2026{% endif %}" class="btn-mini-copy">📘 {% if lang == 'tr' %}Detaylı AI Maliyet &amp; VRAM Rehberi{% else %}Full LLM Cost &amp; VRAM Guide{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isTR = {{ 'true' if lang == 'tr' else 'false' }};
+
+  let MODELS = [
+    { provider: "Google", name: "Gemini 2.5 Flash-Lite", tier: "Ultra-Low Cost", context_k: 1000, input_per_1m: 0.10, output_per_1m: 0.40, cache_discount: 0.75 },
+    { provider: "Meta (Cloud)", name: "Llama 3.3 70B Instruct", tier: "Open Weights", context_k: 128, input_per_1m: 0.13, output_per_1m: 0.40, cache_discount: 0.50 },
+    { provider: "Qwen (Cloud)", name: "Qwen 2.5 72B Instruct", tier: "Open Weights", context_k: 128, input_per_1m: 0.13, output_per_1m: 0.40, cache_discount: 0.50 },
+    { provider: "DeepSeek", name: "DeepSeek V3 (671B MoE)", tier: "Best Value Frontier", context_k: 128, input_per_1m: 0.27, output_per_1m: 1.10, cache_discount: 0.75 },
+    { provider: "Google", name: "Gemini 2.5 Flash", tier: "Fast Multimodal", context_k: 1000, input_per_1m: 0.30, output_per_1m: 2.50, cache_discount: 0.75 },
+    { provider: "OpenAI", name: "GPT-4.1 mini", tier: "Fast Workhorse", context_k: 1000, input_per_1m: 0.40, output_per_1m: 1.60, cache_discount: 0.75 },
+    { provider: "DeepSeek", name: "DeepSeek R1 (Reasoning)", tier: "Reasoning", context_k: 128, input_per_1m: 0.55, output_per_1m: 2.19, cache_discount: 0.75 },
+    { provider: "Anthropic", name: "Claude 3.5 Haiku", tier: "Fast Coding", context_k: 200, input_per_1m: 0.80, output_per_1m: 4.00, cache_discount: 0.90 },
+    { provider: "OpenAI", name: "OpenAI o3-mini / o4-mini", tier: "Reasoning", context_k: 200, input_per_1m: 1.10, output_per_1m: 4.40, cache_discount: 0.50 },
+    { provider: "Google", name: "Gemini 2.5 Pro", tier: "Flagship 1M", context_k: 1000, input_per_1m: 1.25, output_per_1m: 10.00, cache_discount: 0.75 },
+    { provider: "OpenAI", name: "GPT-4.1", tier: "Flagship", context_k: 1000, input_per_1m: 2.00, output_per_1m: 8.00, cache_discount: 0.75 },
+    { provider: "Anthropic", name: "Claude Sonnet (3.7 / 4)", tier: "Flagship Coding", context_k: 200, input_per_1m: 3.00, output_per_1m: 15.00, cache_discount: 0.90 }
+  ];
+
+  const GPUS = [
+    { name: "NVIDIA RTX 3060 / 4070", vram: 12, bw: 360 },
+    { name: "NVIDIA RTX 4060 Ti / 5060 Ti", vram: 16, bw: 448 },
+    { name: "NVIDIA RTX 3090 / RTX 4090", vram: 24, bw: 1008 },
+    { name: "NVIDIA RTX 5090", vram: 32, bw: 1792 },
+    { name: "Apple MacBook Pro M4 Max (36GB)", vram: 36, bw: 410 },
+    { name: "Dual 2× RTX 3090 / 4090", vram: 48, bw: 1008 },
+    { name: "Apple Mac Unified (64GB M4 Max)", vram: 64, bw: 546 },
+    { name: "NVIDIA A100 / H100 (80GB Cloud)", vram: 80, bw: 2039 },
+    { name: "Apple Mac Studio Ultra (128GB)", vram: 128, bw: 800 },
+    { name: "8× NVIDIA H100 Node (640GB)", vram: 640, bw: 3350 }
+  ];
+
+  const tabApi = document.getElementById("ai-tab-api");
+  const tabVram = document.getElementById("ai-tab-vram");
+  const panelApi = document.getElementById("ai-panel-api");
+  const panelVram = document.getElementById("ai-panel-vram");
+
+  tabApi.addEventListener("click", () => {
+    tabApi.classList.add("active");
+    tabVram.classList.remove("active");
+    panelApi.hidden = false;
+    panelVram.hidden = true;
+  });
+  tabVram.addEventListener("click", () => {
+    tabVram.classList.add("active");
+    tabApi.classList.remove("active");
+    panelVram.hidden = false;
+    panelApi.hidden = true;
+    calcVram();
+  });
+
+  const fmtUsd = (n) => n < 1 ? `$${n.toFixed(3)}` : `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+  function calcApi() {
+    const reqDay = Math.max(1, parseFloat(document.getElementById("ai-reqs").value) || 1);
+    const inTok = Math.max(1, parseFloat(document.getElementById("ai-in-tok").value) || 1);
+    const outTok = Math.max(0, parseFloat(document.getElementById("ai-out-tok").value) || 0);
+    const cacheRate = (parseFloat(document.getElementById("ai-cache").value) || 0) / 100;
+    document.getElementById("ai-cache-val").textContent = `${Math.round(cacheRate * 100)}%`;
+
+    const monthlyCalls = reqDay * 30;
+    const totalTokensM = (monthlyCalls * (inTok + outTok)) / 1e6;
+    document.getElementById("ai-tot-tokens").textContent = `${totalTokensM.toLocaleString(undefined, { maximumFractionDigits: 1 })}M tok`;
+
+    const rows = MODELS.map(m => {
+      const effInRate = m.input_per_1m * ((1 - cacheRate) + cacheRate * (1 - (m.cache_discount || 0.5)));
+      const perCall = (inTok / 1e6) * effInRate + (outTok / 1e6) * m.output_per_1m;
+      return {
+        ...m,
+        per1k: perCall * 1000,
+        monthly: perCall * monthlyCalls
+      };
+    }).sort((a, b) => a.monthly - b.monthly);
+
+    const cheapest = rows[0];
+    const priciest = rows[rows.length - 1];
+    document.getElementById("ai-cheapest").textContent = `${cheapest.name.split(" (")[0]} (${fmtUsd(cheapest.monthly)}/mo)`;
+    document.getElementById("ai-savings").textContent = `${fmtUsd(Math.max(0, priciest.monthly - cheapest.monthly))} / mo`;
+
+    const tbody = document.getElementById("ai-api-tbody");
+    tbody.innerHTML = "";
+    rows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      if (idx === 0) tr.style.background = "#ecfdf5";
+      tr.innerHTML = `
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); font-weight:700;">${r.name} <small style="color:var(--muted); font-weight:500;">(${r.provider})</small></td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); color:var(--muted);">${r.tier} · ${r.context_k >= 1000 ? '1M' : r.context_k + 'K'}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right;">$${r.input_per_1m.toFixed(2)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right;">$${r.output_per_1m.toFixed(2)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:600;">${fmtUsd(r.per1k)}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:800; color:${idx === 0 ? '#059669' : 'var(--primary)'};">${fmtUsd(r.monthly)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function calcVram() {
+    const B = Math.max(0.5, parseFloat(document.getElementById("vr-params").value) || 8);
+    const bpw = parseFloat(document.getElementById("vr-quant").value) || 4.85;
+    const ctx = parseInt(document.getElementById("vr-ctx").value, 10) || 8192;
+
+    const weightsGb = (B * bpw) / 8;
+    // GQA-aware KV cache scaling + 1.2 GB CUDA/Metal runtime buffer
+    const kvGb = (ctx / 8192) * Math.max(0.45, Math.sqrt(B) * 0.34);
+    const overheadGb = 1.2;
+    const totalGb = weightsGb + kvGb + overheadGb;
+
+    // MoE models (>= 400B like DeepSeek 671B) activate ~37B per token for bandwidth calc
+    const activeWeightsGb = B >= 400 ? (37 * bpw) / 8 : weightsGb;
+
+    document.getElementById("vr-weights").textContent = `${weightsGb.toFixed(1)} GB`;
+    document.getElementById("vr-kv").textContent = `${(kvGb + overheadGb).toFixed(1)} GB`;
+    document.getElementById("vr-total").textContent = `${totalGb.toFixed(1)} GB`;
+
+    const firstFit = GPUS.find(g => g.vram >= totalGb * 1.03);
+    document.getElementById("vr-rec").textContent = firstFit ? firstFit.name : "Multi-Node Cluster";
+
+    const gTbody = document.getElementById("vr-gpu-tbody");
+    gTbody.innerHTML = "";
+    GPUS.forEach(g => {
+      const tr = document.createElement("tr");
+      let badge = "";
+      let speed = "—";
+      if (g.vram >= totalGb * 1.12) {
+        const tps = Math.max(2, Math.round((g.bw / Math.max(1, activeWeightsGb)) * 0.72));
+        badge = `<span style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-weight:700; font-size:0.78rem;">✅ ${isTR ? 'Rahat Çalışır' : 'Fits Cleanly'}</span>`;
+        speed = `~${tps} tok/s`;
+      } else if (g.vram >= totalGb) {
+        const tps = Math.max(2, Math.round((g.bw / Math.max(1, activeWeightsGb)) * 0.62));
+        badge = `<span style="background:#fef3c7; color:#92400e; padding:3px 9px; border-radius:999px; font-weight:700; font-size:0.78rem;">⚠️ ${isTR ? 'Sınırda Sığar' : 'Tight Fit'}</span>`;
+        speed = `~${tps} tok/s`;
+      } else {
+        badge = `<span style="background:#fee2e2; color:#991b1b; padding:3px 9px; border-radius:999px; font-weight:700; font-size:0.78rem;">❌ ${isTR ? 'Yetersiz VRAM' : 'Not Enough VRAM'}</span>`;
+      }
+      tr.innerHTML = `
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); font-weight:700;">${g.name}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:600;">${g.vram} GB</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; color:var(--muted);">${g.bw} GB/s</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:center;">${badge}</td>
+        <td style="padding:9px 12px; border-bottom:1px solid var(--border); text-align:right; font-weight:700; color:var(--primary);">${speed}</td>
+      `;
+      gTbody.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll(".ai-preset").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("ai-reqs").value = btn.dataset.req;
+      document.getElementById("ai-in-tok").value = btn.dataset.in;
+      document.getElementById("ai-out-tok").value = btn.dataset.out;
+      document.getElementById("ai-cache").value = btn.dataset.cache;
+      calcApi();
+    });
+  });
+
+  ["ai-reqs", "ai-in-tok", "ai-out-tok", "ai-cache"].forEach(id =>
+    document.getElementById(id).addEventListener("input", calcApi)
+  );
+
+  document.getElementById("vr-preset").addEventListener("change", (e) => {
+    if (e.target.value !== "custom") {
+      document.getElementById("vr-params").value = e.target.value;
+    }
+    calcVram();
+  });
+  document.getElementById("vr-params").addEventListener("input", () => {
+    document.getElementById("vr-preset").value = "custom";
+    calcVram();
+  });
+  ["vr-quant", "vr-ctx"].forEach(id =>
+    document.getElementById(id).addEventListener("change", calcVram)
+  );
+
+  calcApi();
+  calcVram();
+
+  // Sync live weekly auto-updated JSON
+  fetch("/static/data/ai_pricing.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (data && Array.isArray(data.models) && data.models.length) {
+        MODELS = data.models;
+        if (data.last_updated) {
+          document.getElementById("ai-updated-badge").textContent = isTR
+            ? `🔄 Güncel Tarife: ${data.last_updated}`
+            : `🔄 Rates Verified: ${data.last_updated}`;
+        }
+        calcApi();
+      }
+    })
+    .catch(() => {});
+});
+</script>
+{% endblock %}

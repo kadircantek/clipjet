@@ -1,0 +1,36 @@
+name: Weekly AI Pricing Auto-Sync
+
+on:
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync latest LLM API pricing
+        run: python scripts/update_ai_prices.py
+
+      - name: Commit & push if pricing changed
+        run: |
+          git config user.name "Bilwin Inc. Auto-Sync"
+          git config user.email "contact@bilwinapps.com"
+          if ! git diff --quiet static/data/ai_pricing.json; then
+            git add static/data/ai_pricing.json
+            git commit -m "chore(data): auto-sync weekly LLM API pricing"
+            git push origin main
+          else
+            echo "No pricing diff detected."
+          fi

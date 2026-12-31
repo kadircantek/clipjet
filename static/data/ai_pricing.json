@@ -1,0 +1,170 @@
+{
+  "last_updated": "2026-12-31",
+  "source": "Official provider & OpenRouter public API rates (USD per 1M tokens)",
+  "models": [
+    {
+      "id": "gemini-2.5-flash-lite",
+      "openrouter_ids": [
+        "google/gemini-2.5-flash-lite",
+        "google/gemini-2.0-flash-lite-001"
+      ],
+      "provider": "Google",
+      "name": "Gemini 2.5 Flash-Lite",
+      "tier": "Ultra-Low Cost",
+      "context_k": 1000,
+      "input_per_1m": 0.1,
+      "output_per_1m": 0.4,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "deepseek-v3",
+      "openrouter_ids": [
+        "deepseek/deepseek-chat",
+        "deepseek/deepseek-chat-v3-0324"
+      ],
+      "provider": "DeepSeek",
+      "name": "DeepSeek V3 (671B MoE)",
+      "tier": "Best Value Frontier",
+      "context_k": 128,
+      "input_per_1m": 0.257,
+      "output_per_1m": 1.029,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "openrouter_ids": [
+        "google/gemini-2.5-flash",
+        "google/gemini-2.5-flash-preview"
+      ],
+      "provider": "Google",
+      "name": "Gemini 2.5 Flash",
+      "tier": "Fast Multimodal",
+      "context_k": 1000,
+      "input_per_1m": 0.3,
+      "output_per_1m": 2.5,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "openrouter_ids": [
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4o-mini"
+      ],
+      "provider": "OpenAI",
+      "name": "GPT-4.1 mini",
+      "tier": "Fast Workhorse",
+      "context_k": 1000,
+      "input_per_1m": 0.4,
+      "output_per_1m": 1.6,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "llama-3.3-70b",
+      "openrouter_ids": [
+        "meta-llama/llama-3.3-70b-instruct"
+      ],
+      "provider": "Meta (Cloud)",
+      "name": "Llama 3.3 70B Instruct",
+      "tier": "Open Weights",
+      "context_k": 128,
+      "input_per_1m": 0.59,
+      "output_per_1m": 0.79,
+      "cache_discount": 0.5
+    },
+    {
+      "id": "qwen-2.5-72b",
+      "openrouter_ids": [
+        "qwen/qwen-2.5-72b-instruct"
+      ],
+      "provider": "Qwen (Cloud)",
+      "name": "Qwen 2.5 72B Instruct",
+      "tier": "Open Weights",
+      "context_k": 128,
+      "input_per_1m": 0.36,
+      "output_per_1m": 0.4,
+      "cache_discount": 0.5
+    },
+    {
+      "id": "deepseek-r1",
+      "openrouter_ids": [
+        "deepseek/deepseek-r1"
+      ],
+      "provider": "DeepSeek",
+      "name": "DeepSeek R1 (Reasoning)",
+      "tier": "Reasoning",
+      "context_k": 128,
+      "input_per_1m": 0.55,
+      "output_per_1m": 2.19,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "claude-3.5-haiku",
+      "openrouter_ids": [
+        "anthropic/claude-3.5-haiku"
+      ],
+      "provider": "Anthropic",
+      "name": "Claude 3.5 Haiku",
+      "tier": "Fast Coding",
+      "context_k": 200,
+      "input_per_1m": 0.8,
+      "output_per_1m": 4.0,
+      "cache_discount": 0.9
+    },
+    {
+      "id": "o3-mini",
+      "openrouter_ids": [
+        "openai/o3-mini",
+        "openai/o4-mini"
+      ],
+      "provider": "OpenAI",
+      "name": "OpenAI o3-mini / o4-mini",
+      "tier": "Reasoning",
+      "context_k": 200,
+      "input_per_1m": 1.1,
+      "output_per_1m": 4.4,
+      "cache_discount": 0.5
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "openrouter_ids": [
+        "google/gemini-2.5-pro",
+        "google/gemini-2.5-pro-preview"
+      ],
+      "provider": "Google",
+      "name": "Gemini 2.5 Pro",
+      "tier": "Flagship 1M",
+      "context_k": 1000,
+      "input_per_1m": 1.25,
+      "output_per_1m": 10.0,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "gpt-4.1",
+      "openrouter_ids": [
+        "openai/gpt-4.1",
+        "openai/gpt-4o"
+      ],
+      "provider": "OpenAI",
+      "name": "GPT-4.1",
+      "tier": "Flagship",
+      "context_k": 1000,
+      "input_per_1m": 2.0,
+      "output_per_1m": 8.0,
+      "cache_discount": 0.75
+    },
+    {
+      "id": "claude-3.7-sonnet",
+      "openrouter_ids": [
+        "anthropic/claude-3.7-sonnet",
+        "anthropic/claude-sonnet-4"
+      ],
+      "provider": "Anthropic",
+      "name": "Claude Sonnet (3.7 / 4)",
+      "tier": "Flagship Coding",
+      "context_k": 200,
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
+      "cache_discount": 0.9
+    }
+  ]
+}

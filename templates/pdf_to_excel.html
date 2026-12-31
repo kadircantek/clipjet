@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "{{ settings.site_name }} - {{ t.tools.pdf_to_excel.h1 }}",
+      "url": "{{ canonical_url }}",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "{{ lang }}",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "{{ settings.company_name }}" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"PDF banka ekstresi ve faturalarım sunucuya yükleniyor mu?"{% else %}"Are my confidential PDF bank statements or invoices uploaded to any server?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Hayır. Bilwin Apps PDF → Excel Çıkarıcı, Mozilla PDF.js motorunu %100 tarayıcınızın belleğinde çalıştırır. Dosyalarınız cihazınızdan dışarı çıkmaz; KVKK ve GDPR açısından tam gizlilik sağlar."{% else %}"No. Bilwin Apps PDF to Excel runs Mozilla PDF.js 100% locally inside your browser memory. Zero bytes of your financial PDFs are ever uploaded to any remote server, ensuring complete GDPR and accounting privacy."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Excel'de sütunların tek hücreye yığılmaması için hangi ayırıcıyı seçmeliyim?"{% else %}"Which CSV delimiter should I select so columns open cleanly in Microsoft Excel?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Türkiye ve Avrupa bölgesel ayarlı Microsoft Excel sürümleri için 'Noktalı Virgül (;) — TR/AB Excel' seçeneğini kullanın. Dosya UTF-8 BOM ile kaydedildiği için Türkçe karakterler ve sütunlar tek tıkla kusursuz açılır."{% else %}"Use Comma (,) for US/UK Excel and Google Sheets, Semicolon (;) for European and Turkish Excel locales, or Tab (.TSV) to copy and paste directly into any open spreadsheet."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Taranmış (resim formatındaki) PDF'ler destekleniyor mu?"{% else %}"Does this extractor work on scanned image-only PDFs?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Bu araç dijital olarak üretilmiş (metin seçilebilir) e-fatura, banka ekstresi, POS raporu ve fiyat listesi PDF'lerindeki koordinatlı metinleri çıkarır. Fotoğraf olarak taranmış PDF'ler için önce OCR uygulanmalıdır."{% else %}"This tool extracts selectable text coordinates from digital PDFs such as bank exports, e-invoices, payroll reports, and price lists. Scanned image-only PDFs require OCR first."{% endif %}
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero safezone-hero">
+  <div class="container">
+    <h1>{{ t.tools.pdf_to_excel.h1 }}</h1>
+    <p class="hero-sub">{{ t.tools.pdf_to_excel.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-wrap" style="max-width:960px;">
+    <!-- Privacy Banner + Upload Box -->
+    <div class="about-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0;">📊 {% if lang == 'tr' %}PDF Tablo, E-Fatura &amp; Banka Ekstresi Seç{% else %}Select PDF Table, Invoice or Bank Statement{% endif %}</h2>
+        <span class="badge-engage" style="background:#dcfce7; color:#166534;">🔒 {% if lang == 'tr' %}%100 Tarayıcı İçi — Sunucuya Yüklenmez{% else %}100% Local Browser — Zero Server Upload{% endif %}</span>
+      </div>
+      <p class="sz-note">
+        {% if lang == 'tr' %}
+          Dijital PDF faturanızı, banka hesap özetinizi veya fiyat listenizi seçin. Sütun ve satırlar X/Y koordinatlarına göre otomatik ayrıştırılır; indirmeden önce hücreleri canlı düzenleyebilirsiniz.
+        {% else %}
+          Drop any selectable-text PDF (bank statement, e-invoice, financial report, or price sheet). Rows and columns are clustered automatically by X/Y coordinates and can be edited live before exporting to Excel.
+        {% endif %}
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
+        <label class="sz-upload-btn" for="pte-file" style="margin:0;">
+          📂 {% if lang == 'tr' %}PDF Dosyası Seç{% else %}Choose PDF File{% endif %}
+        </label>
+        <input type="file" id="pte-file" accept="application/pdf" hidden />
+        <button type="button" id="pte-sample-btn" class="btn-mini-copy" style="padding:11px 16px; font-size:0.88rem;">
+          ⚡ {% if lang == 'tr' %}Örnek Banka Ekstresi / Fatura Dene{% else %}Load Sample Bank Statement{% endif %}
+        </button>
+        <span id="pte-status" style="font-size:0.86rem; font-weight:600; color:var(--muted);"></span>
+      </div>
+
+      <!-- Clustering & Export Controls -->
+      <div class="ir-controls" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+        <div>
+          <label class="creator-label" for="pte-ytol">
+            {% if lang == 'tr' %}Satır Hizalama Hassasiyeti:{% else %}Row Alignment Tolerance:{% endif %}
+            <span id="pte-ytol-val">5 px</span>
+          </label>
+          <input id="pte-ytol" type="range" min="2" max="14" step="1" value="5" style="width:100%; margin-top:8px;" />
+        </div>
+        <div>
+          <label class="creator-label" for="pte-xgap">
+            {% if lang == 'tr' %}Sütun Ayırma Boşluğu:{% else %}Column Gap Threshold:{% endif %}
+            <span id="pte-xgap-val">18 px</span>
+          </label>
+          <input id="pte-xgap" type="range" min="6" max="60" step="2" value="18" style="width:100%; margin-top:8px;" />
+        </div>
+        <div>
+          <label class="creator-label" for="pte-delim">{% if lang == 'tr' %}Excel Sütun Ayırıcı:{% else %}Excel CSV Delimiter:{% endif %}</label>
+          <select id="pte-delim" class="tool-text-input" style="padding:10px 12px; font-size:0.92rem;">
+            <option value=";" {% if lang in ('tr', 'de', 'fr', 'es', 'pt', 'it', 'pl', 'ru') %}selected{% endif %}>{% if lang == 'tr' %}Noktalı Virgül (;) — TR/AB Excel{% else %}Semicolon (;) — EU/TR Excel{% endif %}</option>
+            <option value="," {% if lang not in ('tr', 'de', 'fr', 'es', 'pt', 'it', 'pl', 'ru') %}selected{% endif %}>{% if lang == 'tr' %}Virgül (,) — ABD Excel &amp; Sheets{% else %}Comma (,) — US/UK Excel &amp; Sheets{% endif %}</option>
+            <option value="tab">{% if lang == 'tr' %}Sekme (.TSV) — Kopyala/Yapıştır{% else %}Tab (.TSV) — Direct Spreadsheet{% endif %}</option>
+          </select>
+        </div>
+        <div>
+          <label class="creator-label" for="pte-pages">{% if lang == 'tr' %}Sayfa Filtresi (Örn: 1-3):{% else %}Page Filter (e.g. 1-5 or All):{% endif %}</label>
+          <input id="pte-pages" type="text" class="tool-text-input" placeholder="{% if lang == 'tr' %}Tümü (örn: 1-5){% else %}All pages (e.g. 1-5){% endif %}" style="padding:10px 12px; font-size:0.92rem;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Editable Spreadsheet Preview -->
+    <div class="about-card" id="pte-workspace">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">📋 {% if lang == 'tr' %}Canlı Düzenlenebilir Excel Önizleme{% else %}Live Editable Excel Table Preview{% endif %}</h2>
+          <small style="color:var(--muted);" id="pte-summary">{% if lang == 'tr' %}Hücrelere tıklayarak metin veya rakamları indirmeden önce düzenleyebilirsiniz.{% else %}Click any cell below to edit values before downloading your CSV/Excel file.{% endif %}</small>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="pte-clean-btn" class="btn-mini-copy">🧹 {% if lang == 'tr' %}Tek Hücreli Başlıkları Temizle{% else %}Filter Non-Table Lines{% endif %}</button>
+          <button type="button" id="pte-addrow-btn" class="btn-mini-copy">➕ {% if lang == 'tr' %}Satır Ekle{% else %}Add Row{% endif %}</button>
+          <button type="button" id="pte-copy-btn" class="btn-mini-copy">📋 {% if lang == 'tr' %}Excel İçin Kopyala{% else %}Copy for Excel/Sheets{% endif %}</button>
+          <button type="button" id="pte-download-btn" class="btn-play-all" style="border:none; cursor:pointer;">⬇ {% if lang == 'tr' %}Excel (.CSV) İndir{% else %}Download Excel (.CSV){% endif %}</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; border:1px solid var(--border); border-radius:12px; max-height:430px; overflow-y:auto;">
+        <table id="pte-table" style="width:100%; border-collapse:collapse; font-size:0.86rem; min-width:520px;">
+          <thead id="pte-thead" style="background:#f8fafc; position:sticky; top:0; z-index:1;"></thead>
+          <tbody id="pte-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Educational Guide & FAQ for High AdSense Quality -->
+    <div class="about-card">
+      <h2>{% if lang == 'tr' %}Gizli PDF Tablolarını Excel'e Çevirme Rehberi &amp; SSS{% else %}How Local PDF-to-Excel Extraction Works &amp; FAQ{% endif %}</h2>
+      <p style="color:var(--muted); font-size:0.92rem; margin-top:8px; line-height:1.6;">
+        {% if lang == 'tr' %}
+          Muhasebeciler, e-ticaret satıcıları ve finans ekipleri her ay yüzlerce PDF banka ekstresi, POS mutabakat raporu ve tedarikçi faturasıyla çalışır. Klasik bulut dönüştürücüler bu dosyaları uzak sunuculara yüklerken, <strong>Bilwin Apps PDF → Excel Çıkarıcı</strong> tüm koordinat çözümlemesini WebAssembly / PDF.js ile doğrudan cihazınızda gerçekleştirir.
+        {% else %}
+          Bookkeepers, accountants, e-commerce sellers, and operations analysts routinely extract rows from PDF bank statements, vendor invoices, and payroll summaries. Unlike cloud converters that upload sensitive financial records to remote servers, <strong>Bilwin Apps PDF to Excel</strong> parses PDF X/Y text coordinates directly inside your browser and exports UTF-8 BOM spreadsheets compatible with Microsoft Excel, Google Sheets, LibreOffice, and Apple Numbers.
+        {% endif %}
+      </p>
+      <div class="faq-list" style="margin-top:14px;">
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}PDF banka ekstresi ve faturalarım sunucuya yükleniyor mu?{% else %}Are my confidential PDF bank statements uploaded to any server?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Hayır. Dosyanız hiçbir ağ isteğiyle dışarı gönderilmez; internet bağlantınızı kesseniz bile açık sayfada PDF ayrıştırma çalışmaya devam eder.{% else %}Never. Parsing runs 100% client-side in your browser memory. Even if you disconnect Wi-Fi after opening this page, PDF table extraction continues to work offline.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Sütunlar birleşik veya fazla ayrık çıkarsa ne yapmalıyım?{% else %}How do I fix merged or split columns in complex PDF layouts?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Üstteki "Sütun Ayırma Boşluğu (px)" kaydırıcısını sola çekerek yakın sütunları ayırabilir, sağa çekerek kelime arası boşlukların ayrı sütun sayılmasını engelleyebilirsiniz. Tablo anında canlı güncellenir.{% else %}Adjust the "Column Gap Threshold (px)" slider above: lower values split tightly spaced columns, while higher values keep multi-word descriptions inside a single cell.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Türkçe karakterler (ğ, ş, ı, İ) Excel'de bozulur mu?{% else %}Do international characters (€, £, ₺, accents, CJK) open properly in Excel?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Bozulmaz. İndirilen .CSV dosyasına otomatik UTF-8 BOM başlığı eklendiği için Microsoft Excel tüm Türkçe ve uluslararası karakterleri doğru kodlamayla açar.{% else %}Yes. Every downloaded CSV includes a standard UTF-8 Byte Order Mark (BOM), ensuring Microsoft Excel recognizes currency symbols and non-ASCII characters automatically.{% endif %}</p>
+        </details>
+      </div>
+      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
+        <a href="{{ nav_urls.pdf_tools }}" class="btn-mini-copy">📄 {{ t.nav.pdf_tools }}</a>
+        <a href="{{ nav_urls.fee_calc }}" class="btn-mini-copy">💳 {{ t.nav.fee_calc }}</a>
+        <a href="{{ nav_urls.ai_cost_calc }}" class="btn-mini-copy">🤖 {{ t.nav.ai_cost_calc }}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler/pdf-banka-ekstresi-fatura-excel-csv-cevirme{% else %}/guides/convert-pdf-bank-statement-invoice-to-excel-csv-locally{% endif %}" class="btn-mini-copy">📘 {% if lang == 'tr' %}Detaylı PDF → Excel Rehberi{% else %}Full PDF to Excel Guide{% endif %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isTR = {{ 'true' if lang == 'tr' else 'false' }};
+  const fileIn = document.getElementById("pte-file");
+  const sampleBtn = document.getElementById("pte-sample-btn");
+  const cleanBtn = document.getElementById("pte-clean-btn");
+  const addRowBtn = document.getElementById("pte-addrow-btn");
+  const copyBtn = document.getElementById("pte-copy-btn");
+  const dlBtn = document.getElementById("pte-download-btn");
+  const yTolIn = document.getElementById("pte-ytol");
+  const xGapIn = document.getElementById("pte-xgap");
+  const delimIn = document.getElementById("pte-delim");
+  const pagesIn = document.getElementById("pte-pages");
+  const statusEl = document.getElementById("pte-status");
+  const summaryEl = document.getElementById("pte-summary");
+  const thead = document.getElementById("pte-thead");
+  const tbody = document.getElementById("pte-tbody");
+
+  let rawPdfItems = []; // [{page, x, y, w, str}]
+  let currentRows = []; // 2D array of strings
+  let currentFileName = "extracted_table";
+
+  const SAMPLE_ROWS_TR = [
+    ["Tarih", "İşlem Açıklaması", "Kategori", "Referans No", "Tutar (TRY)", "Bakiye (TRY)"],
+    ["2026-12-02", "STRIPE ÖDEME TAHSİLATI #4821", "E-Ticaret Gelir", "TRX-90411", "42500.00", "168400.00"],
+    ["2026-12-05", "BULUT SUNUCU & CDN FATURASI", "Yazılım / Altyapı", "INV-2026-88", "-1850.50", "166549.50"],
+    ["2026-12-11", "GOOGLE PLAY GELİR AKTARIMI", "Uygulama Geliri", "GP-77320", "28900.00", "195449.50"],
+    ["2026-12-18", "OFİS KİRA & STOPAJ ÖDEMESİ", "Operasyon", "BNK-55109", "-22000.00", "173449.50"],
+    ["2026-12-27", "KURUMSAL WEB YAZILIM HİZMETİ", "B2B Fatura", "FAT-2026-312", "65000.00", "238449.50"]
+  ];
+
+  const SAMPLE_ROWS_EN = [
+    ["Date", "Transaction Description", "Category", "Reference ID", "Amount (USD)", "Balance (USD)"],
+    ["2026-12-02", "STRIPE MERCHANT PAYOUT #4821", "SaaS Revenue", "TRX-90411", "4250.00", "18420.00"],
+    ["2026-12-05", "CLOUD INFRASTRUCTURE & CDN", "Hosting / Ops", "INV-2026-88", "-142.80", "18277.20"],
+    ["2026-12-11", "GOOGLE PLAY DEVELOPER PAYOUT", "App Revenue", "GP-77320", "2890.00", "21167.20"],
+    ["2026-12-18", "CONTRACTOR DESIGN INVOICE", "Product & UI", "ACH-55109", "-950.00", "20217.20"],
+    ["2026-12-27", "ENTERPRISE ANNUAL LICENSE", "B2B Invoice", "INV-2026-312", "5400.00", "25617.20"]
+  ];
+
+  function parsePageFilter(filterStr, maxPage) {
+    const clean = (filterStr || "").trim();
+    if (!clean) return null;
+    const allowed = new Set();
+    clean.split(",").forEach(part => {
+      const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if (m) {
+        const a = parseInt(m[1], 10);
+        const b = m[2] ? parseInt(m[2], 10) : a;
+        for (let p = Math.min(a, b); p <= Math.max(a, b); p++) {
+          if (p >= 1 && p <= maxPage) allowed.add(p);
+        }
+      }
+    });
+    return allowed.size ? allowed : null;
+  }
+
+  function clusterItemsToRows() {
+    if (!rawPdfItems.length) return;
+    const yTol = parseInt(yTolIn.value, 10) || 5;
+    const xGap = parseInt(xGapIn.value, 10) || 18;
+    const maxPage = rawPdfItems.reduce((m, it) => Math.max(m, it.page), 1);
+    const pageSet = parsePageFilter(pagesIn.value, maxPage);
+
+    const rowsOut = [];
+    for (let p = 1; p <= maxPage; p++) {
+      if (pageSet && !pageSet.has(p)) continue;
+      const pItems = rawPdfItems.filter(it => it.page === p);
+      // Sort top-to-bottom (higher Y first in PDF coordinates), then left-to-right
+      pItems.sort((a, b) => (Math.abs(b.y - a.y) > yTol ? b.y - a.y : a.x - b.x));
+
+      const lineGroups = [];
+      for (const it of pItems) {
+        let placed = false;
+        for (const grp of lineGroups) {
+          if (Math.abs(grp.y - it.y) <= yTol) {
+            grp.items.push(it);
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          lineGroups.push({ y: it.y, items: [it] });
+        }
+      }
+
+      lineGroups.sort((a, b) => b.y - a.y);
+      for (const grp of lineGroups) {
+        grp.items.sort((a, b) => a.x - b.x);
+        const cells = [];
+        let curText = "";
+        let lastRight = null;
+        for (const it of grp.items) {
+          if (lastRight === null) {
+            curText = it.str;
+          } else if (it.x - lastRight > xGap) {
+            cells.push(curText.trim());
+            curText = it.str;
+          } else {
+            curText += (curText.endsWith(" ") || it.str.startsWith(" ") ? "" : " ") + it.str;
+          }
+          lastRight = Math.max(lastRight || 0, it.x + Math.max(it.w, it.str.length * 4.2));
+        }
+        if (curText.trim()) cells.push(curText.trim());
+        if (cells.length) rowsOut.push(cells);
+      }
+    }
+    currentRows = rowsOut;
+    renderTable();
+  }
+
+  function syncFromDom() {
+    const trs = Array.from(tbody.querySelectorAll("tr"));
+    currentRows = trs.map(tr =>
+      Array.from(tr.querySelectorAll("td[data-cell='1']")).map(td => (td.textContent || "").trim())
+    );
+  }
+
+  function renderTable() {
+    const maxCols = currentRows.reduce((m, r) => Math.max(m, r.length), 1);
+    thead.innerHTML = "";
+    const headTr = document.createElement("tr");
+    const numTh = document.createElement("th");
+    numTh.textContent = "#";
+    numTh.style.cssText = "padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; color:var(--muted); width:38px;";
+    headTr.appendChild(numTh);
+    for (let c = 0; c < maxCols; c++) {
+      const th = document.createElement("th");
+      let colName = "";
+      let idx = c;
+      while (idx >= 0) {
+        colName = String.fromCharCode(65 + (idx % 26)) + colName;
+        idx = Math.floor(idx / 26) - 1;
+      }
+      th.textContent = colName;
+      th.style.cssText = "padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; color:var(--primary); font-weight:700;";
+      headTr.appendChild(th);
+    }
+    const delTh = document.createElement("th");
+    delTh.style.cssText = "padding:8px; border-bottom:1px solid var(--border); width:36px;";
+    headTr.appendChild(delTh);
+    thead.appendChild(headTr);
+
+    tbody.innerHTML = "";
+    currentRows.forEach((row, rIdx) => {
+      const tr = document.createElement("tr");
+      tr.style.background = rIdx === 0 ? "#eef2ff" : (rIdx % 2 === 0 ? "#ffffff" : "#f8fafc");
+      const idxTd = document.createElement("td");
+      idxTd.textContent = String(rIdx + 1);
+      idxTd.style.cssText = "padding:7px 10px; border-bottom:1px solid var(--border); color:var(--muted); font-size:0.78rem;";
+      tr.appendChild(idxTd);
+
+      for (let c = 0; c < maxCols; c++) {
+        const td = document.createElement("td");
+        td.setAttribute("contenteditable", "true");
+        td.setAttribute("data-cell", "1");
+        td.textContent = row[c] !== undefined ? row[c] : "";
+        td.style.cssText = "padding:7px 10px; border-bottom:1px solid var(--border); border-left:1px solid #f1f5f9; outline:none;" + (rIdx === 0 ? " font-weight:700;" : "");
+        tr.appendChild(td);
+      }
+
+      const actTd = document.createElement("td");
+      actTd.style.cssText = "padding:6px; border-bottom:1px solid var(--border); text-align:center;";
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.textContent = "✕";
+      rmBtn.title = isTR ? "Satırı sil" : "Delete row";
+      rmBtn.style.cssText = "border:none; background:transparent; color:#dc2626; cursor:pointer; font-weight:700;";
+      rmBtn.addEventListener("click", () => {
+        syncFromDom();
+        currentRows.splice(rIdx, 1);
+        renderTable();
+      });
+      actTd.appendChild(rmBtn);
+      tr.appendChild(actTd);
+      tbody.appendChild(tr);
+    });
+
+    summaryEl.textContent = isTR
+      ? `${currentRows.length} satır × ${maxCols} sütun hazır — hücrelere tıklayıp düzenleyebilirsiniz.`
+      : `${currentRows.length} rows × ${maxCols} columns ready — click any cell to edit before exporting.`;
+  }
+
+  function buildDelimitedText(forceDelim) {
+    syncFromDom();
+    const sel = forceDelim || (delimIn.value === "tab" ? "\t" : delimIn.value);
+    const maxCols = currentRows.reduce((m, r) => Math.max(m, r.length), 1);
+    return currentRows.map(row => {
+      const padded = [];
+      for (let c = 0; c < maxCols; c++) {
+        const val = String(row[c] !== undefined ? row[c] : "");
+        if (sel === "\t") {
+          padded.push(val.replace(/\t|\r|\n/g, " "));
+        } else if (val.includes(sel) || val.includes('"') || val.includes("\n")) {
+          padded.push('"' + val.replace(/"/g, '""') + '"');
+        } else {
+          padded.push(val);
+        }
+      }
+      return padded.join(sel);
+    }).join("\r\n");
+  }
+
+  sampleBtn.addEventListener("click", () => {
+    rawPdfItems = [];
+    currentFileName = isTR ? "ornek_banka_ekstresi" : "sample_bank_statement";
+    currentRows = (isTR ? SAMPLE_ROWS_TR : SAMPLE_ROWS_EN).map(r => r.slice());
+    statusEl.textContent = isTR ? "✅ Örnek tablo yüklendi" : "✅ Sample statement loaded";
+    renderTable();
+  });
+
+  cleanBtn.addEventListener("click", () => {
+    syncFromDom();
+    const filtered = currentRows.filter(r => r.filter(cell => cell !== "").length >= 2);
+    if (filtered.length) {
+      currentRows = filtered;
+      renderTable();
+    }
+  });
+
+  addRowBtn.addEventListener("click", () => {
+    syncFromDom();
+    const maxCols = Math.max(2, currentRows.reduce((m, r) => Math.max(m, r.length), 2));
+    currentRows.push(new Array(maxCols).fill(""));
+    renderTable();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const tsv = buildDelimitedText("\t");
+    try {
+      await navigator.clipboard.writeText(tsv);
+      const old = copyBtn.textContent;
+      copyBtn.textContent = isTR ? "✅ Kopyalandı!" : "✅ Copied!";
+      setTimeout(() => { copyBtn.textContent = old; }, 1800);
+    } catch (_) {}
+  });
+
+  dlBtn.addEventListener("click", () => {
+    const isTab = delimIn.value === "tab";
+    const content = buildDelimitedText();
+    const ext = isTab ? "tsv" : "csv";
+    const mime = isTab ? "text/tab-separated-values;charset=utf-8;" : "text/csv;charset=utf-8;";
+    // UTF-8 BOM ensures Microsoft Excel opens Turkish & international characters cleanly
+    const blob = new Blob(["\uFEFF" + content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${currentFileName}.${ext}`;
+    a.click();
+  });
+
+  yTolIn.addEventListener("input", () => {
+    document.getElementById("pte-ytol-val").textContent = `${yTolIn.value} px`;
+    clusterItemsToRows();
+  });
+  xGapIn.addEventListener("input", () => {
+    document.getElementById("pte-xgap-val").textContent = `${xGapIn.value} px`;
+    clusterItemsToRows();
+  });
+  pagesIn.addEventListener("input", () => {
+    clusterItemsToRows();
+  });
+
+  fileIn.addEventListener("change", async () => {
+    const file = fileIn.files && fileIn.files[0];
+    if (!file) return;
+    if (!window.pdfjsLib) {
+      statusEl.textContent = isTR ? "PDF motoru yükleniyor, 1 sn sonra tekrar deneyin..." : "PDF engine loading, please retry in 1s...";
+      return;
+    }
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    currentFileName = file.name.replace(/\.pdf$/i, "") || "extracted_table";
+    statusEl.textContent = isTR ? "⏳ PDF yerel olarak çözümleniyor..." : "⏳ Parsing PDF locally in browser...";
+    try {
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const collected = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        for (const item of tc.items) {
+          const s = (item.str || "").trim();
+          if (!s) continue;
+          const tx = item.transform ? item.transform[4] : 0;
+          const ty = item.transform ? item.transform[5] : 0;
+          collected.push({ page: p, x: tx, y: ty, w: item.width || 0, str: s });
+        }
+      }
+      rawPdfItems = collected;
+      if (!collected.length) {
+        statusEl.textContent = isTR
+          ? "⚠️ Bu PDF'te seçilebilir metin bulunamadı (taranmış görsel olabilir)."
+          : "⚠️ No selectable text found in this PDF (it may be a scanned image).";
+        return;
+      }
+      statusEl.textContent = isTR
+        ? `✅ ${pdf.numPages} sayfa tarayıcıda çözümlendi`
+        : `✅ Parsed ${pdf.numPages} page(s) locally`;
+      clusterItemsToRows();
+    } catch (err) {
+      statusEl.textContent = isTR ? "❌ PDF okunamadı: şifreli veya bozuk dosya." : "❌ Could not read PDF: file may be password-protected.";
+    }
+  });
+
+  // Load initial sample so visitors see immediate interactive value
+  currentRows = (isTR ? SAMPLE_ROWS_TR : SAMPLE_ROWS_EN).map(r => r.slice());
+  renderTable();
+});
+</script>
+{% endblock %}
