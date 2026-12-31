@@ -1,5 +1,7 @@
 import asyncio
+import json
 import random
+import shutil
 import subprocess
 import sys
 from contextlib import asynccontextmanager
@@ -20,7 +22,7 @@ from fastapi.responses import (
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.analytics import analytics
+from app.analytics import analytics, extract_client_ip, extract_country_from_headers
 from app.config import (
     ADSENSE_SAFE_TOOLS,
     BILWIN_PLAY_APPS,
@@ -118,6 +120,7 @@ async def track_visits_middleware(request: Request, call_next):
             path=path,
             referer=request.headers.get("referer", ""),
             ua=request.headers.get("user-agent", ""),
+            country=extract_country_from_headers(request.headers),
         )
     return response
 
@@ -128,9 +131,10 @@ def _base_context(
     tool: str = "video",
     *,
     is_studio_home: bool = False,
+    is_tool_page: bool = True,
 ) -> dict[str, Any]:
     t = get_translations(lang)
-    tool_slug = "" if is_studio_home else TOOLS.get(tool, TOOLS["video"])["slug"]
+    tool_slug = "" if (is_studio_home or not is_tool_page) else TOOLS.get(tool, TOOLS["video"])["slug"]
     canonical_path = build_lang_url(lang, tool_slug)
 
     visible_tool_keys = ADSENSE_SAFE_TOOLS if settings.adsense_safe_mode else tuple(k for k in TOOLS if k != "video")
@@ -143,7 +147,7 @@ def _base_context(
             "href": build_lang_url("tr" if lang == "tr" else "en", TOOLS[key]["slug"])
             if settings.adsense_safe_mode
             else build_lang_url(lang, TOOLS[key]["slug"]),
-            "active": (not is_studio_home) and (key == tool),
+            "active": is_tool_page and (not is_studio_home) and (key == tool),
         }
         for key in visible_tool_keys
     ]
@@ -183,10 +187,11 @@ def _base_context(
         "is_studio_home": is_studio_home,
         "is_guides_page": False,
         "tool": tool,
+        "active_tool": tool if (is_tool_page and not is_studio_home) else "",
         "tool_slug": tool_slug,
         "tool_icons": {k: meta["icon"] for k, meta in TOOLS.items()},
         "safe_tool_keys": ADSENSE_SAFE_TOOLS,
-        "tool_editorial": None if is_studio_home else get_tool_editorial(tool, lang),
+        "tool_editorial": get_tool_editorial(tool, lang) if (is_tool_page and not is_studio_home) else None,
         "t": t,
         "robots_meta": robots_meta,
         "is_noindex": not is_indexed,
@@ -298,9 +303,13 @@ def _collect_all_canonical_urls() -> list[str]:
         "tr/boltiva-3d",
         "tr/portfoy",
         "privacy",
+        "tr/gizlilik",
         "terms",
+        "tr/kosullar",
         "dmca",
+        "tr/dmca",
         "contact",
+        "tr/iletisim",
     ):
         urls.append(f"{settings.base_url}/{loc_p}")
 
@@ -573,6 +582,10 @@ async def sitemap_xml() -> Response:
         ("guides", "tr/rehberler", "0.8"),
         ("about", "tr/hakkimizda", "0.8"),
         ("boltiva-3d", "tr/boltiva-3d", "0.8"),
+        ("privacy", "tr/gizlilik", "0.5"),
+        ("terms", "tr/kosullar", "0.5"),
+        ("dmca", "tr/dmca", "0.5"),
+        ("contact", "tr/iletisim", "0.5"),
     ]
     for en_p, tr_p, prio in paired_pages:
         alt_pair = (
@@ -591,13 +604,7 @@ async def sitemap_xml() -> Response:
                 "  </url>"
             )
 
-    for page, prio in (
-        ("tr/portfoy", "0.8"),
-        ("privacy", "0.5"),
-        ("terms", "0.5"),
-        ("dmca", "0.5"),
-        ("contact", "0.5"),
-    ):
+    for page, prio in (("tr/portfoy", "0.8"),):
         urls.append(
             "  <url>\n"
             f"    <loc>{settings.base_url}/{page}</loc>\n"
@@ -647,28 +654,66 @@ async def health() -> dict[str, str]:
     return {"status": "ok", "app": settings.site_name}
 
 
-@app.get("/admin/stats", response_class=HTMLResponse)
-async def admin_stats(request: Request, key: str = "") -> HTMLResponse:
+@app.post("/api/pulse")
+async def api_pulse(request: Request) -> Response:
+    try:
+        raw = await request.body()
+        if not raw or len(raw) > 2048:
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        client_host = request.client.host if request.client else ""
+        analytics.record_pulse(
+            ip=extract_client_ip(request.headers, client_host),
+            ua=request.headers.get("user-agent", ""),
+            country=extract_country_from_headers(request.headers),
+            path=str(data.get("p") or "/"),
+            query=str(data.get("q") or ""),
+            referer=str(data.get("r") or ""),
+            client_sid=str(data.get("s") or ""),
+            event=str(data.get("ev") or "pv"),
+            duration_sec=int(data.get("d") or 0),
+            is_webdriver=bool(data.get("wd")),
+            is_owner=bool(data.get("ow")),
+            browser_lang=str(data.get("l") or ""),
+        )
+    except Exception:
+        pass
+    return Response(status_code=204, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/admin/stats")
+async def admin_stats(request: Request, key: str = "", format: str = "") -> Response:
     if not key or key != settings.stats_key:
         raise HTTPException(status_code=403, detail="Forbidden")
-    ctx = _base_context(request, "tr", "studio_3d")
-    ctx["stats"] = analytics.snapshot()
+    snap = analytics.snapshot()
+    if format == "json":
+        return Response(
+            content=json.dumps(snap, ensure_ascii=False, indent=2),
+            media_type="application/json",
+            headers={"Cache-Control": "no-store"},
+        )
+    ctx = _base_context(request, "tr", "studio_3d", is_tool_page=False)
+    ctx["stats"] = snap
     ctx["hreflangs"] = []
     ctx["robots_meta"] = "noindex, nofollow"
     ctx["allow_adsense"] = False
     ctx["canonical_url"] = f"{settings.base_url}/admin/stats"
     resp = templates.TemplateResponse(request, "stats.html", ctx)
+    resp.headers["Cache-Control"] = "no-store"
     return _finalize_html_response(resp, True)
 
 
 # --- SEO Guides / Rehberler (TR & EN) ---
 @app.get("/guides", response_class=HTMLResponse)
 async def guides_list_en(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "studio_3d")
+    ctx = _base_context(request, "en", "studio_3d", is_tool_page=False)
     ctx["guide_lang"] = "en"
     ctx["is_guides_page"] = True
     ctx["guides"] = get_public_guides("en", safe_only=settings.adsense_safe_mode)
     ctx["canonical_url"] = f"{settings.base_url}/guides"
+    ctx["lang_urls"] = {"en": "/guides", "tr": "/tr/rehberler"}
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/guides"},
         {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler"},
@@ -682,11 +727,12 @@ async def guides_list_en(request: Request) -> HTMLResponse:
 @app.get("/rehberler", response_class=HTMLResponse)
 @app.get("/tr/rehberler", response_class=HTMLResponse)
 async def guides_list_tr(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "tr", "studio_3d")
+    ctx = _base_context(request, "tr", "studio_3d", is_tool_page=False)
     ctx["guide_lang"] = "tr"
     ctx["is_guides_page"] = True
     ctx["guides"] = get_public_guides("tr", safe_only=settings.adsense_safe_mode)
     ctx["canonical_url"] = f"{settings.base_url}/tr/rehberler"
+    ctx["lang_urls"] = {"en": "/guides", "tr": "/tr/rehberler"}
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/guides"},
         {"lang": "tr", "href": f"{settings.base_url}/tr/rehberler"},
@@ -695,6 +741,8 @@ async def guides_list_tr(request: Request) -> HTMLResponse:
     is_alias = request.url.path == "/rehberler"
     if is_alias:
         ctx["robots_meta"] = "noindex, follow"
+        ctx["allow_adsense"] = False
+        ctx["hreflangs"] = []
     ctx["og_title"] = f"3D, PDF, Finans & Yapay Zeka Mühendislik Rehberleri — {settings.site_name}"
     ctx["og_description"] = ".MESHY → GLB/3MF dönüştürme, 3D karakter rigleme, yerel PDF → Excel, e-ticaret komisyon ve GPU VRAM teknik rehberleri."
     resp = templates.TemplateResponse(request, "guides_list.html", ctx)
@@ -706,11 +754,12 @@ async def guide_detail_en(request: Request, slug: str) -> HTMLResponse:
     guide = get_guide("en", slug)
     if not guide:
         raise HTTPException(status_code=404, detail="Guide not found")
-    ctx = _base_context(request, "en", "studio_3d")
+    ctx = _base_context(request, "en", "studio_3d", is_tool_page=False)
     ctx["guide_lang"] = "en"
     ctx["is_guides_page"] = True
     ctx["guide"] = guide
     ctx["canonical_url"] = f"{settings.base_url}/guides/{slug}"
+    ctx["lang_urls"] = {"en": f"/guides/{slug}", "tr": f"/tr/rehberler/{guide['tr_slug']}"}
     is_safe_guide = (not settings.adsense_safe_mode) or guide.get("adsense_safe", True)
     if is_safe_guide:
         ctx["hreflangs"] = [
@@ -733,11 +782,12 @@ async def guide_detail_tr(request: Request, slug: str) -> HTMLResponse:
     guide = get_guide("tr", slug)
     if not guide:
         raise HTTPException(status_code=404, detail="Guide not found")
-    ctx = _base_context(request, "tr", "studio_3d")
+    ctx = _base_context(request, "tr", "studio_3d", is_tool_page=False)
     ctx["guide_lang"] = "tr"
     ctx["is_guides_page"] = True
     ctx["guide"] = guide
     ctx["canonical_url"] = f"{settings.base_url}/tr/rehberler/{slug}"
+    ctx["lang_urls"] = {"en": f"/guides/{guide['en_slug']}", "tr": f"/tr/rehberler/{slug}"}
     is_safe_guide = (not settings.adsense_safe_mode) or guide.get("adsense_safe", True)
     if is_safe_guide:
         ctx["hreflangs"] = [
@@ -758,10 +808,11 @@ async def guide_detail_tr(request: Request, slug: str) -> HTMLResponse:
 # --- Corporate About Pages (Bilwin Inc. / Bilwin Apps — SEO & AI Search / GEO) ---
 @app.get("/about", response_class=HTMLResponse)
 async def about_en(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "en", "studio_3d")
+    ctx = _base_context(request, "en", "studio_3d", is_tool_page=False)
     ctx["about_lang"] = "en"
     ctx["play_apps"] = ctx["all_play_apps"]
     ctx["canonical_url"] = f"{settings.base_url}/about"
+    ctx["lang_urls"] = {"en": "/about", "tr": "/tr/hakkimizda"}
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/about"},
         {"lang": "tr", "href": f"{settings.base_url}/tr/hakkimizda"},
@@ -775,10 +826,11 @@ async def about_en(request: Request) -> HTMLResponse:
 @app.get("/hakkimizda", response_class=HTMLResponse)
 @app.get("/tr/hakkimizda", response_class=HTMLResponse)
 async def about_tr(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "tr", "studio_3d")
+    ctx = _base_context(request, "tr", "studio_3d", is_tool_page=False)
     ctx["about_lang"] = "tr"
     ctx["play_apps"] = ctx["all_play_apps"]
     ctx["canonical_url"] = f"{settings.base_url}/tr/hakkimizda"
+    ctx["lang_urls"] = {"en": "/about", "tr": "/tr/hakkimizda"}
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/about"},
         {"lang": "tr", "href": f"{settings.base_url}/tr/hakkimizda"},
@@ -787,6 +839,8 @@ async def about_tr(request: Request) -> HTMLResponse:
     is_alias = request.url.path == "/hakkimizda"
     if is_alias:
         ctx["robots_meta"] = "noindex, follow"
+        ctx["allow_adsense"] = False
+        ctx["hreflangs"] = []
     ctx["og_title"] = f"Hakkımızda — {settings.company_name} ({settings.brand_suite})"
     ctx["og_description"] = "Muğla Bodrum merkezli Bilwin Inc. (Bilwin Apps / BilWin) kurumsal profili ve Google Play uygulamalarımız."
     resp = templates.TemplateResponse(request, "about.html", ctx)
@@ -795,7 +849,7 @@ async def about_tr(request: Request) -> HTMLResponse:
 
 # --- Dedicated Game Landing Page: Boltiva 3D (SEO + Meta Ads compliant) ---
 def _render_boltiva(request: Request, lang: str) -> HTMLResponse:
-    ctx = _base_context(request, lang, "studio_3d")
+    ctx = _base_context(request, lang, "studio_3d", is_tool_page=False)
     ctx["game_lang"] = lang
     ctx["play_url"] = (
         "https://play.google.com/store/apps/details?id=com.bilwin.boltiva3d"
@@ -810,6 +864,7 @@ def _render_boltiva(request: Request, lang: str) -> HTMLResponse:
             break
     ctx["boltiva_icon"] = boltiva_icon
     ctx["canonical_url"] = f"{settings.base_url}{'/tr' if lang == 'tr' else ''}/boltiva-3d"
+    ctx["lang_urls"] = {"en": "/boltiva-3d", "tr": "/tr/boltiva-3d"}
     ctx["hreflangs"] = [
         {"lang": "en", "href": f"{settings.base_url}/boltiva-3d"},
         {"lang": "tr", "href": f"{settings.base_url}/tr/boltiva-3d"},
@@ -843,7 +898,7 @@ async def boltiva_landing_tr(request: Request) -> HTMLResponse:
 @app.get("/tr/portfoy", response_class=HTMLResponse)
 @app.get("/portfolio", response_class=HTMLResponse)
 async def portfolio_showcase(request: Request) -> HTMLResponse:
-    ctx = _base_context(request, "tr", "studio_3d")
+    ctx = _base_context(request, "tr", "studio_3d", is_tool_page=False)
     ctx["play_apps"] = ctx["all_play_apps"]
     phone = "".join(ch for ch in (settings.whatsapp_phone or "") if ch.isdigit())
     if phone:
@@ -855,10 +910,12 @@ async def portfolio_showcase(request: Request) -> HTMLResponse:
         ctx["wa_base"] = "/contact?msg="
         ctx["wa_main_url"] = "/contact"
     ctx["canonical_url"] = f"{settings.base_url}/tr/portfoy"
+    ctx["lang_urls"] = {"en": "/about", "tr": "/tr/portfoy"}
     ctx["hreflangs"] = []
     is_alias = request.url.path in ("/portfoy", "/portfolio")
     if is_alias:
         ctx["robots_meta"] = "noindex, follow"
+        ctx["allow_adsense"] = False
     ctx["og_title"] = "Bilwin Inc. — Web Sitesi, Mobil Uygulama & 3D Oyun Vitrini (Canlı Demolar)"
     ctx["og_description"] = "Canlı çalışan web demolarını, Google Play mobil uygulamalarımızı ve 3D oyunlarımızı tek ekranda test edin, WhatsApp'tan hızlı teklif alın."
     resp = templates.TemplateResponse(request, "portfolio.html", ctx)
@@ -875,36 +932,87 @@ async def portfolio_demo_frame(request: Request, demo_slug: str) -> HTMLResponse
     return resp
 
 
-# --- Legal Pages (AdSense & GDPR/KVKK Compliance) ---
-def _render_legal(request: Request, legal_type: str) -> HTMLResponse:
-    ctx = _base_context(request, "en", "studio_3d")
+# --- Legal Pages (AdSense & GDPR/KVKK Compliance in EN & TR) ---
+LEGAL_PAIRS: dict[str, tuple[str, str]] = {
+    "privacy": ("privacy", "tr/gizlilik"),
+    "terms": ("terms", "tr/kosullar"),
+    "dmca": ("dmca", "tr/dmca"),
+    "contact": ("contact", "tr/iletisim"),
+}
+
+
+def _render_legal(request: Request, legal_type: str, lang: str = "en") -> HTMLResponse:
+    en_path, tr_path = LEGAL_PAIRS[legal_type]
+    cur_path = tr_path if lang == "tr" else en_path
+    ctx = _base_context(request, lang, "studio_3d", is_tool_page=False)
     ctx["legal_type"] = legal_type
-    ctx["canonical_url"] = f"{settings.base_url}/{legal_type}"
-    ctx["hreflangs"] = []
+    ctx["canonical_url"] = f"{settings.base_url}/{cur_path}"
+    ctx["lang_urls"] = {"en": f"/{en_path}", "tr": f"/{tr_path}"}
+    ctx["hreflangs"] = [
+        {"lang": "en", "href": f"{settings.base_url}/{en_path}"},
+        {"lang": "tr", "href": f"{settings.base_url}/{tr_path}"},
+        {"lang": "x-default", "href": f"{settings.base_url}/{en_path}"},
+    ]
     ctx["allow_adsense"] = False  # Best practice: never place ads on Privacy/Terms/DMCA/Contact legal pages
-    ctx["og_title"] = f"{legal_type.upper()} — {settings.site_name}"
-    ctx["og_description"] = f"{settings.site_name} ({settings.company_name}) official {legal_type} policy."
+    tr_titles = {
+        "privacy": f"Gizlilik ve Çerez Politikası (KVKK / GDPR) — {settings.site_name}",
+        "terms": f"Kullanım Koşulları — {settings.site_name}",
+        "dmca": f"DMCA ve Telif Hakkı Politikası — {settings.site_name}",
+        "contact": f"İletişim — {settings.company_name} ({settings.brand_suite})",
+    }
+    en_titles = {
+        "privacy": f"Privacy Policy & Cookie Consent — {settings.site_name}",
+        "terms": f"Terms of Service — {settings.site_name}",
+        "dmca": f"DMCA & Copyright Policy — {settings.site_name}",
+        "contact": f"Contact Us — {settings.company_name} ({settings.brand_suite})",
+    }
+    ctx["og_title"] = tr_titles[legal_type] if lang == "tr" else en_titles[legal_type]
+    ctx["og_description"] = (
+        f"{settings.site_name} ({settings.company_name}) resmi {tr_titles[legal_type]} ve kurumsal bilgilendirme sayfası."
+        if lang == "tr"
+        else f"{settings.site_name} ({settings.company_name}) official {legal_type} policy and disclosures."
+    )
     return templates.TemplateResponse(request, "legal.html", ctx)
 
 
 @app.get("/privacy", response_class=HTMLResponse)
 async def privacy_page(request: Request) -> HTMLResponse:
-    return _render_legal(request, "privacy")
+    return _render_legal(request, "privacy", "en")
+
+
+@app.get("/tr/gizlilik", response_class=HTMLResponse)
+async def privacy_page_tr(request: Request) -> HTMLResponse:
+    return _render_legal(request, "privacy", "tr")
 
 
 @app.get("/terms", response_class=HTMLResponse)
 async def terms_page(request: Request) -> HTMLResponse:
-    return _render_legal(request, "terms")
+    return _render_legal(request, "terms", "en")
+
+
+@app.get("/tr/kosullar", response_class=HTMLResponse)
+async def terms_page_tr(request: Request) -> HTMLResponse:
+    return _render_legal(request, "terms", "tr")
 
 
 @app.get("/dmca", response_class=HTMLResponse)
 async def dmca_page(request: Request) -> HTMLResponse:
-    return _render_legal(request, "dmca")
+    return _render_legal(request, "dmca", "en")
+
+
+@app.get("/tr/dmca", response_class=HTMLResponse)
+async def dmca_page_tr(request: Request) -> HTMLResponse:
+    return _render_legal(request, "dmca", "tr")
 
 
 @app.get("/contact", response_class=HTMLResponse)
 async def contact_page(request: Request) -> HTMLResponse:
-    return _render_legal(request, "contact")
+    return _render_legal(request, "contact", "en")
+
+
+@app.get("/tr/iletisim", response_class=HTMLResponse)
+async def contact_page_tr(request: Request) -> HTMLResponse:
+    return _render_legal(request, "contact", "tr")
 
 
 # --- HTMX Media Extraction & Streaming Download API (Preserved for Direct-Link YouTube Compatibility) ---
@@ -968,6 +1076,9 @@ async def api_download(token: str) -> StreamingResponse:
     safe_ascii_name = item.filename.encode("ascii", "ignore").decode("ascii") or "bilwinapps_media.mp4"
 
     if item.source_url and item.format_id:
+        is_hls = "m3u8" in (item.url or "").lower() or "hls" in (item.format_id or "").lower()
+        ffmpeg_bin = shutil.which("ffmpeg") if (is_hls and item.content_type == "video/mp4") else None
+
         def stream_via_ytdlp():
             proc = subprocess.Popen(
                 [
@@ -975,6 +1086,7 @@ async def api_download(token: str) -> StreamingResponse:
                     "-m",
                     "yt_dlp",
                     "--no-warnings",
+                    "--no-part",
                     "-q",
                     "-f",
                     item.format_id,
@@ -985,16 +1097,47 @@ async def api_download(token: str) -> StreamingResponse:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
             )
+            remux_proc = None
+            out_stream = proc.stdout
+            if ffmpeg_bin and proc.stdout is not None:
+                remux_proc = subprocess.Popen(
+                    [
+                        ffmpeg_bin,
+                        "-hide_banner",
+                        "-loglevel",
+                        "error",
+                        "-i",
+                        "pipe:0",
+                        "-c",
+                        "copy",
+                        "-bsf:a",
+                        "aac_adtstoasc",
+                        "-movflags",
+                        "frag_keyframe+empty_moov+default_base_moof",
+                        "-f",
+                        "mp4",
+                        "pipe:1",
+                    ],
+                    stdin=proc.stdout,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                )
+                proc.stdout.close()
+                out_stream = remux_proc.stdout
             try:
-                assert proc.stdout is not None
+                assert out_stream is not None
                 while True:
-                    chunk = proc.stdout.read(65536)
+                    chunk = out_stream.read(65536)
                     if not chunk:
                         break
                     yield chunk
             finally:
-                if proc.stdout:
-                    proc.stdout.close()
+                if out_stream:
+                    out_stream.close()
+                if remux_proc is not None:
+                    if remux_proc.poll() is None:
+                        remux_proc.terminate()
+                    remux_proc.wait()
                 if proc.poll() is None:
                     proc.terminate()
                 proc.wait()

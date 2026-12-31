@@ -7,7 +7,7 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "{{ settings.site_name }} - {{ t.tools.fee_calc.h1 }}",
+      "name": {{ (settings.site_name ~ " - " ~ t.tools.fee_calc.h1) | tojson }},
       "url": "{{ canonical_url }}",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
@@ -20,26 +20,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"Hedef net tutarı almak için müşteriden kaç para istemem gerektiği (ters komisyon) nasıl hesaplanır?"{% else %}"How do I reverse-calculate the exact price to charge so I receive my target net payout after fees?"{% endif %},
+          "name": {% if lang == 'tr' %}"\"Hedef Net → İstenmesi Gereken Fiyat\" modu ne işe yarar?"{% else %}"How does Reverse Target Net Pricing work?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Sadece yüzde eklemek eksik kalır çünkü ödeme kuruluşu yeni toplam üzerinden tekrar komisyon keser. Doğru ters formül: Satış Fiyatı = (Hedef Net Tutar + Sabit İşlem Ücreti) ÷ (1 − Komisyon Yüzdesi)." {% else %}"Adding the fee percentage naively leaves you short because the processor takes a cut of the added fee too. The exact reverse formula is: Gross Charge = (Target Net Payout + Fixed Fee) ÷ (1 − Percentage Rate)." {% endif %}
+            "text": {% if lang == 'tr' %}"Serbest çalışan (freelancer) veya B2B ajans olarak hesabınıza tam 1.000$ net geçmesini istiyorsanız bu sekmeye geçin. Doğru ters formül olan Satış Fiyatı = (Hedef Net + Sabit Ücret) ÷ (1 − Komisyon Yüzdesi) ile faturaya yazmanız gereken kuruşu kuruşuna doğru brüt tutarı verir."{% else %}"Switch to Target Net → Price to Charge when invoicing clients so processor fees never come out of your pocket. Using Gross = (Target Net + Fixed Fee) ÷ (1 − Rate), it calculates the exact gross charge down to the cent."{% endif %}
           }
         },
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"Google Play ve Apple App Store komisyonu %15 mi yoksa %30 mu?"{% else %}"Are Google Play and Apple App Store developer fees 15% or 30%?"{% endif %},
+          "name": {% if lang == 'tr' %}"İyzico, PayTR veya özel banka sanal POS oranımı nasıl girerim?"{% else %}"Can I enter custom domestic POS or negotiated enterprise rates?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Yıllık ilk 1 milyon ABD doları gelire kadar geliştiriciler Küçük İşletme Programı kapsamında %15 komisyon öder. 1 milyon doları aşan standart dilimde ise %30 uygulanır; araçta iki oranı da yan yana görebilirsiniz."{% else %}"Developers earning under $1M USD annually qualify for the 15% Small Business tier on both Google Play and the Apple App Store (and 15% on auto-renewing subscriptions after year one), while standard tier above $1M is 30%."{% endif %}
+            "text": {% if lang == 'tr' %}"Komisyon Oranı (%) ve Sabit İşlem Ücreti kutularını dilediğiniz gibi değiştirebilirsiniz; örneğin %2.49 ve 0 TL girerek yerel sanal POS net tahsilatınızı anında hesaplayabilirsiniz."{% else %}"Yes — simply type any custom percentage and fixed fee directly into the Fee Rate (%) and Fixed Fee boxes to model negotiated enterprise or local gateway rates."{% endif %}
           }
         },
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"Etsy satıcı komisyonu neleri kapsar?"{% else %}"What fee layers are included in the Etsy Seller fee calculation?"{% endif %},
+          "name": {% if lang == 'tr' %}"Google Play, App Store ve Etsy kesinti oranları neleri kapsar?"{% else %}"What fee tiers are included for Google Play, App Store, and Etsy?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Etsy standart satışlarda %6.5 işlem komisyonu, yaklaşık %3 + sabit ödeme işleme (Etsy Payments) kesintisi ve ürün başına $0.20 listeleme ücreti uygular."{% else %}"Etsy combines a 6.5% transaction fee on the sale total, Etsy Payments processing (~3% + $0.25 in the US, varying by region), and a $0.20 listing fee per item."{% endif %}
+            "text": {% if lang == 'tr' %}"Google Play ve Apple App Store yıllık ilk 1 milyon ABD doları gelire kadar %15 Küçük İşletme Programı, üzerinde %30 standart kesinti uygular. Etsy ise %6.5 işlem komisyonu, ~%3 + sabit Etsy Payments kesintisi ve ürün başına $0.20 listeleme ücretini birleştirir."{% else %}"Google Play and the Apple App Store apply a 15% Small Business commission up to $1M USD annual revenue (30% standard tier above $1M), while Etsy stacks its 6.5% transaction fee, ~3% + fixed Etsy Payments processing, and $0.20 listing fee."{% endif %}
           }
         }
       ]
@@ -204,6 +204,10 @@
         <details class="faq-item">
           <summary><h4>{% if lang == 'tr' %}İyzico, PayTR veya özel banka sanal POS oranımı nasıl girerim?{% else %}Can I enter custom domestic POS or negotiated enterprise rates?{% endif %}</h4></summary>
           <p>{% if lang == 'tr' %}"Komisyon Oranı (%)" ve "Sabit İşlem Ücreti" kutularını dilediğiniz gibi değiştirebilirsiniz; örneğin %2.49 ve 0 TL girerek yerel sanal POS net tahsilatınızı anında hesaplayabilirsiniz.{% else %}Yes — simply type any custom percentage and fixed fee directly into the Fee Rate (%) and Fixed Fee boxes to model negotiated enterprise or local gateway rates.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Google Play, App Store ve Etsy kesinti oranları neleri kapsar?{% else %}What fee tiers are included for Google Play, App Store, and Etsy?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Google Play ve Apple App Store yıllık ilk 1 milyon ABD doları gelire kadar %15 Küçük İşletme Programı, üzerinde %30 standart kesinti uygular. Etsy ise %6.5 işlem komisyonu, ~%3 + sabit Etsy Payments kesintisi ve ürün başına $0.20 listeleme ücretini birleştirir.{% else %}Google Play and the Apple App Store apply a 15% Small Business commission up to $1M USD annual revenue (30% standard tier above $1M), while Etsy stacks its 6.5% transaction fee, ~3% + fixed Etsy Payments processing, and $0.20 listing fee.{% endif %}</p>
         </details>
       </div>
       <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">

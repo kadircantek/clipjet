@@ -7,7 +7,7 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "{{ settings.site_name }} - {{ t.tools.pdf_to_excel.h1 }}",
+      "name": {{ (settings.site_name ~ " - " ~ t.tools.pdf_to_excel.h1) | tojson }},
       "url": "{{ canonical_url }}",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All",
@@ -20,18 +20,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"PDF banka ekstresi ve faturalarım sunucuya yükleniyor mu?"{% else %}"Are my confidential PDF bank statements or invoices uploaded to any server?"{% endif %},
+          "name": {% if lang == 'tr' %}"PDF banka ekstresi ve faturalarım sunucuya yükleniyor mu?"{% else %}"Are my confidential PDF bank statements uploaded to any server?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Hayır. Bilwin Apps PDF → Excel Çıkarıcı, Mozilla PDF.js motorunu %100 tarayıcınızın belleğinde çalıştırır. Dosyalarınız cihazınızdan dışarı çıkmaz; KVKK ve GDPR açısından tam gizlilik sağlar."{% else %}"No. Bilwin Apps PDF to Excel runs Mozilla PDF.js 100% locally inside your browser memory. Zero bytes of your financial PDFs are ever uploaded to any remote server, ensuring complete GDPR and accounting privacy."{% endif %}
+            "text": {% if lang == 'tr' %}"Hayır. Dosyanız hiçbir ağ isteğiyle dışarı gönderilmez; Mozilla PDF.js motoru %100 tarayıcınızın belleğinde çalışır ve internet bağlantınızı kesseniz bile açık sayfada PDF ayrıştırma çalışmaya devam eder."{% else %}"Never. Parsing runs 100% client-side in your browser memory via Mozilla PDF.js. Even if you disconnect Wi-Fi after opening this page, PDF table extraction continues to work offline."{% endif %}
           }
         },
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"Excel'de sütunların tek hücreye yığılmaması için hangi ayırıcıyı seçmeliyim?"{% else %}"Which CSV delimiter should I select so columns open cleanly in Microsoft Excel?"{% endif %},
+          "name": {% if lang == 'tr' %}"Sütunlar birleşik veya fazla ayrık çıkarsa ne yapmalıyım?"{% else %}"How do I fix merged or split columns in complex PDF layouts?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Türkiye ve Avrupa bölgesel ayarlı Microsoft Excel sürümleri için 'Noktalı Virgül (;) — TR/AB Excel' seçeneğini kullanın. Dosya UTF-8 BOM ile kaydedildiği için Türkçe karakterler ve sütunlar tek tıkla kusursuz açılır."{% else %}"Use Comma (,) for US/UK Excel and Google Sheets, Semicolon (;) for European and Turkish Excel locales, or Tab (.TSV) to copy and paste directly into any open spreadsheet."{% endif %}
+            "text": {% if lang == 'tr' %}"Üstteki Sütun Ayırma Boşluğu (px) kaydırıcısını sola çekerek yakın sütunları ayırabilir, sağa çekerek kelime arası boşlukların ayrı sütun sayılmasını engelleyebilirsiniz. Tablo anında canlı güncellenir."{% else %}"Adjust the Column Gap Threshold (px) slider above: lower values split tightly spaced columns, while higher values keep multi-word descriptions inside a single cell."{% endif %}
+          }
+        },
+        {
+          "@type": "Question",
+          "name": {% if lang == 'tr' %}"Türkçe karakterler (ğ, ş, ı, İ) Excel'de bozulur mu?"{% else %}"Do international characters (€, £, ₺, accents, CJK) open properly in Excel?"{% endif %},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {% if lang == 'tr' %}"Bozulmaz. İndirilen .CSV dosyasına otomatik UTF-8 BOM başlığı ve Türkiye/Avrupa Excel için noktalı virgül (;) ayırıcısı eklendiği için Microsoft Excel tüm Türkçe karakterleri ve sütunları doğru açar."{% else %}"Yes. Every downloaded CSV includes a standard UTF-8 Byte Order Mark (BOM) and regional Comma/Semicolon/TSV delimiter options so Microsoft Excel opens currency symbols and non-ASCII characters cleanly."{% endif %}
           }
         },
         {
@@ -181,6 +189,10 @@
           <summary><h4>{% if lang == 'tr' %}Türkçe karakterler (ğ, ş, ı, İ) Excel'de bozulur mu?{% else %}Do international characters (€, £, ₺, accents, CJK) open properly in Excel?{% endif %}</h4></summary>
           <p>{% if lang == 'tr' %}Bozulmaz. İndirilen .CSV dosyasına otomatik UTF-8 BOM başlığı eklendiği için Microsoft Excel tüm Türkçe ve uluslararası karakterleri doğru kodlamayla açar.{% else %}Yes. Every downloaded CSV includes a standard UTF-8 Byte Order Mark (BOM), ensuring Microsoft Excel recognizes currency symbols and non-ASCII characters automatically.{% endif %}</p>
         </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Taranmış (resim formatındaki) PDF'ler destekleniyor mu?{% else %}Does this extractor work on scanned image-only PDFs?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Bu araç dijital olarak üretilmiş (metin seçilebilir) e-fatura, banka ekstresi, POS raporu ve fiyat listesi PDF'lerindeki koordinatlı metinleri çıkarır. Fotoğraf olarak taranmış PDF'ler için önce OCR uygulanmalıdır.{% else %}This tool extracts selectable text coordinates from digital PDFs such as bank exports, e-invoices, payroll reports, and price lists. Scanned image-only PDFs require OCR first.{% endif %}</p>
+        </details>
       </div>
       <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
         <a href="{{ nav_urls.pdf_tools }}" class="btn-mini-copy">📄 {{ t.nav.pdf_tools }}</a>
@@ -280,24 +292,98 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       lineGroups.sort((a, b) => b.y - a.y);
+      // Step 1: Segment each horizontal line into contiguous text spans {xStart, xEnd, text}
+      const segmentedLines = [];
       for (const grp of lineGroups) {
         grp.items.sort((a, b) => a.x - b.x);
-        const cells = [];
-        let curText = "";
-        let lastRight = null;
+        const segs = [];
+        let cur = null;
         for (const it of grp.items) {
-          if (lastRight === null) {
-            curText = it.str;
-          } else if (it.x - lastRight > xGap) {
-            cells.push(curText.trim());
-            curText = it.str;
+          const wEst = Math.max(it.w || 0, it.str.length * 4.2);
+          if (!cur) {
+            cur = { xStart: it.x, xEnd: it.x + wEst, text: it.str };
+          } else if (it.x - cur.xEnd > xGap) {
+            if (cur.text.trim()) segs.push({ ...cur, text: cur.text.trim() });
+            cur = { xStart: it.x, xEnd: it.x + wEst, text: it.str };
           } else {
-            curText += (curText.endsWith(" ") || it.str.startsWith(" ") ? "" : " ") + it.str;
+            cur.text += (cur.text.endsWith(" ") || it.str.startsWith(" ") ? "" : " ") + it.str;
+            cur.xEnd = Math.max(cur.xEnd, it.x + wEst);
           }
-          lastRight = Math.max(lastRight || 0, it.x + Math.max(it.w, it.str.length * 4.2));
         }
-        if (curText.trim()) cells.push(curText.trim());
-        if (cells.length) rowsOut.push(cells);
+        if (cur && cur.text.trim()) segs.push({ ...cur, text: cur.text.trim() });
+        if (segs.length) segmentedLines.push(segs);
+      }
+
+      // Step 2: Infer page-level X-column anchors across multi-column rows so sparse rows
+      // (e.g. Debit empty when Credit has a number, or vice versa) preserve empty intermediate columns!
+      const multiColLines = segmentedLines.filter(s => s.length >= 2);
+      const colClusters = [];
+      if (multiColLines.length >= 2) {
+        const allSegs = [];
+        multiColLines.forEach(segs => segs.forEach(sg => allSegs.push(sg)));
+        allSegs.sort((a, b) => a.xStart - b.xStart);
+        const mergeTol = Math.max(24, xGap * 1.4);
+        for (const sg of allSegs) {
+          let matched = null;
+          for (const cl of colClusters) {
+            const overlaps = sg.xStart <= cl.maxEnd + xGap * 0.5 && sg.xEnd >= cl.minStart - xGap * 0.5;
+            const nearLeft = Math.abs(sg.xStart - cl.anchorX) <= mergeTol;
+            const nearRight = Math.abs(sg.xEnd - cl.anchorEnd) <= mergeTol;
+            if (overlaps || nearLeft || nearRight) {
+              matched = cl;
+              break;
+            }
+          }
+          if (matched) {
+            matched.count++;
+            matched.sumX += sg.xStart;
+            matched.sumEnd += sg.xEnd;
+            matched.anchorX = matched.sumX / matched.count;
+            matched.anchorEnd = matched.sumEnd / matched.count;
+            matched.minStart = Math.min(matched.minStart, sg.xStart);
+            matched.maxEnd = Math.max(matched.maxEnd, sg.xEnd);
+          } else {
+            colClusters.push({
+              count: 1,
+              sumX: sg.xStart,
+              sumEnd: sg.xEnd,
+              anchorX: sg.xStart,
+              anchorEnd: sg.xEnd,
+              minStart: sg.xStart,
+              maxEnd: sg.xEnd
+            });
+          }
+        }
+      }
+      const validCols = colClusters
+        .filter(c => c.count >= 2 || colClusters.length <= 8)
+        .sort((a, b) => a.anchorX - b.anchorX);
+
+      for (const segs of segmentedLines) {
+        if (validCols.length >= 3 && segs.length >= 2 && segs.length <= validCols.length) {
+          const aligned = new Array(validCols.length).fill("");
+          for (const sg of segs) {
+            const mid = (sg.xStart + sg.xEnd) / 2;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            for (let ci = 0; ci < validCols.length; ci++) {
+              const vc = validCols[ci];
+              const d = Math.min(
+                Math.abs(sg.xStart - vc.anchorX),
+                Math.abs(sg.xEnd - vc.anchorEnd),
+                Math.abs(mid - (vc.anchorX + vc.anchorEnd) / 2)
+              );
+              if (d < bestDist) {
+                bestDist = d;
+                bestIdx = ci;
+              }
+            }
+            aligned[bestIdx] = aligned[bestIdx] ? `${aligned[bestIdx]} ${sg.text}` : sg.text;
+          }
+          rowsOut.push(aligned);
+        } else {
+          rowsOut.push(segs.map(s => s.text));
+        }
       }
     }
     currentRows = rowsOut;
@@ -441,6 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
     a.href = URL.createObjectURL(blob);
     a.download = `${currentFileName}.${ext}`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
   yTolIn.addEventListener("input", () => {

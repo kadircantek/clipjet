@@ -447,7 +447,10 @@ def validate_public_url(raw_url: str) -> str:
 
 
 def _extract_twitter_id(url: str) -> str:
-    m = re.search(r"(?:twitter\.com|x\.com)/[A-Za-z0-9_]+/status/(\d+)", url)
+    m = re.search(
+        r"(?:twitter\.com|x\.com|fxtwitter\.com|vxtwitter\.com)/(?:i/web|[A-Za-z0-9_]+)/status/(\d+)",
+        url,
+    )
     return m.group(1) if m else ""
 
 

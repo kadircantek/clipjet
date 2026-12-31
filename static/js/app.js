@@ -325,7 +325,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       waLinkOut.value = finalUrl;
       waOpen.href = finalUrl;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(finalUrl)}`;
+      let qrSrc = "";
+      if (typeof window.bilwinRenderQrDataUrl === "function") {
+        qrSrc = window.bilwinRenderQrDataUrl(finalUrl, 600);
+      }
+      if (!qrSrc) {
+        qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(finalUrl)}`;
+      }
       waQrImg.src = qrSrc;
       waQrDl.href = qrSrc;
       waRes.hidden = false;
@@ -445,6 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ad_personalization: state,
         analytics_storage: state,
       });
+      window.gtag("set", "ads_data_redaction", state === "denied");
     }
     if (consentBanner) consentBanner.hidden = true;
   };

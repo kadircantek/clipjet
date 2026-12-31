@@ -7,7 +7,7 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "{{ settings.site_name }} - {{ t.tools.ai_cost_calc.h1 }}",
+      "name": {{ (settings.site_name ~ " - " ~ t.tools.ai_cost_calc.h1) | tojson }},
       "url": "{{ canonical_url }}",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All",
@@ -20,26 +20,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"Lokal yapay zeka (LLM) çalıştırmak için gereken ekran kartı VRAM miktarı nasıl hesaplanır?"{% else %}"How do you calculate the exact GPU VRAM required to run a local LLM?"{% endif %},
+          "name": {% if lang == 'tr' %}"Tahmini üretim hızı (tok/sn) neye göre hesaplanıyor?"{% else %}"How is the estimated token generation speed (tok/s) calculated?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Toplam VRAM ihtiyacı üç bileşenden oluşur: Model Ağırlığı (Parametre Sayısı × Kuantizasyon Biti ÷ 8) + KV Cache (Bağlam penceresi token uzunluğu ve eşzamanlı istek sayısı) + yaklaşık 1.2 GB CUDA/Metal çalışma alanı."{% else %}"Total GPU VRAM equals Model Weights (Parameters × Bits_per_Weight ÷ 8) + KV Context Cache (scaled by context window length and batch size) + ~1.2 GB CUDA/Metal runtime buffer."{% endif %}
+            "text": {% if lang == 'tr' %}"Tek kullanıcılı (batch=1) LLM çıkarımı bellek bant genişliği (Memory Bandwidth GB/s) ile sınırlıdır. Pratik hız formülü: Bellek Bant Genişliği (GB/s) ÷ Aktif Model Ağırlığı (GB) × ~0.72 verimlilik katsayısıdır."{% else %}"Single-stream LLM token generation is memory-bandwidth bound. Estimated tok/s ≈ (GPU Memory Bandwidth in GB/s ÷ Active Model Weights in GB) × ~0.72 kernel efficiency (MoE models like DeepSeek 671B activate ~37B parameters per token)."{% endif %}
           }
         },
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"70B parametreli bir LLM modeli (Llama 3.3 70B / Qwen 72B) RTX 4090 (24 GB) üzerinde çalışır mı?"{% else %}"Can a single 24 GB RTX 4090 run a 70B LLM like Llama 3.3 70B?"{% endif %},
+          "name": {% if lang == 'tr' %}"Q4_K_M ile FP16 arasında kalite farkı çok büyük mü?"{% else %}"Should I run Q4_K_M, Q8_0, or full FP16 locally?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Standart Q4_K_M kuantizasyonda 70B bir model yaklaşık 42–45 GB VRAM gerektirir; bu nedenle tek 24 GB kart yerine 2× RTX 3090/4090 (48 GB), 64 GB Mac Unified Memory veya A100 80 GB önerilir."{% else %}"In recommended Q4_K_M quantization, a 70B model requires ~42–45 GB of VRAM including context cache, so it needs dual 24 GB GPUs (48 GB), a 64 GB Unified Memory Mac, or an 80 GB A100/H100."{% endif %}
+            "text": {% if lang == 'tr' %}"GGUF Q4_K_M kuantizasyonu model belleğini %70 küçültürken doğruluk (perplexity) kaybını %1–%2 seviyesinde tutar; bu yüzden tüketici ekran kartlarında (RTX 4090/5090) altın standart olarak kabul edilir."{% else %}"Q4_K_M reduces VRAM footprint by ~70% compared to 16-bit FP16 with minimal perplexity loss, making a 32B Q4_K_M model almost always smarter than a smaller 14B FP16 model in the same 24 GB VRAM budget."{% endif %}
           }
         },
         {
           "@type": "Question",
-          "name": {% if lang == 'tr' %}"LLM API token fiyatları ne sıklıkla güncelleniyor?"{% else %}"How often is the LLM API token pricing database updated?"{% endif %},
+          "name": {% if lang == 'tr' %}"Lokal yapay zeka (LLM) çalıştırmak için gereken toplam ekran kartı VRAM formülü nedir?"{% else %}"How do you calculate the exact GPU VRAM required to run a local LLM?"{% endif %},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {% if lang == 'tr' %}"Fiyat veritabanımız haftalık otomatik iş akışı ile sağlayıcıların güncel 1 milyon girdi/çıktı token tarifelerine göre senkronize edilir."{% else %}"Our model pricing JSON is automatically checked and refreshed weekly against public provider and OpenRouter token rates."{% endif %}
+            "text": {% if lang == 'tr' %}"Toplam VRAM ihtiyacı üç bileşenden oluşur: Model Ağırlığı (Parametre Sayısı × Kuantizasyon Biti ÷ 8) + KV Cache (bağlam penceresi uzunluğuna bağlı) + yaklaşık 1.2 GB CUDA/Metal çalışma alanı. Örneğin 70B Q4_K_M bir model ~42–45 GB VRAM gerektirdiğinden 2× 24 GB GPU veya 64 GB Mac Unified Memory önerilir."{% else %}"Total GPU VRAM equals Model Weights (Parameters × Bits_per_Weight ÷ 8) + KV Context Cache + ~1.2 GB CUDA/Metal runtime buffer. A 70B Q4_K_M model requires ~42–45 GB VRAM, fitting dual 24 GB GPUs (48 GB), a 64 GB Unified Memory Mac, or an 80 GB A100/H100."{% endif %}
           }
         }
       ]
@@ -240,6 +240,10 @@
         <details class="faq-item">
           <summary><h4>{% if lang == 'tr' %}Q4_K_M ile FP16 arasında kalite farkı çok büyük mü?{% else %}Should I run Q4_K_M, Q8_0, or full FP16 locally?{% endif %}</h4></summary>
           <p>{% if lang == 'tr' %}GGUF Q4_K_M kuantizasyonu model belleğini %70 küçültürken doğruluk (perplexity) kaybını %1–%2 seviyesinde tutar; bu yüzden tüketici ekran kartlarında (RTX 4090/5090) altın standart olarak kabul edilir.{% else %}Q4_K_M reduces VRAM footprint by ~70% compared to 16-bit FP16 with minimal perplexity loss, making a 32B Q4_K_M model almost always smarter than a smaller 14B FP16 model in the same 24 GB VRAM budget.{% endif %}</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>{% if lang == 'tr' %}Lokal yapay zeka (LLM) çalıştırmak için gereken toplam ekran kartı VRAM formülü nedir?{% else %}How do you calculate the exact GPU VRAM required to run a local LLM?{% endif %}</h4></summary>
+          <p>{% if lang == 'tr' %}Toplam VRAM ihtiyacı üç bileşenden oluşur: Model Ağırlığı (Parametre Sayısı × Kuantizasyon Biti ÷ 8) + KV Cache (bağlam penceresi uzunluğuna bağlı) + yaklaşık 1.2 GB CUDA/Metal çalışma alanı. Örneğin 70B Q4_K_M bir model ~42–45 GB VRAM gerektirdiğinden 2× 24 GB GPU veya 64 GB Mac Unified Memory önerilir.{% else %}Total GPU VRAM equals Model Weights (Parameters × Bits_per_Weight ÷ 8) + KV Context Cache + ~1.2 GB CUDA/Metal runtime buffer. A 70B Q4_K_M model requires ~42–45 GB VRAM, fitting dual 24 GB GPUs (48 GB), a 64 GB Unified Memory Mac, or an 80 GB A100/H100.{% endif %}</p>
         </details>
       </div>
       <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">

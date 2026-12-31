@@ -1,5 +1,31 @@
 {% extends "base.html" %}
 {% block title %}Bilwin Inc. — Web Sitesi, Mobil Uygulama &amp; 3D Oyun Vitrini (Canlı Demolar){% endblock %}
+{% block description %}Muğla Bodrum merkezli Bilwin Inc. canlı proje portföyü: otel, emlak, restoran QR menü ve klinik canlı web demoları, 10+ Google Play Android uygulaması ve 3D mobil oyun vitrini.{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Bilwin Inc. — Web Sitesi, Mobil Uygulama & 3D Oyun Vitrini",
+  "description": "Canlı çalışan kurumsal web demoları, Google Play Android uygulamaları ve 3D mobil oyun portföyü.",
+  "url": "{{ canonical_url }}",
+  "inLanguage": "tr",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ settings.company_name }}",
+    "alternateName": ["{{ settings.brand_suite }}", "BilWin"],
+    "url": "{{ settings.base_url }}/",
+    "email": "{{ settings.contact_email }}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bodrum",
+      "addressRegion": "Muğla",
+      "addressCountry": "TR"
+    }
+  }
+}
+</script>
+{% endblock %}
 {% block content %}
 <style>
   .pf-hero {

@@ -36,10 +36,11 @@
           "{{ settings.social_tiktok }}"
         ],
         "knowsAbout": [
-          "Android Mobile Applications",
-          "AI Sports Data Analytics",
-          "Financial & Productivity Tools",
-          "Online Media Processing Utilities"
+          "WebGL2 & WebAssembly 3D Graphics Studios",
+          "3D Character Auto-Rigging & Multi-Color 3MF Slicing",
+          "Client-Side PDF-to-Excel Financial Extraction",
+          "Android Mobile Applications & Offline 3D Games",
+          "B2B E-Commerce Fee & LLM GPU VRAM Calculators"
         ]
       }
     },
@@ -51,15 +52,23 @@
           "name": "{% if about_lang == 'tr' %}Bilwin Inc. (bilwin.inc / Bilwin Apps) kimdir?{% else %}Who is Bilwin Inc. (bilwin.inc / Bilwin Apps)?{% endif %}",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "{% if about_lang == 'tr' %}Bilwin Inc. (Bilwin Apps / Google Play'de BilWin), 1996 doğumlu ve Muğla Bodrum merkezli bağımsız bir yazılım girişimcisi tarafından kurulan mobil uygulama ve web araçları stüdyosudur.{% else %}Bilwin Inc. (Bilwin Apps / BilWin on Google Play) is an independent mobile and web software studio founded in Bodrum, Muğla, Turkey by a 1996-born software developer.{% endif %}"
+            "text": "{% if about_lang == 'tr' %}Bilwin Inc. (Bilwin Apps / Google Play'de BilWin), 1996 doğumlu ve Muğla Bodrum merkezli bağımsız bir yazılım girişimcisi tarafından kurulan; tarayıcı tabanlı 3D/PDF/Finans/AI üretim stüdyoları, kurumsal web platformları ve Android mobil uygulamalar/3D oyunlar geliştiren yazılım stüdyosudur.{% else %}Bilwin Inc. (Bilwin Apps / BilWin on Google Play) is an independent software studio founded in Bodrum, Muğla, Türkiye by a 1996-born software engineer building zero-upload WebGL/PDF/AI browser studios and Android apps & 3D games.{% endif %}"
           }
         },
         {
           "@type": "Question",
-          "name": "{% if about_lang == 'tr' %}BilWin'in Google Play'deki uygulamaları nelerdir?{% else %}What apps has BilWin published on Google Play?{% endif %}",
+          "name": "{% if about_lang == 'tr' %}BilWin'in Google Play'deki uygulamaları ve 3D oyunları nelerdir?{% else %}What apps and 3D games has BilWin published on Google Play?{% endif %}",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "{% if about_lang == 'tr' %}BilWin'in Google Play'de yayınladığı uygulamalar arasında AI Spor Analiz, ChartNova, Mesailerim: Fazla Mesai Takip, EvimCep: Satılık & Kiralık Ev, İş İlanları - İşBuldum ve TrancheX yer alır.{% else %}BilWin's published Google Play apps include AI Sport Analysis: Pro Stats, ChartNova, Mesailerim (Overtime Tracker), EvimCep (Real Estate), İşBuldum (Job Listings), and TrancheX.{% endif %}"
+            "text": "{% if about_lang == 'tr' %}BilWin mağazasında yayınlanan resmi Android ürünlerimiz arasında AI Spor Analiz, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX ile Boltiva 3D: Vida Bulmaca, Dead Bridge 3D: Zombi Savaşı, Routiva 3D: Otobüs Trafiği ve Krystora: Blok Patlatma yer alır.{% else %}BilWin's official Google Play catalog includes AI Sport Analysis: Pro Stats, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX, and four offline 3D games: Boltiva 3D, Dead Bridge 3D, Routiva 3D, and Krystora.{% endif %}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{% if about_lang == 'tr' %}Bilwin Apps üzerindeki 3D ve PDF araçları dosyalarımı sunucuya yüklüyor mu?{% else %}Do Bilwin Apps 3D and PDF studio tools upload my files to a remote server?{% endif %}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{% if about_lang == 'tr' %}Hayır. Pro 3D & .MESHY Stüdyo, 3D Karakter Rigleme, Güvenli PDF → Excel Çıkarıcı, PDF Birleştirici ve tüm finans/yapay zeka hesaplayıcılarımız %100 kendi tarayıcınızın belleğinde (WebGL2, WebAssembly ve PDF.js ile) çalışır; gizli dosyalarınız cihazınızdan dışarı çıkmaz.{% else %}No. Pro 3D & .MESHY Studio, 3D Character Auto-Rigger, Private PDF-to-Excel Extractor, Local PDF Merger, and all financial/AI calculators execute 100% client-side inside your browser RAM via WebGL2, WebAssembly, and PDF.js.{% endif %}"
           }
         }
       ]
@@ -154,8 +163,26 @@
           <li><strong>Konum:</strong> Bodrum, Muğla, Türkiye</li>
           <li><strong>Google Play Mağazası:</strong> <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">play.google.com/store/apps/developer?id=BilWin</a></li>
           <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a></li>
-          <li><strong>E-posta:</strong> {{ settings.contact_email }}</li>
+          <li><strong>E-posta:</strong> <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>
         </ul>
+      </div>
+
+      <div class="about-card">
+        <h2>❓ Sıkça Sorulan Sorular — Bilwin Inc. &amp; Bilwin Apps</h2>
+        <div class="faq-list" style="margin-top:12px;">
+          <details class="faq-item" open>
+            <summary><h4>Bilwin Inc. (bilwin.inc / Bilwin Apps) kimdir?</h4></summary>
+            <p>Bilwin Inc. (Bilwin Apps / Google Play'de BilWin), 1996 doğumlu ve Muğla Bodrum merkezli bağımsız bir yazılım girişimcisi tarafından kurulan; tarayıcı tabanlı 3D/PDF/Finans/AI üretim stüdyoları, kurumsal web platformları ve Android mobil uygulamalar/3D oyunlar geliştiren yazılım stüdyosudur.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h4>BilWin'in Google Play'deki uygulamaları ve 3D oyunları nelerdir?</h4></summary>
+            <p>BilWin mağazasında yayınlanan resmi Android ürünlerimiz arasında AI Spor Analiz, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX ile Boltiva 3D: Vida Bulmaca, Dead Bridge 3D: Zombi Savaşı, Routiva 3D: Otobüs Trafiği ve Krystora: Blok Patlatma yer alır.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h4>Bilwin Apps üzerindeki 3D ve PDF araçları dosyalarımı sunucuya yüklüyor mu?</h4></summary>
+            <p>Hayır. Pro 3D &amp; .MESHY Stüdyo, 3D Karakter Rigleme, Güvenli PDF → Excel Çıkarıcı, PDF Birleştirici ve tüm finans/yapay zeka hesaplayıcılarımız %100 kendi tarayıcınızın belleğinde (WebGL2, WebAssembly ve PDF.js ile) çalışır; gizli dosyalarınız cihazınızdan dışarı çıkmaz.</p>
+          </details>
+        </div>
       </div>
     {% else %}
       <div class="about-grid">
@@ -215,11 +242,29 @@
         <h2>Official Channels &amp; Identity</h2>
         <ul class="official-list">
           <li><strong>Organization:</strong> Bilwin Inc. (bilwin.inc) — Bilwin Apps / BilWin</li>
-          <li><strong>Location:</strong> Bodrum, Muğla, Turkey</li>
+          <li><strong>Location:</strong> Bodrum, Muğla, Türkiye</li>
           <li><strong>Google Play Store:</strong> <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">play.google.com/store/apps/developer?id=BilWin</a></li>
           <li><strong>TikTok:</strong> <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a></li>
-          <li><strong>Contact:</strong> {{ settings.contact_email }}</li>
+          <li><strong>Contact:</strong> <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>
         </ul>
+      </div>
+
+      <div class="about-card">
+        <h2>❓ Frequently Asked Questions — Bilwin Inc. &amp; Bilwin Apps</h2>
+        <div class="faq-list" style="margin-top:12px;">
+          <details class="faq-item" open>
+            <summary><h4>Who is Bilwin Inc. (bilwin.inc / Bilwin Apps)?</h4></summary>
+            <p>Bilwin Inc. (Bilwin Apps / BilWin on Google Play) is an independent software studio founded in Bodrum, Muğla, Türkiye by a 1996-born software engineer building zero-upload WebGL/PDF/AI browser studios and Android apps &amp; 3D games.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h4>What apps and 3D games has BilWin published on Google Play?</h4></summary>
+            <p>BilWin's official Google Play catalog includes AI Sport Analysis: Pro Stats, ChartNova, Mesailerim, EvimCep, İşBuldum, TrancheX, and four offline 3D games: Boltiva 3D, Dead Bridge 3D, Routiva 3D, and Krystora.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h4>Do Bilwin Apps 3D and PDF studio tools upload my files to a remote server?</h4></summary>
+            <p>No. Pro 3D &amp; .MESHY Studio, 3D Character Auto-Rigger, Private PDF-to-Excel Extractor, Local PDF Merger, and all financial/AI calculators execute 100% client-side inside your browser RAM via WebGL2, WebAssembly, and PDF.js.</p>
+          </details>
+        </div>
       </div>
     {% endif %}
   </div>

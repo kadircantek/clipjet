@@ -13,44 +13,44 @@
     <div class="about-card">
       <textarea id="cc-input" class="transcript-area" rows="6" placeholder="{{ t.tools.char_counter.placeholder }}"></textarea>
       <div class="stats-bar" style="margin-top: 12px;">
-        <span class="stat-pill" id="cc-chars">0 chars</span>
-        <span class="stat-pill" id="cc-words">0 words</span>
-        <span class="stat-pill" id="cc-lines">0 lines</span>
-        <span class="stat-pill stat-er" id="cc-tags">0 #hashtags</span>
+        <span class="stat-pill" id="cc-chars">{% if lang == 'tr' %}0 karakter{% else %}0 chars{% endif %}</span>
+        <span class="stat-pill" id="cc-words">{% if lang == 'tr' %}0 kelime{% else %}0 words{% endif %}</span>
+        <span class="stat-pill" id="cc-lines">{% if lang == 'tr' %}0 satır{% else %}0 lines{% endif %}</span>
+        <span class="stat-pill stat-er" id="cc-tags">0 #hashtag</span>
       </div>
     </div>
 
     <div class="limit-grid" id="cc-limits">
       <div class="limit-card" data-limit="100">
-        <div class="limit-top"><strong>▶ YouTube Title</strong><span class="limit-val">0 / 100</span></div>
+        <div class="limit-top"><strong>▶ {% if lang == 'tr' %}YouTube Başlık{% else %}YouTube Title{% endif %}</strong><span class="limit-val">0 / 100</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="150">
-        <div class="limit-top"><strong>📸 Instagram Bio</strong><span class="limit-val">0 / 150</span></div>
+        <div class="limit-top"><strong>📸 {% if lang == 'tr' %}Instagram Biyografi{% else %}Instagram Bio{% endif %}</strong><span class="limit-val">0 / 150</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="280">
-        <div class="limit-top"><strong>𝕏 X (Twitter) Post</strong><span class="limit-val">0 / 280</span></div>
+        <div class="limit-top"><strong>𝕏 {% if lang == 'tr' %}X (Twitter) Gönderisi{% else %}X (Twitter) Post{% endif %}</strong><span class="limit-val">0 / 280</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="300">
-        <div class="limit-top"><strong>🦋 Bluesky Post</strong><span class="limit-val">0 / 300</span></div>
+        <div class="limit-top"><strong>🦋 {% if lang == 'tr' %}Bluesky Gönderisi{% else %}Bluesky Post{% endif %}</strong><span class="limit-val">0 / 300</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="500">
-        <div class="limit-top"><strong>🧵 Threads Post</strong><span class="limit-val">0 / 500</span></div>
+        <div class="limit-top"><strong>🧵 {% if lang == 'tr' %}Threads Gönderisi{% else %}Threads Post{% endif %}</strong><span class="limit-val">0 / 500</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="2200">
-        <div class="limit-top"><strong>📸 Instagram Caption</strong><span class="limit-val">0 / 2200</span></div>
+        <div class="limit-top"><strong>📸 {% if lang == 'tr' %}Instagram Açıklama{% else %}Instagram Caption{% endif %}</strong><span class="limit-val">0 / 2200</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="3000">
-        <div class="limit-top"><strong>💼 LinkedIn Post</strong><span class="limit-val">0 / 3000</span></div>
+        <div class="limit-top"><strong>💼 {% if lang == 'tr' %}LinkedIn Gönderisi{% else %}LinkedIn Post{% endif %}</strong><span class="limit-val">0 / 3000</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
       <div class="limit-card" data-limit="4000">
-        <div class="limit-top"><strong>🎵 TikTok Caption</strong><span class="limit-val">0 / 4000</span></div>
+        <div class="limit-top"><strong>🎵 {% if lang == 'tr' %}TikTok Açıklama{% else %}TikTok Caption{% endif %}</strong><span class="limit-val">0 / 4000</span></div>
         <div class="limit-track"><div class="limit-fill"></div></div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 {
-  "name": "Bilwin Apps — Online Creator & Media Tools",
+  "name": "Bilwin Apps — 3D, Private PDF, Finance & AI Browser Studio",
   "short_name": "Bilwin Apps",
-  "description": "Free ultra-fast online video downloader, transcript extractor, and social media creator tools by Bilwin Inc. (bilwinapps.com).",
+  "description": "100% client-side 3D mesh & auto-rigging studio, private PDF-to-Excel table extractor, and B2B finance & AI GPU VRAM calculators by Bilwin Inc.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

@@ -102,8 +102,8 @@
   </script>
   {% endblock %}
 
-  <link rel="preload" href="/static/css/style.css?v=5" as="style" />
-  <link rel="stylesheet" href="/static/css/style.css?v=5" />
+  <link rel="preload" href="/static/css/style.css?v=6" as="style" />
+  <link rel="stylesheet" href="/static/css/style.css?v=6" />
   {% block extra_head %}{% endblock %}
 
   <!-- Google Consent Mode v2 (GDPR / EEA / UK / KVKK Default Prior to User Choice) -->
@@ -121,11 +121,12 @@
         "analytics_storage": state,
         "wait_for_update": 500
       });
+      gtag("set", "ads_data_redaction", state === "denied");
     })();
   </script>
 
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
-  <script src="/static/js/app.js?v=3" defer></script>
+  <script src="/static/js/app.js?v=4" defer></script>
 
   {% if settings.adsense_client_id and allow_adsense %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ settings.adsense_client_id }}" crossorigin="anonymous"></script>
@@ -156,20 +157,20 @@
       <nav class="main-nav" aria-label="Primary">
         {% if settings.adsense_safe_mode %}
         <a href="{{ home_url }}" class="nav-link {% if is_studio_home %}active{% endif %}">{% if lang == 'tr' %}Stüdyo{% else %}Studio{% endif %}</a>
-        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if tool == 'studio_3d' and not is_studio_home %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
-        <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
-        <a href="{{ nav_urls.pdf_to_excel }}" class="nav-link {% if tool == 'pdf_to_excel' %}active{% endif %}">📊 {{ t.nav.pdf_to_excel }}</a>
-        <a href="{{ nav_urls.fee_calc }}" class="nav-link {% if tool == 'fee_calc' %}active{% endif %}">💳 {{ t.nav.fee_calc }}</a>
-        <a href="{{ nav_urls.ai_cost_calc }}" class="nav-link {% if tool == 'ai_cost_calc' %}active{% endif %}">🤖 {{ t.nav.ai_cost_calc }}</a>
-        <a href="{{ nav_urls.pdf_tools }}" class="nav-link {% if tool == 'pdf_tools' %}active{% endif %}">📄 {{ t.nav.pdf_tools }}</a>
+        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if active_tool == 'studio_3d' %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
+        <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if active_tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
+        <a href="{{ nav_urls.pdf_to_excel }}" class="nav-link {% if active_tool == 'pdf_to_excel' %}active{% endif %}">📊 {{ t.nav.pdf_to_excel }}</a>
+        <a href="{{ nav_urls.fee_calc }}" class="nav-link {% if active_tool == 'fee_calc' %}active{% endif %}">💳 {{ t.nav.fee_calc }}</a>
+        <a href="{{ nav_urls.ai_cost_calc }}" class="nav-link {% if active_tool == 'ai_cost_calc' %}active{% endif %}">🤖 {{ t.nav.ai_cost_calc }}</a>
+        <a href="{{ nav_urls.pdf_tools }}" class="nav-link {% if active_tool == 'pdf_tools' %}active{% endif %}">📄 {{ t.nav.pdf_tools }}</a>
         <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="nav-link {% if is_guides_page %}active{% endif %}">📚 {% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
         {% else %}
-        <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
-        <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
-        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if tool == 'studio_3d' %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
-        <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
-        <a href="{{ nav_urls.transcript }}" class="nav-link {% if tool == 'transcript' %}active{% endif %}">{{ t.nav.transcript }}</a>
-        <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
+        <a href="{{ nav_urls.video }}" class="nav-link {% if active_tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
+        <a href="{{ nav_urls.tiktok }}" class="nav-link {% if active_tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
+        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if active_tool == 'studio_3d' %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
+        <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if active_tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
+        <a href="{{ nav_urls.transcript }}" class="nav-link {% if active_tool == 'transcript' %}active{% endif %}">{{ t.nav.transcript }}</a>
+        <a href="{{ nav_urls.mp3 }}" class="nav-link {% if active_tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
         {% endif %}
       </nav>
 
@@ -252,17 +253,17 @@
         <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}">{% if lang == 'tr' %}Teknik Rehberler{% else %}Engineering Guides{% endif %}</a>
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}">{% if lang == 'tr' %}Hakkımızda ({{ settings.brand_suite }}){% else %}About {{ settings.brand_suite }}{% endif %}</a>
         <a href="/tr/portfoy">{% if lang == 'tr' %}Canlı Portföy{% else %}Portfolio &amp; Demos{% endif %}</a>
-        <a href="/privacy">{{ t.footer.privacy }}</a>
-        <a href="/terms">{{ t.footer.terms }}</a>
-        <a href="/dmca">{{ t.footer.dmca }}</a>
-        <a href="/contact">{{ t.footer.contact }}</a>
+        <a href="{% if lang == 'tr' %}/tr/gizlilik{% else %}/privacy{% endif %}">{{ t.footer.privacy }}</a>
+        <a href="{% if lang == 'tr' %}/tr/kosullar{% else %}/terms{% endif %}">{{ t.footer.terms }}</a>
+        <a href="{% if lang == 'tr' %}/tr/dmca{% else %}/dmca{% endif %}">{{ t.footer.dmca }}</a>
+        <a href="{% if lang == 'tr' %}/tr/iletisim{% else %}/contact{% endif %}">{{ t.footer.contact }}</a>
         <button type="button" class="cookie-pref-btn" id="open-cookie-settings">
           🍪 {% if lang == 'tr' %}Çerez Tercihleri{% else %}Cookie Settings{% endif %}
         </button>
       </div>
 
       <div class="bilwin-badge">
-        <span>Built &amp; Powered by</span>
+        <span>{% if lang == 'tr' %}Geliştirici:{% else %}Built &amp; Powered by{% endif %}</span>
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}"><strong>{{ settings.company_name }}</strong> ({{ settings.brand_suite }})</a>
         <span>•</span>
         <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">Google Play (BilWin)</a>
@@ -290,7 +291,7 @@
     <div class="cookie-banner-inner">
       <p class="cookie-banner-text">
         {% if lang == 'tr' %}
-        🍪 <strong>Gizlilik &amp; Çerez Tercihi:</strong> Dosya işleyen tüm 3D ve PDF araçlarımız %100 tarayıcınızda yerel çalışır. Hizmetimizi ücretsiz sunabilmek için trafik analizi (GA4) ve reklam gösterimi (Google AdSense) amacıyla izninize bağlı çerezler kullanılır. Detaylar için <a href="/privacy">Gizlilik ve Çerez Politikamızı</a> inceleyebilirsiniz.
+        🍪 <strong>Gizlilik &amp; Çerez Tercihi:</strong> Dosya işleyen tüm 3D ve PDF araçlarımız %100 tarayıcınızda yerel çalışır. Hizmetimizi ücretsiz sunabilmek için trafik analizi (GA4) ve reklam gösterimi (Google AdSense) amacıyla izninize bağlı çerezler kullanılır. Detaylar için <a href="/tr/gizlilik">Gizlilik ve Çerez Politikamızı</a> inceleyebilirsiniz.
         {% else %}
         🍪 <strong>Privacy &amp; Cookie Consent:</strong> Our 3D, PDF, and calculator engines process your files 100% locally in your browser. With your permission, we and our partners (Google Analytics &amp; Google AdSense) use cookies for aggregate traffic measurement and ad delivery. See our <a href="/privacy">Privacy &amp; Cookie Policy</a>.
         {% endif %}
@@ -305,5 +306,53 @@
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      try {
+        var loc = window.location;
+        if (!loc || loc.pathname.indexOf('/admin') === 0) return;
+        var sk = 'bw_sid_v2', sid = '';
+        try {
+          sid = sessionStorage.getItem(sk) || '';
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            sessionStorage.setItem(sk, sid);
+          }
+        } catch (e) { sid = 'ns' + Date.now().toString(36).slice(-6); }
+        var ow = 0;
+        try { ow = localStorage.getItem('bw_ignore_me') === '1' ? 1 : 0; } catch (e) {}
+        var wd = (navigator && navigator.webdriver) ? 1 : 0;
+        var t0 = Date.now(), sentEng = false;
+        function send(ev) {
+          try {
+            var dur = Math.round((Date.now() - t0) / 1000);
+            var body = JSON.stringify({
+              p: loc.pathname,
+              q: loc.search || '',
+              r: document.referrer || '',
+              s: sid,
+              ev: ev,
+              d: dur,
+              wd: wd,
+              ow: ow,
+              l: (navigator && navigator.language) || ''
+            });
+            if (navigator && navigator.sendBeacon) {
+              navigator.sendBeacon('/api/pulse', body);
+            } else {
+              fetch('/api/pulse', { method: 'POST', body: body, keepalive: true }).catch(function(){});
+            }
+          } catch (e) {}
+        }
+        send('pv');
+        setTimeout(function() {
+          if (document.visibilityState !== 'hidden') { sentEng = true; send('eng'); }
+        }, 10000);
+        document.addEventListener('visibilitychange', function() {
+          if (document.visibilityState === 'hidden') send(sentEng ? 'hb' : 'leave');
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
