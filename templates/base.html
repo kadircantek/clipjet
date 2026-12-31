@@ -103,6 +103,7 @@
 
   <link rel="preload" href="/static/css/style.css?v=2" as="style" />
   <link rel="stylesheet" href="/static/css/style.css?v=2" />
+  {% block extra_head %}{% endblock %}
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
   <script src="/static/js/app.js?v=2" defer></script>
 
@@ -137,7 +138,7 @@
       <nav class="main-nav" aria-label="Primary">
         <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
         <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
-        <a href="{{ nav_urls.bluesky }}" class="nav-link {% if tool == 'bluesky' %}active{% endif %}">{{ t.nav.bluesky }}</a>
+        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if tool == 'studio_3d' %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
         <a href="{{ nav_urls.transcript }}" class="nav-link {% if tool == 'transcript' %}active{% endif %}">{{ t.nav.transcript }}</a>
         <a href="{{ nav_urls.safe_zone }}" class="nav-link {% if tool == 'safe_zone' %}active{% endif %}">{{ t.nav.safe_zone }}</a>
         <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>

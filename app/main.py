@@ -155,7 +155,7 @@ async def llms_txt() -> str:
         f"It builds fast, privacy-first web tools and Android applications spanning AI sports analytics, finance, real estate, careers, and productivity.\n\n"
         f"## Web Platform: {settings.site_name}\n"
         f"- URL: {settings.base_url}/\n"
-        f"- Description: Ultra-fast online media utility supporting 12+ platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) in 10 languages.\n\n"
+        f"- Description: Ultra-fast online media & creator utility supporting 12+ video platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) plus a 100% client-side Pro 3D & .MESHY Studio (.meshy to GLB/STL, AI mesh repair, and multi-color Painted 3MF for 3D printing) in 15 languages.\n\n"
         f"## Official Google Play Apps by BilWin\n"
         f"- Developer Storefront: {settings.google_play_dev}\n"
         f"{app_lines}\n\n"
@@ -179,9 +179,25 @@ async def robots_txt() -> str:
     )
 
 
+@app.get("/meshy2glb")
+@app.get("/meshy-to-glb")
+async def redirect_meshy_glb() -> RedirectResponse:
+    return RedirectResponse(url="/3d-studio", status_code=301)
+
+
+@app.get("/meshy-to-stl")
+async def redirect_meshy_stl() -> RedirectResponse:
+    return RedirectResponse(url="/3d-studio#format=stl", status_code=301)
+
+
+@app.get("/glb-to-color-3mf")
+async def redirect_glb_3mf() -> RedirectResponse:
+    return RedirectResponse(url="/3d-studio#format=3mf", status_code=301)
+
+
 @app.get("/sitemap.xml")
 async def sitemap_xml() -> Response:
-    lastmod = "2026-12-26"
+    lastmod = "2026-12-31"
     urls: list[str] = []
     high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter", "pdf_tools", "studio_3d"}
     for tool_key, tool_info in TOOLS.items():

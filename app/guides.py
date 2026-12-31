@@ -72,6 +72,20 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
                 ("Bilwin Apps ile Otomatik Hesaplama", "Bilwin Apps'e herhangi bir herkese açık video linki yapıştırdığınızda izlenme, beğeni, yorum ve Etkileşim Oranı (%) otomatik hesaplanır; ayrıca videonun açıklamasını ve hashtag'lerini tek tıkla kopyalayabilirsiniz."),
             ],
         },
+        {
+            "slug": "meshy-dosyasi-acma-glb-stl-renkli-3mf-donusturme",
+            "en_slug": "open-meshy-files-convert-to-glb-stl-color-3mf",
+            "title": ".MESHY Dosyası Nasıl Açılır? GLB, STL ve Çok Renkli 3MF Dönüştürme Rehberi",
+            "description": ".meshy dosyalarını programsız açma, yapay zeka 3D mesh deliklerini onarma ve Bambu Studio / PrusaSlicer için çok renkli 3MF veya GLB/STL indirme adımları.",
+            "badge": "3D & Baskı",
+            "cta_url": "/tr/3d-studio",
+            "cta_label": "Pro 3D & .MESHY Stüdyoyu Aç →",
+            "sections": [
+                (".MESHY Dosyası Neden Blender veya Slicer'da Doğrudan Açılmaz?", ".meshy uzantılı dosyalar başlık kısmı şifrelenmiş ve geometrisi meshopt ile sıkıştırılmış özel bir kapsayıcıdır. Bu yüzden Blender, Unity veya Bambu Studio / Cura gibi 3D yazıcı dilimleyicileri bu dosyayı doğrudan okuyamaz."),
+                ("Tarayıcıda Tek Tıkla .MESHY → GLB & STL Dönüştürme", "Bilwin Apps Pro 3D Stüdyo sayfasına .meshy dosyanızı sürükleyip bırakın. Dosya sunucuya yüklenmeden doğrudan tarayıcınızda çözülür ve üstteki 'Tek Tık İndir' çubuğundan standart .GLB, sıkıştırılmış Web GLB, .STL, .OBJ veya .USDZ olarak kaydedilebilir."),
+                ("3D Baskı İçin Mesh Tamiri ve Çok Renkli 3MF Boyama", "Yapay zeka ile üretilen 3D modellerde sıkça görülen açık kenarları ve kopuk parçaları 'Onar' sekmesinden kapatabilir, düz taban kesebilir ve '3MF Boya' sekmesinden dokuları 2–16 filament rengine ayırarak Bambu Lab AMS, OrcaSlicer ve Prusa MMU uyumlu Boyalı 3MF indirebilirsiniz."),
+            ],
+        },
     ],
     "en": [
         {
@@ -142,6 +156,20 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
                 ("The Video Engagement Rate Formula", "View-based Engagement Rate is calculated as ((Likes + Comments) ÷ Views) × 100. A clip with 10,000 views, 800 likes, and 50 comments achieves an 8.50% engagement rate."),
                 ("What Counts as a Good Engagement Rate?", "On short-form feeds like TikTok and Reels, 3%–5% is solid average performance, 6%–10% is strong, and 10%+ signals high viral momentum."),
                 ("Automatic Inspection in Bilwin Apps", "Whenever you paste a public video link into Bilwin Apps, we automatically display view/like/comment counts, calculated ER %, and 1-click Copy Caption & Copy Hashtags buttons."),
+            ],
+        },
+        {
+            "slug": "open-meshy-files-convert-to-glb-stl-color-3mf",
+            "tr_slug": "meshy-dosyasi-acma-glb-stl-renkli-3mf-donusturme",
+            "title": "How to Open .MESHY Files & Convert to GLB, STL or Multi-Color 3MF",
+            "description": "Decode .meshy files locally in your browser, repair AI 3D meshes for printing, and export standard GLB, STL, or painted multi-color 3MF for Bambu & Prusa.",
+            "badge": "3D & Printing",
+            "cta_url": "/3d-studio",
+            "cta_label": "Open Pro 3D & .MESHY Studio →",
+            "sections": [
+                ("Why .MESHY Files Don't Open Directly in Blender or Slicers", "A .meshy container wraps meshopt-compressed GLB geometry with an encrypted 8 KB header. Standard 3D suites like Blender, Unity, Cura, or Bambu Studio require standard decoded float GLB, STL, or 3MF geometry."),
+                ("100% Local .MESHY to GLB & STL Conversion", "Drop one or multiple .meshy files into Bilwin Apps Pro 3D Studio. Decoding happens 100% on your device via WebCrypto and meshoptimizer — with zero server upload — allowing instant single-file or batch ZIP exports to GLB, STL, OBJ, PLY, USDZ, and 3MF."),
+                ("AI Mesh Repair & Multi-Color Filament 3MF Painting", "Use the Fix tab to close holes, remove floating debris, auto-orient overhangs, and cut a flat base. If your model has textures, switch to the Paint tab to quantize textures into 2–16 filament regions and export a Painted 3MF ready for Bambu Studio, OrcaSlicer, and PrusaSlicer."),
             ],
         },
     ],

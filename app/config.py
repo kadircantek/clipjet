@@ -118,7 +118,7 @@ TOOLS: dict[str, dict[str, str]] = {
     "image_resizer": {"slug": "image-resizer", "icon": "🖼️", "badge": "<2MB / HD"},
     "wa_qr": {"slug": "wa-qr", "icon": "📲", "badge": "wa.me & QR"},
     "srt_fixer": {"slug": "srt-fixer", "icon": "⏱️", "badge": "Sync .SRT"},
-    "studio_3d": {"slug": "3d-studio", "icon": "🧊", "badge": "GLB/OBJ/STL"},
+    "studio_3d": {"slug": "3d-studio", "icon": "🧊", "badge": ".MESHY / 3MF / GLB"},
     "pdf_tools": {"slug": "pdf-tools", "icon": "📄", "badge": "Merge & JPG→PDF"},
     "overtime_calc": {"slug": "overtime-calculator", "icon": "💼", "badge": "Mesai / Pay"},
     "loan_calc": {"slug": "loan-calculator", "icon": "🏠", "badge": "Loan & Rent"},
