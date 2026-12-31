@@ -1,15 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}{% if guide_lang == 'tr' %}Rehberler &amp; İpuçları — {{ settings.site_name }} ({{ settings.brand_suite }}){% else %}Creator Guides &amp; Tutorials — {{ settings.site_name }} ({{ settings.brand_suite }}){% endif %}{% endblock %}
-{% block description %}{% if guide_lang == 'tr' %}TikTok, Bluesky, Threads, Safe Zone, altyazı çıkarma ve etkileşim oranı hesaplama üzerine güncel 2026 rehberleri.{% else %}2026 step-by-step creator guides on TikTok downloads, Bluesky &amp; Threads videos, transcript extraction, safe zones, and engagement rate.{% endif %}{% endblock %}
+{% block title %}{% if guide_lang == 'tr' %}3D, PDF, Finans &amp; Yapay Zeka Mühendislik Rehberleri — {{ settings.site_name }}{% else %}3D, PDF, Finance &amp; AI Engineering Guides — {{ settings.site_name }}{% endif %}{% endblock %}
+{% block description %}{% if guide_lang == 'tr' %}.MESHY → GLB/3MF dönüştürme, 3D karakter rigleme, yerel PDF → Excel tablo çıkarma, e-ticaret ters komisyon matematiği, GPU VRAM hesaplama ve 9:16 Safe Zone teknik rehberleri.{% else %}In-depth technical guides on .MESHY to GLB/3MF conversion, 3D auto-rigging, local PDF-to-Excel coordinate parsing, reverse marketplace fee math, LLM GPU VRAM sizing, and 9:16 safe zones.{% endif %}{% endblock %}
 
 {% block jsonld %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "{% if guide_lang == 'tr' %}Bilwin Apps Rehberler{% else %}Bilwin Apps Creator Guides{% endif %}",
+  "name": "{% if guide_lang == 'tr' %}Bilwin Apps Mühendislik & Dijital Üretim Rehberleri{% else %}Bilwin Apps Engineering & Digital Production Guides{% endif %}",
   "url": "{{ canonical_url }}",
+  "inLanguage": "{{ guide_lang }}",
   "publisher": {
     "@type": "Organization",
     "name": "{{ settings.company_name }}",
@@ -22,9 +23,15 @@
 {% block content %}
 <section class="about-hero">
   <div class="container">
-    <span class="about-pill">{{ settings.site_name }} • {{ settings.brand_suite }}</span>
-    <h1>{% if guide_lang == 'tr' %}İçerik Üretici Rehberleri (2026){% else %}Creator Guides &amp; Tutorials (2026){% endif %}</h1>
-    <p class="about-lead">{% if guide_lang == 'tr' %}Video indirme, altyazı çıkarma, Safe Zone piksel ölçüleri ve sosyal medya büyüme rehberleri.{% else %}Actionable tutorials on downloading videos cleanly, extracting transcripts, safe zone margins, and growing engagement.{% endif %}</p>
+    <span class="about-pill">{{ settings.site_name }} • {{ settings.company_name }}</span>
+    <h1>{% if guide_lang == 'tr' %}Mühendislik, 3D, Finans &amp; Dijital Üretim Rehberleri (2026){% else %}3D, Private PDF, Finance &amp; AI Engineering Guides (2026){% endif %}</h1>
+    <p class="about-lead">
+      {% if guide_lang == 'tr' %}
+      Tarayıcı içi 3D mesh onarımı, çok renkli 3MF dilimleyici ayarları, üyeliksiz oyun karakteri rigleme, KVKK uyumlu yerel PDF → Excel koordinat çözümleme, ters e-ticaret komisyon formülleri ve lokal LLM ekran kartı VRAM mimarisi üzerine uygulamalı teknik dokümantasyon.
+      {% else %}
+      Practical technical documentation covering browser-local 3D mesh repair, multi-color 3MF slicing, game character auto-rigging, GDPR-safe PDF-to-Excel coordinate clustering, reverse payment-fee equations, and local LLM GPU VRAM architecture.
+      {% endif %}
+    </p>
     <div class="about-lang-switch">
       <a href="/tr/rehberler" class="pill-link {% if guide_lang == 'tr' %}active{% endif %}">Türkçe</a>
       <a href="/guides" class="pill-link {% if guide_lang == 'en' %}active{% endif %}">English</a>
@@ -33,15 +40,28 @@
 </section>
 
 <section class="section">
-  <div class="container guide-list-grid">
-    {% for g in guides %}
-    <a href="{% if guide_lang == 'tr' %}/tr/rehberler/{{ g.slug }}{% else %}/guides/{{ g.slug }}{% endif %}" class="guide-article-card">
-      <span class="badge-platform">{{ g.badge }}</span>
-      <h2>{{ g.title }}</h2>
-      <p>{{ g.description }}</p>
-      <span class="play-cta">{% if guide_lang == 'tr' %}Rehberi Oku →{% else %}Read Guide →{% endif %}</span>
-    </a>
-    {% endfor %}
+  <div class="container">
+    <div class="guide-list-grid">
+      {% for g in guides %}
+      <a href="{% if guide_lang == 'tr' %}/tr/rehberler/{{ g.slug }}{% else %}/guides/{{ g.slug }}{% endif %}" class="guide-article-card">
+        <span class="badge-platform" style="align-self:flex-start;">{{ g.badge }}</span>
+        <h2>{{ g.title }}</h2>
+        <p>{{ g.description }}</p>
+        <span class="play-cta">{% if guide_lang == 'tr' %}Teknik Rehberi Oku →{% else %}Read Engineering Guide →{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="about-card" style="margin-top:24px;">
+      <h2>{% if guide_lang == 'tr' %}Bilwin Apps Teknik Bilgi Bankası Hakkında{% else %}About the Bilwin Apps Technical Knowledge Base{% endif %}</h2>
+      <p style="line-height:1.7;">
+        {% if guide_lang == 'tr' %}
+        Buradaki her rehber doğrudan <strong>Bilwin Inc.</strong> yazılım ekibinin geliştirdiği istemci taraflı WebGL2, WebAssembly, PDF.js ve finansal hesaplama motorlarının gerçek algoritmalarını, matematiksel denklemlerini ve üretim iş akışlarını açıklar. Kuru teorik özetler yerine Blender, Unity, Unreal Engine, Godot, Bambu Studio, OrcaSlicer, PrusaSlicer ve Microsoft Excel ile doğrudan test edebileceğiniz doğrulanmış parametreler sunulur.
+        {% else %}
+        Every article in this library is written by the <strong>Bilwin Inc.</strong> engineering team to document the exact client-side algorithms, closed-form mathematical equations, and production workflows behind our WebGL2, WebAssembly, PDF.js, and B2B calculation engines — giving developers, 3D printing makers, accountants, and digital creators verifiable specs ready for Blender, Unity, Unreal, Bambu Studio, OrcaSlicer, and Microsoft Excel.
+        {% endif %}
+      </p>
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -13,6 +13,18 @@ import httpx
 import yt_dlp
 
 
+class MediaNoticeError(Exception):
+    """User-facing policy or cloud-IP / authentication explanation."""
+
+    def __init__(self, en_msg: str, tr_msg: str):
+        super().__init__(en_msg)
+        self.en_msg = en_msg
+        self.tr_msg = tr_msg
+
+    def message_for(self, lang: str) -> str:
+        return self.tr_msg if lang == "tr" else self.en_msg
+
+
 @dataclass
 class DownloadToken:
     url: str
@@ -305,7 +317,8 @@ def _extract_youtube_transcript_fallback(url: str, preferred_lang: str) -> dict[
 
 def _extract_transcript_sync(url: str, preferred_lang: str) -> dict[str, Any]:
     # Fast path for YouTube URLs: try youtube-transcript-api first (bypasses yt-dlp cloud bot-checks)
-    if _extract_youtube_id(url):
+    is_yt = bool(_extract_youtube_id(url))
+    if is_yt:
         try:
             return _extract_youtube_transcript_fallback(url, preferred_lang)
         except Exception:
@@ -321,11 +334,19 @@ def _extract_transcript_sync(url: str, preferred_lang: str) -> dict[str, Any]:
         "socket_timeout": 15,
         "extractor_args": {"youtube": {"player_client": ["android", "ios", "tv_embedded", "web"]}},
     }
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url, download=False)
-        jar_cookies = "; ".join(
-            f"{c.name}={c.value}" for c in ydl.cookiejar if getattr(c, "name", None) and getattr(c, "value", None)
-        )
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+            jar_cookies = "; ".join(
+                f"{c.name}={c.value}" for c in ydl.cookiejar if getattr(c, "name", None) and getattr(c, "value", None)
+            )
+    except Exception as exc:
+        if is_yt:
+            raise MediaNoticeError(
+                "YouTube restricts automated caption requests from cloud datacenter IPs. Use the 100% Local Subtitle (.SRT / .VTT / 'Show transcript' copy-paste) Cleaner right below to strip timestamps offline!",
+                "YouTube, bulut veri merkezi IP adreslerinden otomatik altyazı çekimini sınırlandırmaktadır. Videonun 'Transkripti göster' panelinden kopyaladığınız metni veya .SRT/.VTT dosyanızı hemen aşağıdaki %100 Yerel Altyazı Temizleyici kutusuna yapıştırarak anında temizleyebilirsiniz!",
+            ) from exc
+        _raise_honest_platform_error(url, exc)
 
     if not info:
         raise RuntimeError("no_media_found")
@@ -425,7 +446,187 @@ def validate_public_url(raw_url: str) -> str:
     return url
 
 
+def _extract_twitter_id(url: str) -> str:
+    m = re.search(r"(?:twitter\.com|x\.com)/[A-Za-z0-9_]+/status/(\d+)", url)
+    return m.group(1) if m else ""
+
+
+def _extract_youtube_thumbnail_fast(url: str) -> dict[str, Any]:
+    vid = _extract_youtube_id(url)
+    if not vid:
+        raise RuntimeError("not_youtube")
+    title = f"YouTube Cover ({vid})"
+    author = "YouTube"
+    try:
+        oembed = httpx.get(
+            f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json",
+            timeout=8.0,
+        )
+        if oembed.status_code == 200:
+            oj = oembed.json()
+            title = oj.get("title") or title
+            author = oj.get("author_name") or author
+    except Exception:
+        pass
+
+    options: list[dict[str, str]] = []
+    variants = [
+        ("maxresdefault.jpg", "Max HD Cover (1280×720 JPG)", "MAX HD"),
+        ("sddefault.jpg", "Standard Cover (640×480 JPG)", "SD"),
+        ("hqdefault.jpg", "High Quality Cover (480×360 JPG)", "HQ"),
+    ]
+    best_thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+    for fname, label, badge in variants:
+        img_url = f"https://i.ytimg.com/vi/{vid}/{fname}"
+        try:
+            r = httpx.head(img_url, timeout=5.0, follow_redirects=True)
+            if r.status_code != 200:
+                continue
+        except Exception:
+            if fname != "hqdefault.jpg":
+                continue
+        if len(options) == 0:
+            best_thumb = img_url
+        tok = register_download_token(
+            url=img_url,
+            filename=_sanitize_filename(f"{title}_{badge}", "jpg"),
+            content_type="image/jpeg",
+        )
+        options.append(
+            {
+                "label": label,
+                "badge": badge,
+                "size": "",
+                "href": f"/api/download/{tok}",
+                "kind": "primary" if len(options) == 0 else "secondary",
+            }
+        )
+    return {
+        "title": title,
+        "uploader": author,
+        "platform": "YouTube Thumbnail",
+        "thumbnail": best_thumb,
+        "duration": "",
+        "options": options,
+        "description": "",
+        "hashtags": [],
+        "hashtags_text": "",
+        "stats": {"views": "", "likes": "", "comments": "", "engagement": ""},
+    }
+
+
+def _extract_fxtwitter_fallback(url: str, mode: str) -> dict[str, Any]:
+    tid = _extract_twitter_id(url)
+    if not tid:
+        raise RuntimeError("not_twitter")
+    r = httpx.get(
+        f"https://api.fxtwitter.com/status/{tid}",
+        headers={"User-Agent": "BilwinApps/1.0"},
+        timeout=10.0,
+        follow_redirects=True,
+    )
+    if r.status_code != 200:
+        raise RuntimeError("fxtwitter_not_found")
+    tweet = (r.json() or {}).get("tweet") or {}
+    if not tweet:
+        raise RuntimeError("fxtwitter_empty")
+    text = (tweet.get("text") or "").strip()
+    author = (tweet.get("author") or {}).get("screen_name") or "X"
+    title = (text[:70] + "...") if len(text) > 70 else (text or f"X Post {tid}")
+    media_obj = tweet.get("media") or {}
+    videos = media_obj.get("videos") or []
+    photos = media_obj.get("photos") or []
+    thumb = ""
+    options: list[dict[str, str]] = []
+
+    if mode == "thumbnail":
+        if videos and videos[0].get("thumbnail_url"):
+            thumb = videos[0]["thumbnail_url"]
+        elif photos and photos[0].get("url"):
+            thumb = photos[0]["url"]
+        if thumb:
+            tok = register_download_token(
+                url=thumb,
+                filename=_sanitize_filename(title, "jpg"),
+                content_type="image/jpeg",
+            )
+            options.append({"label": "HD Cover (JPG)", "badge": "HD", "size": "", "href": f"/api/download/{tok}", "kind": "primary"})
+    else:
+        for idx, v in enumerate(videos[:3]):
+            vurl = v.get("url")
+            if not vurl:
+                continue
+            thumb = thumb or v.get("thumbnail_url") or ""
+            h = v.get("height") or ""
+            qual = f"{h}p" if h else "HD"
+            tok = register_download_token(
+                url=vurl,
+                filename=_sanitize_filename(title, "mp4"),
+                content_type="video/mp4",
+            )
+            options.append(
+                {
+                    "label": f"Download MP4 ({qual})" if mode != "mp3" else f"Download Media Stream ({qual})",
+                    "badge": qual,
+                    "size": "",
+                    "href": f"/api/download/{tok}",
+                    "kind": "primary" if idx == 0 else "secondary",
+                }
+            )
+    if not options:
+        raise RuntimeError("fxtwitter_no_video")
+
+    views = tweet.get("views")
+    likes = tweet.get("likes")
+    replies = tweet.get("replies")
+    er = ""
+    if views and int(views) > 0 and (likes or replies):
+        er = f"{(((likes or 0) + (replies or 0)) / int(views)) * 100.0:.2f}%"
+    hashtags = _extract_hashtags(text)
+    return {
+        "title": title,
+        "uploader": author,
+        "platform": "X (Twitter)",
+        "thumbnail": thumb,
+        "duration": _format_duration(videos[0].get("duration")) if videos else "",
+        "options": options,
+        "description": text[:600],
+        "hashtags": hashtags,
+        "hashtags_text": " ".join(hashtags),
+        "stats": {
+            "views": _format_count(views),
+            "likes": _format_count(likes),
+            "comments": _format_count(replies),
+            "engagement": er,
+        },
+    }
+
+
+def _raise_honest_platform_error(url: str, exc: Exception) -> None:
+    low = url.lower()
+    if any(d in low for d in ("instagram.com", "threads.net", "threads.com")):
+        raise MediaNoticeError(
+            "Meta (Instagram / Threads) currently requires an authenticated browser login cookie and blocks anonymous cloud-server requests. For your security, Bilwin Apps never asks for your social login or cookies — use our 100% local Safe Zone, Image Compressor, or 3D/PDF Studio tools instead.",
+            "Meta (Instagram / Threads), anonim bulut sunucu isteklerini oturum çerezi (login) olmadan engellemektedir. Güvenliğiniz için Bilwin Apps asla hesap şifresi veya çerez talep etmez; kurgu dosyalarınız için %100 tarayıcı içi Safe Zone, Görsel Sıkıştırıcı veya 3D/PDF Stüdyo araçlarımızı kullanabilirsiniz.",
+        ) from exc
+    if any(d in low for d in ("xiaohongshu.com", "xhslink.com", "kick.com", "reddit.com", "redd.it")):
+        raise MediaNoticeError(
+            "This platform's anti-bot firewall blocked anonymous cloud-datacenter access for this link (or the post contains no public video stream). Try a direct public TikTok, Bluesky, or X video link, or use our 100% browser-local 3D, PDF & Creator Studios.",
+            "Bu platformun bot güvenlik duvarı anonim bulut sunucu erişimini sınırlandırdı (veya bağlantıda herkese açık doğrudan video akışı bulunamadı). Herkese açık TikTok, Bluesky veya X video bağlantılarını deneyebilir ya da %100 yerel çalışan 3D, PDF ve Üretim Stüdyolarımızı kullanabilirsiniz.",
+        ) from exc
+    raise exc
+
+
 def _extract_sync(url: str, mode: str) -> dict[str, Any]:
+    # 1. Explicit YouTube Policy Enforcement: block video/MP3 downloading, allow public oEmbed HD thumbnail
+    if _extract_youtube_id(url):
+        if mode == "thumbnail":
+            return _extract_youtube_thumbnail_fast(url)
+        raise MediaNoticeError(
+            "YouTube video and audio downloading is disabled in compliance with YouTube Terms of Service and copyright policies. Need local media editing? Use our 100% browser-local SRT Sync, Safe Zone Checker, <2MB Image Compressor, or 3D Studio.",
+            "YouTube video ve ses indirme işlemi, YouTube Kullanım Koşulları ve telif hakkı politikaları gereği devre dışıdır. Yerel düzenleme için %100 tarayıcı içi SRT Senkron, Safe Zone Önizleyici, <2MB Kapak Sıkıştırıcı veya 3D Stüdyo araçlarımızı kullanabilirsiniz.",
+        )
+
     ydl_opts = {
         "quiet": True,
         "no_warnings": True,
@@ -433,13 +634,20 @@ def _extract_sync(url: str, mode: str) -> dict[str, Any]:
         "skip_download": True,
         "socket_timeout": 15,
         "extract_flat": False,
-        "extractor_args": {"youtube": {"player_client": ["android", "ios", "tv_embedded", "web"]}},
     }
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url, download=False)
-        jar_cookies = "; ".join(
-            f"{c.name}={c.value}" for c in ydl.cookiejar if getattr(c, "name", None) and getattr(c, "value", None)
-        )
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+            jar_cookies = "; ".join(
+                f"{c.name}={c.value}" for c in ydl.cookiejar if getattr(c, "name", None) and getattr(c, "value", None)
+            )
+    except Exception as exc:
+        if _extract_twitter_id(url):
+            try:
+                return _extract_fxtwitter_fallback(url, mode)
+            except Exception:
+                pass
+        _raise_honest_platform_error(url, exc)
 
     if not info:
         raise RuntimeError("no_media_found")
@@ -503,8 +711,23 @@ def _extract_sync(url: str, mode: str) -> dict[str, Any]:
             if f.get("url")
             and f.get("vcodec") not in (None, "none")
             and f.get("acodec") not in (None, "none")
-            and f.get("protocol") in ("https", "http")
+            and f.get("protocol") in ("https", "http", "m3u8_native", "m3u8")
         ]
+        # Fallback to muxed best video via yt-dlp/ffmpeg if platform serves split HLS/DASH tracks (e.g. Bluesky/Reddit)
+        if not video_candidates:
+            hls_video = [
+                f
+                for f in formats
+                if f.get("url")
+                and f.get("vcodec") not in (None, "none")
+                and f.get("protocol") in ("https", "http", "m3u8_native", "m3u8", "http_dash_segments")
+            ]
+            if hls_video:
+                hls_video.sort(key=lambda f: (f.get("height") or 0, f.get("tbr") or 0), reverse=True)
+                top_v = dict(hls_video[0])
+                top_v["format_id"] = "best[ext=mp4]/bestvideo+bestaudio/best"
+                top_v["ext"] = "mp4"
+                video_candidates = [top_v]
         video_candidates.sort(
             key=lambda f: (
                 0 if _is_watermarked(f) else 1,

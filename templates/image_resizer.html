@@ -31,9 +31,9 @@
         <div>
           <label class="creator-label" for="ir-format">{% if lang == 'tr' %}Çıktı Formatı:{% else %}Output Format:{% endif %}</label>
           <select id="ir-format" class="tool-text-input">
-            <option value="image/jpeg">JPG (En Küçük Boyut / YouTube &lt;2MB)</option>
-            <option value="image/webp">WebP (Modern Web)</option>
-            <option value="image/png">PNG (Kayıpsız)</option>
+            <option value="image/jpeg">{% if lang == 'tr' %}JPG (En Küçük Boyut / YouTube &lt;2MB){% else %}JPG (Smallest Size / YouTube &lt;2MB){% endif %}</option>
+            <option value="image/webp">{% if lang == 'tr' %}WebP (Modern Web){% else %}WebP (Modern Web){% endif %}</option>
+            <option value="image/png">{% if lang == 'tr' %}PNG (Kayıpsız){% else %}PNG (Lossless){% endif %}</option>
           </select>
         </div>
       </div>
@@ -55,6 +55,8 @@
         </a>
       </div>
     </div>
+
+    {% include "partials/tool_editorial.html" %}
   </div>
 </section>
 {% endblock %}

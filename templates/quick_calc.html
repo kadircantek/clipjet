@@ -63,20 +63,23 @@
         <button type="button" id="pw-gen-btn" class="btn-play-all">↻ {% if lang == 'tr' %}Yeni{% else %}New{% endif %}</button>
       </div>
     </div>
+
+    {% include "partials/tool_editorial.html" %}
   </div>
 </section>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const fmt = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const isTR = {{ 'true' if lang == 'tr' else 'false' }};
+  const fmt = (n) => n.toLocaleString(isTR ? "tr-TR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const calcPct = () => {
     const num = parseFloat(document.getElementById("pct-num").value) || 0;
     const rate = parseFloat(document.getElementById("pct-rate").value) || 0;
     const part = num * (rate / 100);
-    document.getElementById("pct-of").textContent = `%${rate} = ${fmt(part)}`;
-    document.getElementById("pct-plus").textContent = `+%${rate} = ${fmt(num + part)}`;
-    document.getElementById("pct-minus").textContent = `-%${rate} = ${fmt(num - part)}`;
+    document.getElementById("pct-of").textContent = isTR ? `%${rate} = ${fmt(part)}` : `${rate}% = ${fmt(part)}`;
+    document.getElementById("pct-plus").textContent = isTR ? `+%${rate} = ${fmt(num + part)}` : `+${rate}% = ${fmt(num + part)}`;
+    document.getElementById("pct-minus").textContent = isTR ? `-%${rate} = ${fmt(num - part)}` : `-${rate}% = ${fmt(num - part)}`;
   };
   document.getElementById("pct-num").addEventListener("input", calcPct);
   document.getElementById("pct-rate").addEventListener("input", calcPct);
@@ -87,8 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const r = parseFloat(document.getElementById("kdv-rate").value) || 20;
     const added = amt * (1 + r / 100);
     const removed = amt / (1 + r / 100);
-    document.getElementById("kdv-add").textContent = `+KDV (%${r}): ${fmt(added)} (KDV: ${fmt(added - amt)})`;
-    document.getElementById("kdv-rem").textContent = `KDV Hariç: ${fmt(removed)} (KDV: ${fmt(amt - removed)})`;
+    document.getElementById("kdv-add").textContent = isTR
+      ? `+KDV (%${r}): ${fmt(added)} (KDV: ${fmt(added - amt)})`
+      : `+VAT (${r}%): ${fmt(added)} (Tax: ${fmt(added - amt)})`;
+    document.getElementById("kdv-rem").textContent = isTR
+      ? `KDV Hariç: ${fmt(removed)} (KDV: ${fmt(amt - removed)})`
+      : `Excl. VAT: ${fmt(removed)} (Tax: ${fmt(amt - removed)})`;
   };
   document.getElementById("kdv-amt").addEventListener("input", calcKdv);
   document.getElementById("kdv-rate").addEventListener("change", calcKdv);

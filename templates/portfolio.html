@@ -263,12 +263,12 @@
     <article class="pf-card" data-cat="web">
       <div class="pf-cover" style="background:linear-gradient(135deg,#4f46e5,#0b132b);">
         <span class="pf-pill">⚡ GERÇEK CANLI PLATFORM • 100/100</span>
-        <div class="pf-cover-title">🚀 Bilwin Apps (25+ Araç, 15 Dil)</div>
+        <div class="pf-cover-title">🧊 Bilwin Apps (3D, PDF, Finans &amp; AI Stüdyosu)</div>
       </div>
       <div class="pf-body">
-        <h3>393 Sayfalık 100/100 Hızlı Web Platformu</h3>
-        <p>Kendi geliştirdiğimiz, Google PageSpeed'de Mobil &amp; Masaüstü 100/100 alan canlı web yazılımımız.</p>
-        <div class="pf-tags"><span class="pf-tag">100/100 Hız</span><span class="pf-tag">15 Dil SEO</span><span class="pf-tag">Özel Yazılım</span></div>
+        <h3>WebGL &amp; WebAssembly Dijital Üretim Platformu</h3>
+        <p>Kendi geliştirdiğimiz, 3D modelleme/rigleme, yerel PDF→Excel ve B2B hesaplama motorlarıyla PageSpeed 100/100 alan canlı web stüdyomuz.</p>
+        <div class="pf-tags"><span class="pf-tag">100/100 Hız</span><span class="pf-tag">WebGL2 &amp; WASM</span><span class="pf-tag">Özel Yazılım</span></div>
         <div class="pf-actions">
           <button class="pf-btn-demo" onclick="openDemo('/tr', 'Bilwin Apps Canlı Platformu')">👀 Canlı İncele</button>
           <a class="pf-btn-wa-sm" href="{{ wa_base }}%C3%96zel%20web%20yaz%C4%B1l%C4%B1m%20projesi%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
@@ -281,10 +281,12 @@
     {% set is_game = ('3d' in app.name.lower()) or ('krystora' in app.name.lower()) or ('oyun' in app.desc.lower()) or ('zombi' in app.desc.lower()) or ('vida' in app.desc.lower()) %}
     <article class="pf-card" data-cat="{{ 'game' if is_game else 'app' }}">
       <div class="pf-app-row">
-        {% if app.image %}
+        {% if app.icon and app.icon.startswith('http') %}
+        <img class="pf-app-icon" src="{{ app.icon }}" alt="{{ app.name }}" loading="lazy" width="64" height="64">
+        {% elif app.image %}
         <img class="pf-app-icon" src="{{ app.image }}" alt="{{ app.name }}" loading="lazy" width="64" height="64">
         {% else %}
-        <div class="pf-app-icon" style="display:grid;place-items:center;background:#0b132b;color:#fff;font-size:28px;">{{ app.icon or '📱' }}</div>
+        <div class="pf-app-icon" style="display:grid;place-items:center;background:#0b132b;color:#fff;font-size:28px;">{{ app.emoji or '📱' }}</div>
         {% endif %}
         <div>
           <span class="pf-tag" style="background:{{ '#fef3c7' if is_game else '#ecfdf5' }};color:{{ '#92400e' if is_game else '#065f46' }};">

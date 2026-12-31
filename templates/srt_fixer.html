@@ -23,7 +23,7 @@
         </div>
       </div>
 
-      <textarea id="srt-input" class="transcript-area" rows="8" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Merhaba dünya!"></textarea>
+      <textarea id="srt-input" class="transcript-area" rows="8" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;{% if lang == 'tr' %}Merhaba dünya!{% else %}Hello world!{% endif %}"></textarea>
 
       <div id="srt-out-wrap" hidden style="margin-top: 16px;">
         <div class="creator-row">
@@ -36,6 +36,8 @@
         </button>
       </div>
     </div>
+
+    {% include "partials/tool_editorial.html" %}
   </div>
 </section>
 {% endblock %}

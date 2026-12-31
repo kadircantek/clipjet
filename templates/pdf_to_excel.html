@@ -143,11 +143,31 @@
       <h2>{% if lang == 'tr' %}Gizli PDF Tablolarını Excel'e Çevirme Rehberi &amp; SSS{% else %}How Local PDF-to-Excel Extraction Works &amp; FAQ{% endif %}</h2>
       <p style="color:var(--muted); font-size:0.92rem; margin-top:8px; line-height:1.6;">
         {% if lang == 'tr' %}
-          Muhasebeciler, e-ticaret satıcıları ve finans ekipleri her ay yüzlerce PDF banka ekstresi, POS mutabakat raporu ve tedarikçi faturasıyla çalışır. Klasik bulut dönüştürücüler bu dosyaları uzak sunuculara yüklerken, <strong>Bilwin Apps PDF → Excel Çıkarıcı</strong> tüm koordinat çözümlemesini WebAssembly / PDF.js ile doğrudan cihazınızda gerçekleştirir.
+          Muhasebeciler, mali müşavirler, e-ticaret satıcıları ve finans ekipleri her ay yüzlerce PDF banka ekstresi, kredi kartı hesap özeti, POS mutabakat raporu ve GİB e-Arşiv / e-Fatura belgesiyle çalışır. Klasik bulut dönüştürücüler IBAN, vergi numarası ve ticari bakiye içeren bu hassas PDF dosyalarını uzak sunuculara yüklerken, <strong>Bilwin Apps PDF → Excel Çıkarıcı</strong> tüm X/Y koordinat çözümlemesini Mozilla PDF.js motoruyla doğrudan kendi cihazınızın belleğinde gerçekleştirir.
         {% else %}
           Bookkeepers, accountants, e-commerce sellers, and operations analysts routinely extract rows from PDF bank statements, vendor invoices, and payroll summaries. Unlike cloud converters that upload sensitive financial records to remote servers, <strong>Bilwin Apps PDF to Excel</strong> parses PDF X/Y text coordinates directly inside your browser and exports UTF-8 BOM spreadsheets compatible with Microsoft Excel, Google Sheets, LibreOffice, and Apple Numbers.
         {% endif %}
       </p>
+      <div style="margin:14px 0; padding:12px 15px; border-radius:11px; background:#0f172a; color:#67e8f9; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.86rem; overflow-x:auto;">
+        {% if lang == 'tr' %}
+        Satır_Kümesi: |Y_i − Y_satır| ≤ Y_Tolerans (px)  |  Yeni_Sütun: (X_i − Sağ_Kenar_{i-1}) &gt; X_Boşluk (px)  |  Çıktı: UTF-8 BOM (\uFEFF) + CSV/TSV
+        {% else %}
+        Row_Cluster: |Y_i − Y_row| ≤ Y_Tolerance (px)  |  Column_Split: (X_i − Prev_Right) &gt; X_Gap (px)  |  Export: UTF-8 BOM (\uFEFF) + CSV/TSV
+        {% endif %}
+      </div>
+      <ol style="margin:0 0 14px 20px; display:grid; gap:7px; color:var(--muted); font-size:0.92rem; line-height:1.6;">
+        {% if lang == 'tr' %}
+        <li><strong>Adım 1 — Yerel PDF Seçimi:</strong> Dijital olarak üretilmiş (metni fareyle seçilebilen) banka ekstresi, e-fatura veya fiyat listesi PDF dosyanızı seçin ya da 'Örnek Banka Ekstresi' ile canlı tabloyu test edin.</li>
+        <li><strong>Adım 2 — Satır ve Sütun Hassasiyeti:</strong> Tablodaki çok kelimeli açıklamalar ayrı sütunlara bölünürse 'Sütun Ayırma Boşluğu (px)' sürgüsünü sağa kaydırın; birbirine yakın rakam sütunlarını ayırmak için sola çekin.</li>
+        <li><strong>Adım 3 — Canlı Hücre Düzenleme &amp; Başlık Temizliği:</strong> 'Tek Hücreli Başlıkları Temizle' butonuyla tablo dışı üst/alt bilgi satırlarını tek tıkla filtreleyin ve istediğiniz hücreye tıklayarak değeri indirmeden önce düzenleyin.</li>
+        <li><strong>Adım 4 — Bölgesel Excel İndirme:</strong> Türkiye ve Avrupa Microsoft Excel sürümleri için 'Noktalı Virgül (;)', Google Sheets ve ABD Excel için 'Virgül (,)' seçip UTF-8 BOM korumalı <code>.CSV</code> dosyanızı indirin.</li>
+        {% else %}
+        <li><strong>Step 1 — Load Local PDF:</strong> Select any digitally generated PDF (bank export, e-invoice, payroll ledger, or price catalog) from your disk — zero network transfer occurs.</li>
+        <li><strong>Step 2 — Tune Coordinate Thresholds:</strong> Increase 'Column Gap Threshold (px)' if multi-word descriptions split into extra columns, or decrease it to separate tightly spaced numeric columns.</li>
+        <li><strong>Step 3 — Clean Headers &amp; Edit Cells Live:</strong> Click 'Filter Non-Table Lines' to strip single-column letterhead rows, and click any cell directly in the preview grid to edit values.</li>
+        <li><strong>Step 4 — Export Regional UTF-8 BOM CSV/TSV:</strong> Pick Comma (,) for US/UK Excel &amp; Google Sheets, Semicolon (;) for EU/Turkish Excel locales, or Copy TSV directly onto your clipboard.</li>
+        {% endif %}
+      </ol>
       <div class="faq-list" style="margin-top:14px;">
         <details class="faq-item">
           <summary><h4>{% if lang == 'tr' %}PDF banka ekstresi ve faturalarım sunucuya yükleniyor mu?{% else %}Are my confidential PDF bank statements uploaded to any server?{% endif %}</h4></summary>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{{ legal_type | upper }} — {{ settings.site_name }} ({{ settings.company_name }}){% endblock %}
-{% block description %}Official {{ legal_type }} policy, cookie disclosure, GDPR/KVKK data protection, and corporate contact information for {{ settings.site_name }} by {{ settings.company_name }}.{% endblock %}
+{% block description %}Official {{ legal_type }} policy, Google Consent Mode v2 cookie disclosure, GDPR/KVKK data protection, and corporate contact information for {{ settings.site_name }} by {{ settings.company_name }}.{% endblock %}
 
 {% block jsonld %}
 <script type="application/ld+json">
@@ -10,6 +10,7 @@
   "@type": "WebPage",
   "name": "{{ legal_type | upper }} - {{ settings.site_name }}",
   "url": "{{ canonical_url }}",
+  "inLanguage": "en",
   "publisher": {
     "@type": "Organization",
     "name": "{{ settings.company_name }}",
@@ -28,74 +29,161 @@
 
 {% block content %}
 <section class="section">
-  <div class="container legal-box" style="max-width:840px; line-height:1.7;">
+  <div class="container legal-box" style="max-width:860px; line-height:1.75;">
     {% if legal_type == "privacy" %}
-      <h1>Privacy Policy &amp; Cookie Disclosure</h1>
-      <p><strong>Last Updated:</strong> December 31, 2026 &nbsp;|&nbsp; <strong>Operator:</strong> {{ settings.company_name }} ({{ settings.brand_suite }})</p>
-      <p>{{ settings.site_name }} (<code>{{ settings.base_url }}</code>) is operated by <strong>{{ settings.company_name }}</strong>, headquartered in Bodrum, Muğla, Türkiye. We build privacy-first browser utilities, 3D graphics tools, financial calculators, and creator software.</p>
+      <h1>Privacy Policy &amp; Cookie Consent Disclosure</h1>
+      <p><strong>Last Updated:</strong> December 31, 2026 &nbsp;|&nbsp; <strong>Data Controller:</strong> {{ settings.company_name }} ({{ settings.brand_suite }})</p>
+      <p><strong>{{ settings.site_name }}</strong> (<code>{{ settings.base_url }}</code>) is engineered and operated by <strong>{{ settings.company_name }}</strong>, an independent software studio headquartered in Bodrum, Muğla, Türkiye (and official Android publisher <strong>BilWin</strong> on Google Play). This Privacy Policy explains what technical data is processed when you visit our website, how our client-side zero-upload tools protect your files, and how you control advertising and analytics cookies under the EU General Data Protection Regulation (GDPR), UK GDPR, California Consumer Privacy Act (CCPA/CPRA), and Turkish Personal Data Protection Law No. 6698 (KVKK).</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">1. 100% Client-Side Local Processing (Zero File Retention)</h2>
-      <p>Our flagship document, 3D, image, and financial tools — including <em>PDF to Excel (CSV)</em>, <em>PDF Merger &amp; JPG to PDF</em>, <em>Pro 3D &amp; .MESHY Studio</em>, <em>3D Character Auto-Rigger</em>, <em>Safe Zone Checker</em>, <em>Image Resizer</em>, and all financial/AI calculators — execute <strong>100% locally inside your web browser</strong> using JavaScript, WebGL, and WebAssembly. Confidential PDFs, bank statements, invoices, images, and 3D models are never uploaded to or stored on our servers.</p>
-      <p>When you use our public social media stream or subtitle utilities, media streams are relayed on the fly from publicly accessible URLs without disk archival, and we never request or store social media account passwords.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">1. 100% Client-Side Local File Execution (Zero Server File Storage)</h2>
+      <p>Our production tools — including <em>Pro 3D &amp; .MESHY Studio</em>, <em>3D Character Auto-Rigger</em>, <em>Private PDF to Excel (CSV) Extractor</em>, <em>Local PDF Merger &amp; Image-to-PDF</em>, <em>Safe Zone Checker</em>, <em>Social Image Resizer &amp; Compressor</em>, <em>SRT Subtitle Time Shifter</em>, and all financial, tax, and AI hardware calculators — execute <strong>100% locally inside your web browser's memory</strong> using JavaScript, WebGL2, WebCrypto, HTML5 Canvas, and WebAssembly.</p>
+      <p>When you open a confidential PDF bank statement, vendor invoice, proprietary 3D character mesh, subtitle script, or photograph in these studio tools, <strong>zero bytes of your file are transmitted to or stored on {{ settings.company_name }} servers</strong>. All file buffers remain inside your own device's RAM and are discarded automatically as soon as you close or refresh the browser tab.</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
-      <p>Third-party vendors, including <strong>Google</strong>, use cookies (such as the Google DoubleClick / advertising cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.</p>
-      <ul style="margin:10px 0 14px 20px;">
-        <li>Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to visitors based on their visit to <code>{{ settings.base_url }}</code> and/or other sites on the Internet.</li>
-        <li>Users may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer"><strong>Google Ads Settings</strong></a> or by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer"><strong>www.aboutads.info</strong></a>.</li>
-        <li>For more details on how Google processes data in advertising and analytics products, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+      <h2 style="margin-top:24px; font-size:1.2rem;">2. Cookie Consent Banner &amp; Google Consent Mode v2</h2>
+      <p>To respect visitor privacy across the European Economic Area (EEA), the United Kingdom, Switzerland, Türkiye, and worldwide, {{ settings.site_name }} implements a transparent <strong>Cookie Consent Banner</strong> integrated with <strong>Google Consent Mode v2</strong> (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code>).</p>
+      <ul style="margin:10px 0 14px 20px; color:var(--muted);">
+        <li><strong>Default Denied Prior to Consent:</strong> Until you explicitly click <em>Accept All</em> on our consent banner, optional advertising and analytics storage signals remain set to <code>denied</code> by default.</li>
+        <li><strong>Necessary Only Option:</strong> Selecting <em>Necessary Only</em> stores only a local preference key (<code>bilwin_cookie_consent=essential</code>) in your browser's <code>localStorage</code> so we remember not to enable personalized tracking cookies on future page loads.</li>
+        <li><strong>Withdraw or Change Consent Anytime:</strong> You can modify or revoke your cookie choice at any moment by clicking the <em>Cookie Settings</em> link in our website footer or clicking <button type="button" class="btn-mini-copy" onclick="if(window.bilwinOpenConsent){window.bilwinOpenConsent();}">🍪 Manage Cookie Preferences</button>.</li>
       </ul>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">3. Analytics &amp; Server Security Logs</h2>
-      <p>We use Google Analytics 4 (GA4) to understand aggregate, anonymized page traffic, browser compatibility, and performance metrics (Core Web Vitals). Standard transient HTTP logs (status codes, user-agent family, and referring page) are used strictly for DDoS protection via Cloudflare and service reliability.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">3. Google AdSense &amp; Third-Party Advertising Disclosures</h2>
+      <p>On eligible editorial and studio tool pages, we partner with third-party advertising networks, including <strong>Google AdSense</strong>, to fund free public access to our software without charging subscription fees.</p>
+      <ul style="margin:10px 0 14px 20px; color:var(--muted);">
+        <li>Third-party vendors, including Google, use cookies (such as the Google advertising / DoubleClick cookie) to serve ads based on a user's prior visits to <code>{{ settings.base_url }}</code> or other websites on the Internet, subject to your consent settings.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve personalized ads (when consented) or non-personalized contextual ads (when personalized ad storage is declined) and to cap ad frequency and combat invalid click fraud.</li>
+        <li>You may opt out of personalized Google advertising at any time via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer"><strong>Google Ads Settings</strong></a>, or opt out of participating third-party ad vendors at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer"><strong>www.aboutads.info/choices</strong></a> and <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer"><strong>www.youronlinechoices.eu</strong></a>.</li>
+        <li>Learn more at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+      </ul>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">4. Your Rights Under GDPR (EEA/UK), CCPA &amp; KVKK (Türkiye)</h2>
-      <p>Visitors in the European Economic Area, United Kingdom, California, and Türkiye (under Law No. 6698 KVKK) have the right to request information regarding data processing, manage browser cookie consent, and request deletion of any voluntary email correspondence sent to us. Contact our Data Protection desk at <strong>{{ settings.contact_email }}</strong>.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">4. Anonymized Performance Telemetry &amp; Edge Security Logs</h2>
+      <p>When analytics consent is granted, we use Google Analytics 4 (GA4) with IP anonymization to measure aggregate page views, browser WebGL compatibility, and Core Web Vitals latency so we can fix bottlenecks. Standard transient HTTP server and CDN security logs (HTTP status code, requested path, user-agent family, and network edge protection against DDoS abuse) are retained strictly for operational security and contain no personal identity profiles.</p>
+
+      <h2 style="margin-top:24px; font-size:1.2rem;">5. Children's Privacy &amp; Your Statutory Data Rights (GDPR / KVKK / CCPA)</h2>
+      <p>Our web engineering and financial utilities are designed for general professional and creator audiences and do not knowingly collect personal information from children under 13 (or under 16 in EEA jurisdictions). Under GDPR Articles 15–22 and Turkish KVKK Article 11, you have the right to request access, rectification, erasure, or restriction regarding any voluntary email correspondence sent to us, and we never sell personal information to data brokers. Direct all privacy inquiries to our Data Protection Desk at <a href="mailto:{{ settings.contact_email }}"><strong>{{ settings.contact_email }}</strong></a>.</p>
 
     {% elif legal_type == "terms" %}
-      <h1>Terms of Service</h1>
-      <p><strong>Effective Date:</strong> December 31, 2026 &nbsp;|&nbsp; <strong>Operator:</strong> {{ settings.company_name }}</p>
-      <p>By accessing or using <strong>{{ settings.site_name }}</strong> (<code>{{ settings.base_url }}</code>), you agree to comply with these Terms of Service and all applicable local and international laws.</p>
+      <h1>Terms of Service &amp; Software Usage Agreement</h1>
+      <p><strong>Effective Date:</strong> December 31, 2026 &nbsp;|&nbsp; <strong>Operator:</strong> {{ settings.company_name }} ({{ settings.brand_suite }})</p>
+      <p>Welcome to <strong>{{ settings.site_name }}</strong> (<code>{{ settings.base_url }}</code>), operated by <strong>{{ settings.company_name }}</strong> (Bodrum, Muğla, Türkiye). By accessing our website or utilizing any browser studio, converter, calculator, or technical guide provided on this domain, you agree to be bound by these Terms of Service and all applicable laws.</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">1. Permitted Use &amp; Intellectual Property</h2>
-      <p>{{ settings.site_name }} provides browser-based 3D conversion/rigging studios, PDF/spreadsheet utilities, financial &amp; developer calculators, and public creator tools free of charge. Where a tool processes external URLs, it is intended strictly for content that you own, have created yourself, or hold explicit license/permission (such as Creative Commons / CC0) to process.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">1. License to Use Browser Production Studios &amp; CC0 Assets</h2>
+      <p>{{ settings.site_name }} grants you a worldwide, royalty-free, non-exclusive license to use our browser-based 3D conversion and mesh-repair studio, 3D character auto-rigger, PDF and CSV document utilities, financial and AI engineering calculators, and creator formatting tools for both personal and commercial projects.</p>
+      <p>You retain 100% ownership and copyright over your own 3D models, PDFs, spreadsheets, images, and subtitle files processed locally in your browser. Built-in motion-capture animation clips bundled inside our 3D Character Auto-Rigger are provided under public-domain / CC0 1.0 terms and may be exported into commercial Unity, Unreal Engine, Godot, or Blender productions without royalty obligations. Where any legacy utility interacts with an external public URL, you represent and warrant that you own the content or hold explicit legal authorization or open license to process it.</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">2. Financial, Accounting &amp; Engineering Calculator Disclaimer</h2>
-      <p>Outputs generated by our calculators (including Seller Fee &amp; Margin, Overtime Pay, Loan/Mortgage &amp; Rent Increase, Crypto/Stock DCA, Tax/VAT, PDF Table Extraction, and AI/LLM Pricing &amp; GPU VRAM Sizing) are provided for <strong>informational estimation and planning purposes only</strong> and do not constitute certified accounting, tax, legal, or investment advice. Always verify critical figures before filing taxes or executing financial transactions.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">2. Financial, Tax, Payroll &amp; Engineering Calculator Disclaimer</h2>
+      <p>All numerical outputs produced by our calculators — including <em>Global Seller Fee &amp; Profit Margin</em>, <em>Loan Amortization &amp; Rent Escalation</em>, <em>Overtime Pay &amp; Hourly Wage</em>, <em>Crypto &amp; Stock DCA</em>, <em>VAT / Percentage Math</em>, <em>Local PDF Table Extraction</em>, and <em>LLM API Token Cost &amp; GPU VRAM Sizing</em> — are supplied strictly for <strong>informational estimation, software modeling, and educational planning purposes</strong>.</p>
+      <p>Nothing on {{ settings.site_name }} constitutes certified public accounting (CPA/SMMM), tax filing, payroll compliance, legal, or investment advice. Marketplace fee schedules, statutory tax brackets, and cloud API token tariffs vary by merchant contract, jurisdiction, and date; always verify final numbers with a qualified accountant, legal counsel, or official vendor invoice before executing financial commitments.</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">3. Prohibited Conduct</h2>
-      <p>Automated scraping, denial-of-service attacks, reverse-engineering service endpoints, or attempting to bypass third-party access controls, paywalls, or private accounts is strictly prohibited.</p>
+      <h2 style="margin-top:24px; font-size:1.2rem;">3. Acceptable Conduct &amp; Prohibited Abuse</h2>
+      <p>You agree not to launch automated denial-of-service floods, vulnerability scans, or high-frequency scraping bots against <code>{{ settings.base_url }}</code> infrastructure; not to frame or clone our proprietary WebGL/3MF/auto-rigging client bundles onto deceptive phishing domains; and not to use any tool on this site to infringe third-party intellectual property, circumvent technological protection measures (DRM/paywalls), or violate platform terms of service.</p>
+
+      <h2 style="margin-top:24px; font-size:1.2rem;">4. "As-Is" Warranty Disclaimer, Liability Limit &amp; Governing Law</h2>
+      <p>All tools and technical guides on {{ settings.site_name }} are provided free of charge on an <strong>"AS IS" and "AS AVAILABLE"</strong> basis without warranties of merchantability, uninterrupted uptime, or fitness for a particular purpose. To the fullest extent permitted by applicable law, {{ settings.company_name }} shall not be liable for indirect, incidental, or consequential damages, data loss from corrupt local files, or business losses arising from reliance on calculator estimates. These Terms are governed by the laws of the Republic of Türkiye, with exclusive venue in the courts of Bodrum, Muğla.</p>
 
     {% elif legal_type == "dmca" %}
-      <h1>DMCA &amp; Copyright Policy</h1>
-      <p>{{ settings.company_name }} respects intellectual property rights worldwide and complies with the Digital Millennium Copyright Act (17 U.S.C. § 512) and equivalent international copyright frameworks.</p>
+      <h1>DMCA &amp; Intellectual Property Compliance Policy</h1>
+      <p><strong>Last Updated:</strong> December 31, 2026 &nbsp;|&nbsp; <strong>Designated IP Desk:</strong> {{ settings.company_name }} ({{ settings.contact_email }})</p>
+      <p><strong>{{ settings.company_name }}</strong> respects the intellectual property rights of creators, 3D artists, software publishers, and media rights holders worldwide, and complies fully with the Digital Millennium Copyright Act (17 U.S.C. § 512), the European Union E-Commerce &amp; Digital Services frameworks, and Turkish Law No. 5846 on Intellectual and Artistic Works (FSEK).</p>
 
-      <h2 style="margin-top:22px; font-size:1.2rem;">1. Zero Hosting &amp; Local Execution Architecture</h2>
-      <p>{{ settings.site_name }} does <strong>not</strong> host, index, archive, or distribute user files or third-party media libraries on its servers. Browser-based tools (PDF, 3D, images) execute exclusively on the end-user's device, and stream inspection tools operate transiently only on user-supplied public links.</p>
-
-      <h2 style="margin-top:22px; font-size:1.2rem;">2. Submitting a Copyright / Domain Exclusion Notice</h2>
-      <p>If you are a copyright owner or authorized representative and wish to report misuse or request domain/URL-level exclusion, please send a written notice to <strong>{{ settings.contact_email }}</strong> containing:</p>
-      <ul style="margin:10px 0 14px 20px;">
-        <li>Identification of the copyrighted work claimed to be affected;</li>
-        <li>The exact source domain or URL you request to restrict;</li>
-        <li>Your full name, organization, physical address, telephone number, and official email address;</li>
-        <li>A good-faith statement under penalty of perjury that you are authorized to act on behalf of the rights holder.</li>
+      <h2 style="margin-top:24px; font-size:1.2rem;">1. Zero-Hosting &amp; Local Client-Side Execution Architecture</h2>
+      <p>{{ settings.site_name }} is a browser-based software utility studio — <strong>not</strong> a file-sharing host, media search index, torrent tracker, or public content archive. We do not host, store, index, catalog, or redistribute user-uploaded 3D models, PDF documents, images, audio files, or video libraries on our servers.</p>
+      <ul style="margin:10px 0 14px 20px; color:var(--muted);">
+        <li>All 16 core studio tools (3D conversion, 3D rigging, PDF-to-Excel, PDF merging, image compression, SRT shifting, and calculators) operate exclusively on files already located on the end-user's local device inside browser RAM.</li>
+        <li>All built-in sample 3D meshes and motion-capture animations shipped for interactive studio testing are either original creations by {{ settings.company_name }} or verified CC0 / permissive open-license assets.</li>
+        <li>By explicit technical policy, {{ settings.site_name }} blocks YouTube video and audio stream downloading in compliance with YouTube Terms of Service.</li>
       </ul>
-      <p>Valid requests are reviewed and actioned within 24–48 business hours.</p>
+
+      <h2 style="margin-top:24px; font-size:1.2rem;">2. How to Submit a Formal Copyright or Domain-Exclusion Notice</h2>
+      <p>If you are a copyright owner or an authorized legal representative and believe any static asset, documentation excerpt, or technical endpoint on <code>{{ settings.base_url }}</code> infringes your copyrighted work — or if you wish to request technical domain/URL blocklisting — please send a written notification to <a href="mailto:{{ settings.contact_email }}"><strong>{{ settings.contact_email }}</strong></a> with the subject line <code>DMCA / Copyright Notice</code> including:</p>
+      <ol style="margin:10px 0 14px 22px; color:var(--muted);">
+        <li><strong>Identification of the Work:</strong> A clear description of the copyrighted work(s) claimed to have been infringed, or a representative list and official registration/publication URL;</li>
+        <li><strong>Exact Location / Identifier:</strong> The specific URL(s) on <code>{{ settings.base_url }}</code> (or source domain pattern requested for technical exclusion) sufficient for our engineers to locate the material;</li>
+        <li><strong>Claimant Contact Information:</strong> Your full legal name, company or studio title, physical mailing address, telephone number, and verifiable corporate email address;</li>
+        <li><strong>Good-Faith &amp; Authority Statements:</strong> A statement that you have a good-faith belief the disputed use is not authorized by the copyright owner, its agent, or the law, followed by a statement made under penalty of perjury that the information in your notice is accurate and that you are the copyright owner or authorized to act on the owner's behalf, accompanied by your physical or electronic signature.</li>
+      </ol>
+
+      <h2 style="margin-top:24px; font-size:1.2rem;">3. Review Timeline &amp; Engineering Action</h2>
+      <p>Complete notices sent to <strong>{{ settings.contact_email }}</strong> are reviewed directly by {{ settings.company_name }} management and engineering within <strong>24 to 48 business hours</strong>, with prompt removal or domain-level technical restriction applied upon verification.</p>
 
     {% else %}
-      <h1>Contact {{ settings.company_name }}</h1>
-      <p>We welcome user feedback, bug reports, B2B software inquiries, advertising partnerships, and legal/copyright correspondence.</p>
-      <ul class="official-list" style="margin:16px 0 20px;">
-        <li><strong>Company:</strong> {{ settings.company_name }} ({{ settings.brand_suite }})</li>
-        <li><strong>Headquarters:</strong> Bodrum, Muğla, Türkiye</li>
-        <li><strong>Official Email:</strong> <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></li>
-        <li><strong>Google Play Publisher:</strong> <a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener">BilWin Official Developer Storefront</a></li>
-        <li><strong>Corporate Profile:</strong> <a href="/about">About {{ settings.company_name }}</a> &nbsp;|&nbsp; <a href="/tr/portfoy">Web &amp; Mobile Portfolio</a></li>
-      </ul>
-      <p>Our engineering and support desk typically responds to email inquiries within 1 business day.</p>
+      <h1>Contact {{ settings.company_name }} ({{ settings.brand_suite }})</h1>
+      <p>Have a technical bug report for our 3D or PDF studios, a B2B custom software development inquiry, an advertising or media partnership proposal, or a privacy/legal question? Our engineering and product desk in Bodrum, Türkiye reads every message directly.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:20px 0;">
+        <div class="pillar-item" style="background:var(--bg);">
+          <strong>🏢 Corporate Identity</strong>
+          <p>{{ settings.company_name }} ({{ settings.brand_suite }} / BilWin)<br>Bodrum, Muğla, Türkiye</p>
+        </div>
+        <div class="pillar-item" style="background:var(--bg);">
+          <strong>✉️ Direct Support &amp; Legal Desk</strong>
+          <p><a href="mailto:{{ settings.contact_email }}" style="color:var(--primary); font-weight:700;">{{ settings.contact_email }}</a><br>Avg. response: within 1 business day</p>
+        </div>
+        <div class="pillar-item" style="background:var(--bg);">
+          <strong>📱 Official App Ecosystem</strong>
+          <p><a href="{{ settings.google_play_dev }}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">Google Play (BilWin) →</a><br><a href="/about" style="color:var(--primary); font-weight:600;">About Us</a> • <a href="/tr/portfoy" style="color:var(--primary); font-weight:600;">Live Portfolio</a></p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:24px; font-size:1.2rem;">Compose a Direct Inquiry (1-Click Email Launcher)</h2>
+      <p>Select an inquiry department and describe your request below — clicking <em>Open in Email Client</em> launches your default mail app pre-addressed to <strong>{{ settings.contact_email }}</strong> with structured routing tags (zero form tracking or third-party CRM storage):</p>
+      <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:18px; margin:12px 0 22px;">
+        <div class="ir-controls">
+          <div>
+            <label class="creator-label" for="ct-dept">Department / Topic:</label>
+            <select id="ct-dept" class="tool-text-input" style="background:#fff;">
+              <option value="[3D / PDF Studio Bug Report]">3D Studio, Auto-Rigger or PDF Tool Feedback</option>
+              <option value="[Calculator / Formula Feedback]">Finance or AI VRAM Calculator Feedback</option>
+              <option value="[B2B Software & App Project]">Custom Web, Mobile App or 3D Game Inquiry</option>
+              <option value="[Advertising & Sponsorship]">Advertising &amp; Brand Partnership</option>
+              <option value="[Privacy / GDPR / Legal]">Privacy (GDPR/KVKK) or Legal / DMCA Notice</option>
+            </select>
+          </div>
+          <div>
+            <label class="creator-label" for="ct-name">Your Name or Organization:</label>
+            <input id="ct-name" type="text" class="tool-text-input" style="background:#fff;" placeholder="e.g. Alex Rivera / Acme Studio" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label class="creator-label" for="ct-body">Message Details (browser/OS if reporting a bug):</label>
+          <textarea id="ct-body" class="transcript-area" rows="4" style="background:#fff; margin-top:6px;" placeholder="Describe your question, feature request, or project scope..."></textarea>
+        </div>
+        <button type="button" id="ct-send-btn" class="btn-play-all" style="margin-top:12px; border:none; cursor:pointer; padding:11px 20px;">
+          ✉️ Open in Email Client ({{ settings.contact_email }})
+        </button>
+      </div>
+
+      <h2 style="margin-top:22px; font-size:1.2rem;">Support &amp; Corporate FAQ</h2>
+      <div class="faq-list" style="margin-top:12px;">
+        <details class="faq-item" open>
+          <summary><h4>How should I report a 3D model (.meshy / GLB / 3MF) or PDF parsing edge case?</h4></summary>
+          <p>Include your browser name/version (e.g., Chrome 131 on Windows 11 or Safari on iOS), approximate file size, and source generator (such as Meshy, Blender, or bank statement layout). Because our tools never upload your files automatically, we only inspect sample files if you voluntarily attach a non-confidential test asset by email.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Does {{ settings.company_name }} accept custom B2B web, mobile app, and 3D Unity development projects?</h4></summary>
+          <p>Yes. You can explore interactive live demos of our commercial web platforms, 10+ published Google Play Android apps, and offline 3D games on our <a href="/tr/portfoy" style="color:var(--primary); font-weight:700;">Live Portfolio Showcase</a> or email us directly with your specifications.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>How do I exercise GDPR, CCPA, or Turkish KVKK data protection rights or manage cookie consent?</h4></summary>
+          <p>You can update or withdraw advertising and analytics cookie permissions instantly using the <em>Cookie Settings</em> link in the footer of every page. For formal statutory data access or deletion requests regarding email correspondence, write to <strong>{{ settings.contact_email }}</strong> with the subject line <code>Privacy / GDPR / KVKK Request</code>; verified requests are answered free of charge within statutory timelines.</p>
+        </details>
+      </div>
+
+      <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("ct-send-btn");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const dept = document.getElementById("ct-dept").value;
+          const name = document.getElementById("ct-name").value.trim();
+          const body = document.getElementById("ct-body").value.trim();
+          const subj = `${dept} ${name ? "— " + name : "Bilwin Apps Inquiry"}`;
+          window.location.href = `mailto:{{ settings.contact_email }}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+        });
+      });
+      </script>
     {% endif %}
-    <p style="margin-top:24px;"><a href="/" class="btn-back">← Back to {{ settings.site_name }}</a></p>
+    <p style="margin-top:24px;"><a href="/" class="btn-back">← Back to {{ settings.site_name }} Studio</a></p>
   </div>
 </section>
 {% endblock %}

@@ -125,9 +125,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const count = words.length;
       const normalSec = Math.round(count / 2.2);
       const fastSec = Math.round(count / 3.0);
-      if (wordsEl) wordsEl.textContent = `${count} words`;
+      const isTr = (document.documentElement.lang || "").startsWith("tr");
+      if (wordsEl) wordsEl.textContent = isTr ? `${count} kelime` : `${count} words`;
       if (normalEl) normalEl.textContent = `Normal: ${normalSec}s`;
-      if (fastEl) fastEl.textContent = `TikTok Fast: ${fastSec}s`;
+      if (fastEl) fastEl.textContent = isTr ? `TikTok Hızlı: ${fastSec}s` : `Fast Pace: ${fastSec}s`;
       if (hookBox && hookFirst3) {
         if (count > 0) {
           hookBox.hidden = false;
@@ -273,11 +274,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const ext = mime === "image/webp" ? "webp" : (mime === "image/png" ? "png" : "jpg");
+        const isTr = (document.documentElement.lang || "").startsWith("tr");
         irPreview.src = url;
         irDownload.href = url;
         irDownload.download = `bilwinapps_${tw}x${th}.${ext}`;
-        irOrigSize.textContent = `Original: ${(origBytes / 1024).toFixed(1)} KB`;
-        irNewSize.textContent = `New: ${(blob.size / 1024).toFixed(1)} KB`;
+        irOrigSize.textContent = `${isTr ? "Orijinal" : "Original"}: ${(origBytes / 1024).toFixed(1)} KB`;
+        irNewSize.textContent = `${isTr ? "Yeni" : "New"}: ${(blob.size / 1024).toFixed(1)} KB`;
         irDims.textContent = `${tw} × ${th} px`;
         irOutput.hidden = false;
       }, mime, q);
@@ -372,6 +374,95 @@ document.addEventListener("DOMContentLoaded", () => {
       srtOutWrap.hidden = false;
     });
   }
+
+  // 12. Local Browser .VTT / .SRT -> Clean Transcript (.TXT) Converter (100% Client-Side Fallback)
+  const localVttIn = document.getElementById("local-vtt-input");
+  const localVttBtn = document.getElementById("local-vtt-convert-btn");
+  if (localVttIn && localVttBtn) {
+    const localVttFile = document.getElementById("local-vtt-file");
+    const localVttWrap = document.getElementById("local-vtt-out-wrap");
+    const localVttOut = document.getElementById("local-vtt-output");
+    const localVttStats = document.getElementById("local-vtt-stats");
+
+    const cleanSubtitlesToPlain = (raw) => {
+      const lines = (raw || "").replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (/^WEBVTT/i.test(line) || /^KIND:/i.test(line) || /^LANGUAGE:/i.test(line) || /^NOTE\b/i.test(line)) continue;
+        if (/^\d+$/.test(line)) continue;
+        if (line.includes("-->")) continue;
+        if (/^\d{1,2}:\d{2}(?::\d{2})?[.,]?\d*\s+/.test(line)) {
+          const stripped = line.replace(/^\d{1,2}:\d{2}(?::\d{2})?[.,]?\d*\s+/, "").trim();
+          if (stripped && out[out.length - 1] !== stripped) out.push(stripped);
+          continue;
+        }
+        const noTags = line.replace(/<[^>]+>/g, "").replace(/\{[^}]+\}/g, "").trim();
+        if (noTags && out[out.length - 1] !== noTags) out.push(noTags);
+      }
+      return out.join(" ").replace(/\s+/g, " ").trim();
+    };
+
+    const runClean = () => {
+      const cleaned = cleanSubtitlesToPlain(localVttIn.value);
+      if (!cleaned) return;
+      localVttOut.value = cleaned;
+      const wc = cleaned.split(/\s+/).filter(Boolean).length;
+      const sec = Math.max(1, Math.round(wc / 2.4));
+      const isTr = (document.documentElement.lang || "").startsWith("tr");
+      if (localVttStats) {
+        localVttStats.textContent = isTr ? `${wc} kelime • ~${sec} sn konuşma` : `${wc} words • ~${sec}s speaking`;
+      }
+      if (localVttWrap) localVttWrap.hidden = false;
+    };
+
+    if (localVttFile) {
+      localVttFile.addEventListener("change", async () => {
+        const f = localVttFile.files && localVttFile.files[0];
+        if (f) {
+          localVttIn.value = await f.text();
+          runClean();
+        }
+      });
+    }
+    localVttBtn.addEventListener("click", runClean);
+  }
+
+  // 13. GDPR / KVKK Cookie Consent & Google Consent Mode v2 Controller
+  const consentBanner = document.getElementById("cookie-consent-banner");
+  const acceptBtn = document.getElementById("cookie-accept-btn");
+  const essentialBtn = document.getElementById("cookie-essential-btn");
+  const openCookieBtn = document.getElementById("open-cookie-settings");
+
+  const applyConsentChoice = (choice) => {
+    try { localStorage.setItem("bilwin_cookie_consent", choice); } catch {}
+    const state = choice === "accepted" ? "granted" : "denied";
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+        analytics_storage: state,
+      });
+    }
+    if (consentBanner) consentBanner.hidden = true;
+  };
+
+  window.bilwinOpenConsent = () => {
+    if (consentBanner) consentBanner.hidden = false;
+  };
+
+  if (consentBanner) {
+    let existing = null;
+    try { existing = localStorage.getItem("bilwin_cookie_consent"); } catch {}
+    if (!existing) {
+      consentBanner.hidden = false;
+    }
+  }
+  if (acceptBtn) acceptBtn.addEventListener("click", () => applyConsentChoice("accepted"));
+  if (essentialBtn) essentialBtn.addEventListener("click", () => applyConsentChoice("essential"));
+  if (openCookieBtn) openCookieBtn.addEventListener("click", () => window.bilwinOpenConsent());
 });
 
 function downloadTextFile(elementId, filename) {

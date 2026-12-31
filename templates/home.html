@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}{{ home_copy.title }}{% endblock %}
+{% block description %}{{ home_copy.description }}{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "{{ settings.company_name }}",
+      "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "BilWin", "{{ settings.site_name }}"],
+      "url": "{{ settings.base_url }}/",
+      "email": "{{ settings.contact_email }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bodrum",
+        "addressRegion": "Muğla",
+        "addressCountry": "TR"
+      },
+      "sameAs": [
+        "{{ settings.google_play_dev }}",
+        "{{ settings.social_tiktok }}"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "{{ settings.site_name }} — {{ home_copy.h1 }}",
+      "url": "{{ canonical_url }}",
+      "inLanguage": "{{ lang }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "{{ settings.company_name }}"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": {{ home_copy.h1 | tojson }},
+      "itemListElement": [
+        {% set ns = namespace(pos=1) %}
+        {% for cat in home_copy.categories %}
+          {% for item in cat.tools %}
+          {
+            "@type": "ListItem",
+            "position": {{ ns.pos }},
+            "name": {{ item.title | tojson }},
+            "url": "{{ settings.base_url }}{{ nav_urls[item.key] }}"
+          }{% if not (loop.last and cat == home_copy.categories[-1]) %},{% endif %}
+          {% set ns.pos = ns.pos + 1 %}
+          {% endfor %}
+        {% endfor %}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for item in home_copy.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | tojson }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.a | tojson }}
+          }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero studio-hero">
+  <div class="container hero-inner">
+    <span class="about-pill" style="margin-bottom:14px;">{{ home_copy.eyebrow }}</span>
+    <h1>{{ home_copy.h1 }}</h1>
+    <p class="hero-sub" style="max-width:780px;">{{ home_copy.subtitle }}</p>
+
+    <div class="studio-cta-row">
+      <a href="{{ nav_urls.studio_3d }}" class="btn-submit studio-btn-primary">{{ home_copy.primary_cta }}</a>
+      <a href="{{ nav_urls.pdf_to_excel }}" class="studio-btn-glass">{{ home_copy.secondary_cta }}</a>
+      <a href="{{ nav_urls.rigger_3d }}" class="studio-btn-glass">{{ home_copy.tertiary_cta }}</a>
+    </div>
+
+    <div class="studio-search-box">
+      <input id="studio-tool-search"
+             type="search"
+             autocomplete="off"
+             placeholder="🔍 {{ home_copy.search_placeholder }}"
+             aria-label="{{ home_copy.search_placeholder }}" />
+    </div>
+
+    <div class="studio-trust-row">
+      {% for badge in home_copy.trust_badges %}
+      <span class="studio-trust-pill">{{ badge }}</span>
+      {% endfor %}
+    </div>
+
+    {% if settings.adsense_client_id and settings.adsense_slot_hero and allow_adsense %}
+    <div class="ad-slot ad-slot-hero">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ settings.adsense_client_id }}"
+           data-ad-slot="{{ settings.adsense_slot_hero }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 4 Categorized Production Suites -->
+<div class="studio-catalog">
+  {% for cat in home_copy.categories %}
+  <section class="section {% if loop.index is even %}section-alt{% endif %} studio-cat-section" id="{{ cat.id }}">
+    <div class="container">
+      <div class="studio-cat-head">
+        <span class="badge-platform">{{ cat.badge }}</span>
+        <h2>{{ cat.title }}</h2>
+        <p>{{ cat.intro }}</p>
+      </div>
+
+      <div class="studio-tool-grid {% if cat.tools | length == 2 %}studio-tool-grid-2{% endif %}">
+        {% for item in cat.tools %}
+        <a href="{{ nav_urls[item.key] }}"
+           class="studio-tool-card"
+           data-tool-search="{{ (item.title ~ ' ' ~ item.tag ~ ' ' ~ item.desc) | lower }}">
+          <div class="studio-card-top">
+            <span class="studio-card-icon">{{ tool_icons[item.key] }}</span>
+            <span class="studio-card-tag">{{ item.tag }}</span>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.desc }}</p>
+          <span class="studio-card-open">
+            {% if lang == 'tr' %}Aracı Aç →{% else %}Open Studio Tool →{% endif %}
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<!-- Zero-Upload Architecture & Privacy Engineering -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">{{ home_copy.arch_h2 }}</h2>
+    <p class="section-intro" style="max-width:760px;">{{ home_copy.arch_intro }}</p>
+    <div class="grid-3">
+      {% for card in home_copy.arch_cards %}
+      <article class="highlight-card">
+        <div class="highlight-icon">{{ card.icon }}</div>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if settings.adsense_client_id and settings.adsense_slot_incontent and allow_adsense %}
+    <div class="ad-slot ad-slot-wide">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ settings.adsense_client_id }}"
+           data-ad-slot="{{ settings.adsense_slot_incontent }}"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 3-Step Workflow -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{{ home_copy.workflow_h2 }}</h2>
+    <div class="grid-3" style="margin-top:24px;">
+      {% for step in home_copy.workflow_steps %}
+      <div class="step-card">
+        <div class="step-num">{{ loop.index }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured Engineering & Production Guides -->
+{% if studio_guides %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="play-header" style="margin-bottom:20px;">
+      <h2 style="font-size:1.55rem;">📚 {{ home_copy.guides_h2 }}</h2>
+      <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="btn-play-all">{{ home_copy.guides_cta }}</a>
+    </div>
+    <div class="guide-list-grid">
+      {% for g in studio_guides[:6] %}
+      <a href="{% if lang == 'tr' %}/tr/rehberler/{{ g.slug }}{% else %}/guides/{{ g.slug }}{% endif %}" class="guide-article-card">
+        <span class="badge-platform" style="align-self:flex-start;">{{ g.badge }}</span>
+        <h3 style="font-size:1.08rem; line-height:1.35;">{{ g.title }}</h3>
+        <p>{{ g.description }}</p>
+        <span class="play-cta">{% if lang == 'tr' %}Rehberi Oku →{% else %}Read Technical Guide →{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Studio FAQ Accordion -->
+<section class="section">
+  <div class="container faq-wrap">
+    <h2 class="section-title">{{ home_copy.faq_h2 }}</h2>
+    <div class="faq-list">
+      {% for item in home_copy.faqs %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary><h4>{{ item.q }}</h4></summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const searchIn = document.getElementById("studio-tool-search");
+  if (!searchIn) return;
+  const sections = Array.from(document.querySelectorAll(".studio-cat-section"));
+  searchIn.addEventListener("input", () => {
+    const q = searchIn.value.trim().toLowerCase();
+    sections.forEach((sec) => {
+      let visibleInSec = 0;
+      sec.querySelectorAll(".studio-tool-card").forEach((card) => {
+        const hay = card.getAttribute("data-tool-search") || "";
+        const match = !q || hay.includes(q);
+        card.style.display = match ? "flex" : "none";
+        if (match) visibleInSec++;
+      });
+      sec.style.display = visibleInSec > 0 ? "" : "none";
+    });
+  });
+});
+</script>
+{% endblock %}

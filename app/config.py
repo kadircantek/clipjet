@@ -19,6 +19,7 @@ class Settings:
     adsense_slot_hero: str = os.getenv("ADSENSE_SLOT_HERO", "")
     adsense_slot_incontent: str = os.getenv("ADSENSE_SLOT_INCONTENT", "")
     adsense_slot_footer: str = os.getenv("ADSENSE_SLOT_FOOTER", "")
+    adsense_safe_mode: bool = os.getenv("ADSENSE_SAFE_MODE", "true").lower() not in ("0", "false", "no")
     ga4_id: str = os.getenv("GA4_ID", "G-0RNXJ8XW4T")
     gtm_id: str = os.getenv("GTM_ID", "")
     clarity_id: str = os.getenv("CLARITY_ID", "")
@@ -131,6 +132,50 @@ SUPPORTED_LANGS: dict[str, str] = {
 }
 
 RTL_LANGS: set[str] = {"ar"}
+
+# Languages with 100% full-body native editorial localization (zero language mismatch)
+INDEXED_LANGS: dict[str, str] = {
+    "en": "English",
+    "tr": "Türkçe",
+}
+
+# 100% client-side, zero-upload, copyright-safe production & engineering tools
+ADSENSE_SAFE_TOOLS: tuple[str, ...] = (
+    "studio_3d",
+    "rigger_3d",
+    "pdf_to_excel",
+    "pdf_tools",
+    "fee_calc",
+    "ai_cost_calc",
+    "loan_calc",
+    "overtime_calc",
+    "crypto_dca",
+    "quick_calc",
+    "safe_zone",
+    "image_resizer",
+    "srt_fixer",
+    "char_counter",
+    "wa_qr",
+    "fonts",
+)
+
+# Server-side media extraction routes kept HTTP 200 for existing YouTube/external links,
+# but isolated via noindex,nofollow + zero AdSense scripts + excluded from sitemap/nav/footer.
+ISOLATED_MEDIA_TOOLS: set[str] = {
+    "video",
+    "tiktok",
+    "bluesky",
+    "threads",
+    "rednote",
+    "kick",
+    "instagram",
+    "twitter",
+    "reddit",
+    "pinterest",
+    "mp3",
+    "thumbnail",
+    "transcript",
+}
 
 TOOLS: dict[str, dict[str, str]] = {
     "video": {"slug": "", "icon": "🎬", "badge": "All"},

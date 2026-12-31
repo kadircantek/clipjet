@@ -46,7 +46,7 @@
         <div class="stats-bar" id="hook-stats" style="margin-top: 10px;">
           <span class="stat-pill" id="hook-words">0 {% if lang == 'tr' %}kelime{% else %}words{% endif %}</span>
           <span class="stat-pill" id="hook-normal">Normal: 0s</span>
-          <span class="stat-pill stat-er" id="hook-fast">TikTok Hızlı: 0s</span>
+          <span class="stat-pill stat-er" id="hook-fast">{% if lang == 'tr' %}TikTok Hızlı: 0s{% else %}Fast Pace: 0s{% endif %}</span>
         </div>
         <div id="hook-preview-box" class="hook-box" hidden>
           <small>{% if lang == 'tr' %}🔥 İlk 3 Saniyede Duyulacak Giriş (Hook):{% else %}🔥 First 3 Seconds Spoken (Hook):{% endif %}</small>
@@ -84,6 +84,10 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="container tool-wrap" style="margin-top:26px;">
+    {% include "partials/tool_editorial.html" %}
   </div>
 </section>
 {% endblock %}

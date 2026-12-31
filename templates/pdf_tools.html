@@ -38,32 +38,14 @@
       </button>
     </div>
 
-    <!-- SEO FAQ & Thematic Internal Links -->
-    <div class="about-card">
-      <h2>{% if lang == 'tr' %}PDF Birleştirme &amp; JPG → PDF Hakkında Sık Sorulanlar{% else %}PDF Tools FAQ{% endif %}</h2>
-      <div class="faq-list" style="margin-top:12px;">
-        <details class="faq-item">
-          <summary><h4>{% if lang == 'tr' %}PDF dosyalarım sunucuya yükleniyor mu?{% else %}Are my PDF files uploaded to a server?{% endif %}</h4></summary>
-          <p>{% if lang == 'tr' %}Hayır. Tüm birleştirme ve dönüştürme işlemleri doğrudan kendi tarayıcınızda (pdf-lib) yapılır; belgeleriniz cihazınızdan dışarı çıkmaz.{% else %}No. Merging and image-to-PDF conversion run 100% locally in your browser; files never leave your device.{% endif %}</p>
-        </details>
-        <details class="faq-item">
-          <summary><h4>{% if lang == 'tr' %}Fotoğrafları tek PDF yapmak için sınır var mı?{% else %}Is there a limit on merging photos into PDF?{% endif %}</h4></summary>
-          <p>{% if lang == 'tr' %}Üyelik veya günlük kota sınırı yoktur. İstediğiniz kadar JPG ve PNG fotoğrafı seçip tek seferde çok sayfalı PDF oluşturabilirsiniz.{% else %}No registration or daily cap. Select multiple JPG or PNG images and combine them into one multi-page PDF instantly.{% endif %}</p>
-        </details>
-      </div>
-      <div class="footer-links" style="justify-content:flex-start; margin-top:16px; margin-bottom:0; font-size:0.9rem;">
-        <a href="{{ nav_urls.image_resizer }}" class="btn-mini-copy">🖼️ {{ t.nav.image_resizer }}</a>
-        <a href="{{ nav_urls.wa_qr }}" class="btn-mini-copy">📲 {{ t.nav.wa_qr }}</a>
-        <a href="{{ nav_urls.quick_calc }}" class="btn-mini-copy">🧮 {{ t.nav.quick_calc }}</a>
-        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="btn-mini-copy">📚 {% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
-      </div>
-    </div>
+    {% include "partials/tool_editorial.html" %}
   </div>
 </section>
 
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  const isTR = {{ 'true' if lang == 'tr' else 'false' }};
   const savePdf = (bytes, name) => {
     const blob = new Blob([bytes], { type: "application/pdf" });
     const a = document.createElement("a");
@@ -86,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   mergeBtn.addEventListener("click", async () => {
     if (pdfFiles.length < 2 || !window.PDFLib) return;
-    mergeSt.textContent = "⏳ Merging PDFs...";
+    mergeSt.textContent = isTR ? "⏳ PDF dosyaları birleştiriliyor..." : "⏳ Merging PDFs...";
     try {
       const merged = await PDFLib.PDFDocument.create();
       for (const f of pdfFiles) {
@@ -95,9 +77,9 @@ document.addEventListener("DOMContentLoaded", () => {
         pages.forEach((p) => merged.addPage(p));
       }
       savePdf(await merged.save(), "bilwinapps_merged.pdf");
-      mergeSt.textContent = "✅ Merged PDF downloaded!";
+      mergeSt.textContent = isTR ? "✅ Birleştirilmiş PDF indirildi!" : "✅ Merged PDF downloaded!";
     } catch {
-      mergeSt.textContent = "⚠️ Could not merge one of the PDF files (encrypted/corrupt).";
+      mergeSt.textContent = isTR ? "⚠️ PDF dosyalarından biri şifreli veya bozuk olduğu için birleştirilemedi." : "⚠️ Could not merge one of the PDF files (encrypted/corrupt).";
     }
   });
 
@@ -108,13 +90,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   imgIn.addEventListener("change", () => {
     imgFiles = Array.from(imgIn.files || []);
-    imgSt.textContent = imgFiles.length ? `✅ ${imgFiles.length} image(s) selected.` : "";
+    imgSt.textContent = imgFiles.length ? (isTR ? `✅ ${imgFiles.length} görsel seçildi.` : `✅ ${imgFiles.length} image(s) selected.`) : "";
     imgBtn.hidden = imgFiles.length < 1;
   });
 
   imgBtn.addEventListener("click", async () => {
     if (!imgFiles.length || !window.PDFLib) return;
-    imgSt.textContent = "⏳ Building PDF...";
+    imgSt.textContent = isTR ? "⏳ PDF oluşturuluyor..." : "⏳ Building PDF...";
     try {
       const pdfDoc = await PDFLib.PDFDocument.create();
       for (const f of imgFiles) {
@@ -124,9 +106,9 @@ document.addEventListener("DOMContentLoaded", () => {
         page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
       }
       savePdf(await pdfDoc.save(), "bilwinapps_images.pdf");
-      imgSt.textContent = "✅ Image PDF downloaded!";
+      imgSt.textContent = isTR ? "✅ Görsel PDF'i indirildi!" : "✅ Image PDF downloaded!";
     } catch {
-      imgSt.textContent = "⚠️ Please select standard JPG or PNG images.";
+      imgSt.textContent = isTR ? "⚠️ Lütfen standart JPG veya PNG görselleri seçin." : "⚠️ Please select standard JPG or PNG images.";
     }
   });
 });

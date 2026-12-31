@@ -34,8 +34,46 @@
 
     <div id="result-area" class="result-area"></div>
 
-    <!-- Hero Ad Slot (Sadece ADSENSE_CLIENT_ID tanımlıysa gösterilir) -->
-    {% if settings.adsense_client_id and settings.adsense_slot_hero %}
+    {% if tool == 'transcript' %}
+    <!-- 100% Local Browser VTT / SRT / Timestamped Text Cleaner (Always Works Offline & Bypass Cloud IP Walls) -->
+    <div class="result-card" style="max-width:740px; margin:20px auto 0; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <strong style="font-size:1rem;">📝 {% if lang == 'tr' %}%100 Tarayıcı İçi Yerel Altyazı (.SRT / .VTT / Zaman Kodlu Metin) Temizleyici{% else %}100% Local Subtitle (.SRT / .VTT / Timestamped Copy) → Clean Text Converter{% endif %}</strong>
+        <span class="badge-engage">🔒 {% if lang == 'tr' %}Sunucusuz • Her Zaman Çalışır{% else %}Zero Upload • Always Works{% endif %}</span>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+        {% if lang == 'tr' %}
+        Bulut IP engeli olan platformlarda (ör. YouTube "Transkripti göster" panelinden kopyaladığınız zaman kodlu metni veya .SRT / .VTT dosyanızı) aşağıya yükleyin; zaman damgaları anında temizlenip düz metne (.TXT) dönüştürülsün:
+        {% else %}
+        If a platform blocks cloud-server requests, upload any <code>.SRT</code> / <code>.VTT</code> file or paste timestamped lines copied from YouTube's "Show transcript" panel to strip timecodes into clean prose locally:
+        {% endif %}
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <label class="sz-upload-btn" style="padding:8px 14px; font-size:0.85rem;">
+          📂 {% if lang == 'tr' %}.SRT / .VTT Seç{% else %}Load .SRT / .VTT{% endif %}
+          <input type="file" id="local-vtt-file" accept=".srt,.vtt,.txt" hidden />
+        </label>
+        <button type="button" id="local-vtt-convert-btn" class="btn-play-all" style="border:none; cursor:pointer;">
+          ⚡ {% if lang == 'tr' %}Zaman Kodlarını Temizle{% else %}Strip Timestamps to Clean Text{% endif %}
+        </button>
+        <span id="local-vtt-stats" class="stat-pill" style="font-size:0.78rem;"></span>
+      </div>
+      <textarea id="local-vtt-input" class="transcript-area" rows="4" placeholder="{% if lang == 'tr' %}0:00 Merhaba arkadaşlar... veya .SRT / .VTT içeriğini buraya yapıştırın{% else %}0:00 Welcome back... or paste raw .SRT / .VTT subtitles here{% endif %}"></textarea>
+      <div id="local-vtt-out-wrap" hidden style="margin-top:12px;">
+        <div class="creator-row">
+          <span class="creator-label">✅ {% if lang == 'tr' %}Temizlenmiş Düz Metin:{% else %}Cleaned Plain Transcript:{% endif %}</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-mini-copy" data-copy-target="local-vtt-output">{% if lang == 'tr' %}Kopyala{% else %}Copy{% endif %}</button>
+            <button type="button" class="btn-mini-copy" onclick="downloadTextFile('local-vtt-output', 'bilwinapps_clean_transcript.txt')">⬇ .TXT</button>
+          </div>
+        </div>
+        <textarea id="local-vtt-output" class="transcript-area" rows="5" readonly></textarea>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Hero Ad Slot (Sadece ADSENSE_CLIENT_ID ve allow_adsense aktifse gösterilir) -->
+    {% if settings.adsense_client_id and settings.adsense_slot_hero and allow_adsense %}
     <div class="ad-slot ad-slot-hero">
       <ins class="adsbygoogle"
            style="display:block"
@@ -112,7 +150,7 @@
       </div>
 
       <!-- In-Content Ad Slot -->
-      {% if settings.adsense_client_id and settings.adsense_slot_incontent %}
+      {% if settings.adsense_client_id and settings.adsense_slot_incontent and allow_adsense %}
       <div class="ad-slot ad-slot-wide">
         <ins class="adsbygoogle"
              style="display:block"

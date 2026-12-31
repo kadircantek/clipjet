@@ -178,6 +178,24 @@
           Whether you sell SaaS subscriptions via Stripe or LemonSqueezy, handmade goods on Etsy, physical products on Shopify and Amazon, or mobile games on Google Play and the Apple App Store, stacking percentage fees plus fixed per-order charges can quietly erode your unit economics — especially on $5–$20 micro-transactions.
         {% endif %}
       </p>
+      <div style="margin:14px 0; padding:12px 15px; border-radius:11px; background:#0f172a; color:#67e8f9; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.86rem; overflow-x:auto;">
+        {% if lang == 'tr' %}
+        Net_Tahsilat = Brüt × (1 − Oran) − Sabit  |  Ters_Brüt_Fiyat = (Hedef_Net + Sabit) ÷ (1 − Oran)  |  Net_Kâr_Marjı = (Net_Tahsilat − COGS) ÷ Brüt
+        {% else %}
+        Net_Payout = Gross × (1 − Rate) − Fixed  |  Reverse_Gross = (Target_Net + Fixed) ÷ (1 − Rate)  |  Net_Margin = (Net_Payout − COGS) ÷ Gross
+        {% endif %}
+      </div>
+      <ol style="margin:0 0 14px 20px; display:grid; gap:7px; color:var(--muted); font-size:0.92rem; line-height:1.6;">
+        {% if lang == 'tr' %}
+        <li><strong>1. Mod Seçimi:</strong> Mevcut satış fiyatınızdan elinize ne kalacağını görmek için <em>Satış Fiyatı → Net Kazanç</em> modunu; bankanıza net geçmesini istediğiniz tutar için müşteriye kesilecek faturayı bulmak için <em>Hedef Net → İstenmesi Gereken Fiyat</em> modunu seçin.</li>
+        <li><strong>2. Maliyet (COGS) Girişi:</strong> Ürün tedarik, üretim, kargo ve paketleme maliyetinizi COGS kutusuna girerek komisyon sonrası gerçek net kâr marjınızı doğrulayın.</li>
+        <li><strong>3. Çoklu Kanal Kıyaslaması:</strong> Aşağıdaki 9 satırlık karşılaştırma matrisinden Stripe, PayPal, Etsy, Shopify, Amazon, Google Play (%15 / %30) ve LemonSqueezy net kârlılıklarını tek bakışta kıyaslayın.</li>
+        {% else %}
+        <li><strong>1. Pick Forward or Reverse Mode:</strong> Choose <em>Sale Price → Net Payout</em> to audit existing checkout pricing, or switch to <em>Target Net → Price to Charge</em> when invoicing clients so processor fees never come out of your pocket.</li>
+        <li><strong>2. Include Landed COGS:</strong> Enter unit manufacturing, fulfillment, or hosting cost in COGS to inspect true after-fee Net Profit and percentage margin.</li>
+        <li><strong>3. Benchmark 9 Channels Side by Side:</strong> Review the live matrix above to compare direct Stripe/Shopify checkout against Merchant-of-Record (LemonSqueezy), marketplaces (Etsy/Amazon), and mobile app stores (15% vs 30%).</li>
+        {% endif %}
+      </ol>
       <div class="faq-list" style="margin-top:14px;">
         <details class="faq-item">
           <summary><h4>{% if lang == 'tr' %}"Hedef Net → İstenmesi Gereken Fiyat" modu ne işe yarar?{% else %}How does Reverse Target Net Pricing work?{% endif %}</h4></summary>

@@ -8,7 +8,7 @@
   <link rel="manifest" href="/static/manifest.json" />
   <title>{% block title %}{{ t.tools[tool].title }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ t.tools[tool].description }}{% endblock %}" />
-  <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large, max-snippet:-1{% endblock %}" />
+  <meta name="robots" content="{% block robots %}{{ robots_meta | default('index, follow, max-image-preview:large, max-snippet:-1') }}{% endblock %}" />
   <link rel="canonical" href="{{ canonical_url }}" />
   <link rel="alternate" type="text/plain" href="{{ settings.base_url }}/llms.txt" title="LLM &amp; AI Directory" />
 
@@ -65,10 +65,10 @@
         }
       },
       {
-        "@type": "WebApplication",
-        "name": "{{ settings.site_name }} - {{ t.tools[tool].h1 }}",
+        "@type": "SoftwareApplication",
+        "name": {{ (settings.site_name ~ " - " ~ t.tools[tool].h1) | tojson }},
         "url": "{{ canonical_url }}",
-        "applicationCategory": "MultimediaApplication",
+        "applicationCategory": "{{ tool_editorial.app_category if tool_editorial else 'MultimediaApplication' }}",
         "operatingSystem": "All",
         "inLanguage": "{{ lang }}",
         "creator": {
@@ -81,11 +81,11 @@
           "price": "0",
           "priceCurrency": "USD"
         }
-      },
+      }{% if tool_editorial and tool_editorial.faqs %},
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {% for item in t.faq["items"] %}
+          {% for item in tool_editorial.faqs %}
           {
             "@type": "Question",
             "name": {{ item.q | tojson }},
@@ -96,29 +96,46 @@
           }{% if not loop.last %},{% endif %}
           {% endfor %}
         ]
-      }
+      }{% endif %}
     ]
   }
   </script>
   {% endblock %}
 
-  <link rel="preload" href="/static/css/style.css?v=4" as="style" />
-  <link rel="stylesheet" href="/static/css/style.css?v=4" />
+  <link rel="preload" href="/static/css/style.css?v=5" as="style" />
+  <link rel="stylesheet" href="/static/css/style.css?v=5" />
   {% block extra_head %}{% endblock %}
-  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
-  <script src="/static/js/app.js?v=2" defer></script>
 
-  {% if settings.adsense_client_id %}
+  <!-- Google Consent Mode v2 (GDPR / EEA / UK / KVKK Default Prior to User Choice) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem("bilwin_cookie_consent"); } catch (e) {}
+      var state = (saved === "accepted") ? "granted" : "denied";
+      gtag("consent", "default", {
+        "ad_storage": state,
+        "ad_user_data": state,
+        "ad_personalization": state,
+        "analytics_storage": state,
+        "wait_for_update": 500
+      });
+    })();
+  </script>
+
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="/static/js/app.js?v=3" defer></script>
+
+  {% if settings.adsense_client_id and allow_adsense %}
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ settings.adsense_client_id }}" crossorigin="anonymous"></script>
   {% endif %}
 
   {% if settings.ga4_id %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.ga4_id }}"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', '{{ settings.ga4_id }}');
+    gtag('config', '{{ settings.ga4_id }}', { 'anonymize_ip': true });
   </script>
   {% endif %}
 
@@ -131,18 +148,29 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ nav_urls.video }}" class="brand">
-        <span class="brand-badge">▶</span>
+      <a href="{{ home_url }}" class="brand">
+        <span class="brand-badge">🧊</span>
         <span class="brand-name">{{ settings.site_name }}</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary">
+        {% if settings.adsense_safe_mode %}
+        <a href="{{ home_url }}" class="nav-link {% if is_studio_home %}active{% endif %}">{% if lang == 'tr' %}Stüdyo{% else %}Studio{% endif %}</a>
+        <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if tool == 'studio_3d' and not is_studio_home %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
+        <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
+        <a href="{{ nav_urls.pdf_to_excel }}" class="nav-link {% if tool == 'pdf_to_excel' %}active{% endif %}">📊 {{ t.nav.pdf_to_excel }}</a>
+        <a href="{{ nav_urls.fee_calc }}" class="nav-link {% if tool == 'fee_calc' %}active{% endif %}">💳 {{ t.nav.fee_calc }}</a>
+        <a href="{{ nav_urls.ai_cost_calc }}" class="nav-link {% if tool == 'ai_cost_calc' %}active{% endif %}">🤖 {{ t.nav.ai_cost_calc }}</a>
+        <a href="{{ nav_urls.pdf_tools }}" class="nav-link {% if tool == 'pdf_tools' %}active{% endif %}">📄 {{ t.nav.pdf_tools }}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}" class="nav-link {% if is_guides_page %}active{% endif %}">📚 {% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
+        {% else %}
         <a href="{{ nav_urls.video }}" class="nav-link {% if tool == 'video' %}active{% endif %}">{{ t.nav.video }}</a>
         <a href="{{ nav_urls.tiktok }}" class="nav-link {% if tool == 'tiktok' %}active{% endif %}">{{ t.nav.tiktok }}</a>
         <a href="{{ nav_urls.studio_3d }}" class="nav-link {% if tool == 'studio_3d' %}active{% endif %}">🧊 {{ t.nav.studio_3d }}</a>
         <a href="{{ nav_urls.rigger_3d }}" class="nav-link {% if tool == 'rigger_3d' %}active{% endif %}">🦴 {{ t.nav.rigger_3d }}</a>
         <a href="{{ nav_urls.transcript }}" class="nav-link {% if tool == 'transcript' %}active{% endif %}">{{ t.nav.transcript }}</a>
         <a href="{{ nav_urls.mp3 }}" class="nav-link {% if tool == 'mp3' %}active{% endif %}">{{ t.nav.mp3 }}</a>
+        {% endif %}
       </nav>
 
       <div class="lang-dropdown">
@@ -150,7 +178,7 @@
           🌐 {{ languages[lang] }} ▾
         </button>
         <div class="lang-menu" id="langMenu" hidden>
-          {% for code, label in languages.items() %}
+          {% for code, label in ui_languages.items() %}
           <a href="{{ lang_urls[code] }}" class="lang-item {% if code == lang %}active{% endif %}">{{ label }}</a>
           {% endfor %}
         </div>
@@ -194,7 +222,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      {% if settings.adsense_client_id and settings.adsense_slot_footer %}
+      {% if settings.adsense_client_id and settings.adsense_slot_footer and allow_adsense %}
       <div class="ad-slot ad-slot-wide">
         <ins class="adsbygoogle"
              style="display:block"
@@ -207,42 +235,30 @@
       {% endif %}
 
       <div class="footer-links">
-        <a href="{{ nav_urls.tiktok }}">{{ t.nav.tiktok }}</a>
-        <a href="{{ nav_urls.bluesky }}">{{ t.nav.bluesky }}</a>
-        <a href="{{ nav_urls.threads }}">{{ t.nav.threads }}</a>
-        <a href="{{ nav_urls.rednote }}">{{ t.nav.rednote }}</a>
-        <a href="{{ nav_urls.kick }}">{{ t.nav.kick }}</a>
-        <a href="{{ nav_urls.instagram }}">{{ t.nav.instagram }}</a>
-        <a href="{{ nav_urls.twitter }}">{{ t.nav.twitter }}</a>
-        <a href="{{ nav_urls.reddit }}">{{ t.nav.reddit }}</a>
-        <a href="{{ nav_urls.pinterest }}">{{ t.nav.pinterest }}</a>
-        <a href="{{ nav_urls.mp3 }}">{{ t.nav.mp3 }}</a>
-        <a href="{{ nav_urls.thumbnail }}">{{ t.nav.thumbnail }}</a>
-        <a href="{{ nav_urls.transcript }}">{{ t.nav.transcript }}</a>
-        <a href="{{ nav_urls.safe_zone }}">{{ t.nav.safe_zone }}</a>
-        <a href="{{ nav_urls.fonts }}">{{ t.nav.fonts }}</a>
-        <a href="{{ nav_urls.char_counter }}">{{ t.nav.char_counter }}</a>
-        <a href="{{ nav_urls.image_resizer }}">{{ t.nav.image_resizer }}</a>
-        <a href="{{ nav_urls.wa_qr }}">{{ t.nav.wa_qr }}</a>
-        <a href="{{ nav_urls.srt_fixer }}">{{ t.nav.srt_fixer }}</a>
-        <a href="{{ nav_urls.studio_3d }}">{{ t.nav.studio_3d }}</a>
-        <a href="{{ nav_urls.rigger_3d }}">{{ t.nav.rigger_3d }}</a>
-        <a href="{{ nav_urls.pdf_to_excel }}">{{ t.nav.pdf_to_excel }}</a>
-        <a href="{{ nav_urls.fee_calc }}">{{ t.nav.fee_calc }}</a>
-        <a href="{{ nav_urls.ai_cost_calc }}">{{ t.nav.ai_cost_calc }}</a>
-        <a href="{{ nav_urls.pdf_tools }}">{{ t.nav.pdf_tools }}</a>
-        <a href="{{ nav_urls.overtime_calc }}">{{ t.nav.overtime_calc }}</a>
-        <a href="{{ nav_urls.loan_calc }}">{{ t.nav.loan_calc }}</a>
-        <a href="{{ nav_urls.crypto_dca }}">{{ t.nav.crypto_dca }}</a>
-        <a href="{{ nav_urls.quick_calc }}">{{ t.nav.quick_calc }}</a>
+        {% if settings.adsense_safe_mode %}
+          {% for skey in safe_tool_keys %}
+          <a href="{{ nav_urls[skey] }}">{{ t.nav[skey] }}</a>
+          {% endfor %}
+        {% else %}
+          {% for skey in nav_urls %}
+          {% if skey != 'video' %}
+          <a href="{{ nav_urls[skey] }}">{{ t.nav[skey] }}</a>
+          {% endif %}
+          {% endfor %}
+        {% endif %}
       </div>
+
       <div class="footer-links footer-legal">
-        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}">{% if lang == 'tr' %}Rehberler{% else %}Guides{% endif %}</a>
+        <a href="{% if lang == 'tr' %}/tr/rehberler{% else %}/guides{% endif %}">{% if lang == 'tr' %}Teknik Rehberler{% else %}Engineering Guides{% endif %}</a>
         <a href="{% if lang == 'tr' %}/tr/hakkimizda{% else %}/about{% endif %}">{% if lang == 'tr' %}Hakkımızda ({{ settings.brand_suite }}){% else %}About {{ settings.brand_suite }}{% endif %}</a>
+        <a href="/tr/portfoy">{% if lang == 'tr' %}Canlı Portföy{% else %}Portfolio &amp; Demos{% endif %}</a>
         <a href="/privacy">{{ t.footer.privacy }}</a>
         <a href="/terms">{{ t.footer.terms }}</a>
         <a href="/dmca">{{ t.footer.dmca }}</a>
         <a href="/contact">{{ t.footer.contact }}</a>
+        <button type="button" class="cookie-pref-btn" id="open-cookie-settings">
+          🍪 {% if lang == 'tr' %}Çerez Tercihleri{% else %}Cookie Settings{% endif %}
+        </button>
       </div>
 
       <div class="bilwin-badge">
@@ -254,57 +270,40 @@
         <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">@bilwin_inc</a>
       </div>
 
+      {% if settings.adsense_safe_mode %}
+      <p class="footer-disclaimer">
+        {% if lang == 'tr' %}
+        Bilwin Apps; 3D grafik dönüştürme ve karakter rigleme, yerel PDF/Excel belge işleme, finans ve yapay zeka hesaplama motorlarını %100 tarayıcınızda çalıştıran gizlilik odaklı bir dijital üretim stüdyosudur.
+        {% else %}
+        Bilwin Apps is a privacy-first browser production studio executing 3D mesh &amp; rigging kernels, private PDF/Excel table extraction, and B2B finance/AI calculators 100% locally on your device.
+        {% endif %}
+      </p>
+      {% else %}
       <p class="footer-disclaimer">{{ t.ui.disclaimer_short }}</p>
+      {% endif %}
       <p class="footer-copy">© 2026 {{ settings.company_name }} / {{ settings.brand_suite }}. {{ t.footer.copyright }}</p>
     </div>
   </footer>
-  <script>
-    (function(){
-      try {
-        var loc = window.location;
-        if (!loc || loc.pathname.indexOf('/admin') === 0) return;
-        var sk = 'bw_sid_v2', sid = '';
-        try {
-          sid = sessionStorage.getItem(sk) || '';
-          if (!sid) {
-            sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-            sessionStorage.setItem(sk, sid);
-          }
-        } catch (e) { sid = 'ns' + Date.now().toString(36).slice(-6); }
-        var ow = 0;
-        try { ow = localStorage.getItem('bw_ignore_me') === '1' ? 1 : 0; } catch (e) {}
-        var wd = (navigator && navigator.webdriver) ? 1 : 0;
-        var t0 = Date.now(), sentEng = false;
-        function send(ev) {
-          try {
-            var dur = Math.round((Date.now() - t0) / 1000);
-            var body = JSON.stringify({
-              p: loc.pathname,
-              q: loc.search || '',
-              r: document.referrer || '',
-              s: sid,
-              ev: ev,
-              d: dur,
-              wd: wd,
-              ow: ow,
-              l: (navigator && navigator.language) || ''
-            });
-            if (navigator && navigator.sendBeacon) {
-              navigator.sendBeacon('/api/pulse', body);
-            } else {
-              fetch('/api/pulse', { method: 'POST', body: body, keepalive: true }).catch(function(){});
-            }
-          } catch (e) {}
-        }
-        send('pv');
-        setTimeout(function() {
-          if (document.visibilityState !== 'hidden') { sentEng = true; send('eng'); }
-        }, 10000);
-        document.addEventListener('visibilitychange', function() {
-          if (document.visibilityState === 'hidden') send(sentEng ? 'hb' : 'leave');
-        });
-      } catch (e) {}
-    })();
-  </script>
+
+  <!-- GDPR / EEA / KVKK Cookie & Google Consent Mode v2 Banner -->
+  <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="{% if lang == 'tr' %}Çerez ve Gizlilik Tercihleri{% else %}Cookie and Privacy Preferences{% endif %}" hidden>
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">
+        {% if lang == 'tr' %}
+        🍪 <strong>Gizlilik &amp; Çerez Tercihi:</strong> Dosya işleyen tüm 3D ve PDF araçlarımız %100 tarayıcınızda yerel çalışır. Hizmetimizi ücretsiz sunabilmek için trafik analizi (GA4) ve reklam gösterimi (Google AdSense) amacıyla izninize bağlı çerezler kullanılır. Detaylar için <a href="/privacy">Gizlilik ve Çerez Politikamızı</a> inceleyebilirsiniz.
+        {% else %}
+        🍪 <strong>Privacy &amp; Cookie Consent:</strong> Our 3D, PDF, and calculator engines process your files 100% locally in your browser. With your permission, we and our partners (Google Analytics &amp; Google AdSense) use cookies for aggregate traffic measurement and ad delivery. See our <a href="/privacy">Privacy &amp; Cookie Policy</a>.
+        {% endif %}
+      </p>
+      <div class="cookie-banner-actions">
+        <button type="button" id="cookie-essential-btn" class="cookie-btn cookie-btn-sec">
+          {% if lang == 'tr' %}Sadece Zorunlu{% else %}Necessary Only{% endif %}
+        </button>
+        <button type="button" id="cookie-accept-btn" class="cookie-btn cookie-btn-pri">
+          {% if lang == 'tr' %}Tümünü Kabul Et{% else %}Accept All{% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
