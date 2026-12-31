@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+{% block title %}Bilwin Inc. — Web Sitesi, Mobil Uygulama &amp; 3D Oyun Vitrini (Canlı Demolar){% endblock %}
+{% block content %}
+<style>
+  .pf-hero {
+    background: linear-gradient(145deg, #0b132b 0%, #162447 55%, #0f2942 100%);
+    color: #fff;
+    padding: 46px 18px 54px;
+    border-radius: 0 0 28px 28px;
+    margin-bottom: 28px;
+  }
+  .pf-wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .pf-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+  }
+  .pf-hero h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.15; font-weight: 900; margin: 0 0 12px; color: #fff; }
+  .pf-hero p { font-size: 16px; line-height: 1.55; color: #cbd5e1; max-width: 680px; margin: 0 0 24px; }
+  .pf-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pf-wa-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 24px; border-radius: 14px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #fff; font-weight: 800; font-size: 15px; text-decoration: none;
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35); border: none; cursor: pointer;
+  }
+  .pf-wa-btn:hover { filter: brightness(1.06); }
+  .pf-ghost-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 20px; border-radius: 14px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer;
+  }
+  .pf-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-top: 28px;
+  }
+  .pf-stat {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .pf-stat strong { display: block; font-size: 20px; color: #34d399; font-weight: 900; }
+  .pf-stat span { font-size: 12.5px; color: #cbd5e1; }
+
+  .pf-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 22px;
+  }
+  .pf-tab {
+    padding: 10px 18px; border-radius: 999px; border: 1px solid #cbd5e1;
+    background: #fff; color: #0f172a; font-weight: 700; font-size: 14px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .pf-tab.active {
+    background: #0b132b; border-color: #0b132b; color: #fff;
+    box-shadow: 0 8px 18px rgba(11, 19, 43, 0.22);
+  }
+
+  .pf-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px; margin-bottom: 40px;
+  }
+  .pf-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 18px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .pf-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1); }
+  .pf-cover {
+    height: 150px; padding: 16px; display: flex; flex-direction: column;
+    justify-content: space-between; color: #fff; position: relative;
+  }
+  .pf-pill {
+    align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
+    font-size: 11.5px; font-weight: 700; color: #f8fafc;
+  }
+  .pf-cover-title { font-size: 18px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+  .pf-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .pf-body h3 { margin: 0; font-size: 17px; font-weight: 800; color: #0b132b; }
+  .pf-body p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.5; }
+  .pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .pf-tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+  .pf-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+  .pf-btn-demo {
+    flex: 1; padding: 11px 14px; border-radius: 11px; border: none;
+    background: #0b132b; color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer;
+    text-align: center; text-decoration: none;
+  }
+  .pf-btn-demo:hover { background: #1e293b; }
+  .pf-btn-wa-sm {
+    padding: 11px 13px; border-radius: 11px; border: 1px solid #10b981;
+    background: #ecfdf5; color: #047857; font-weight: 800; font-size: 13px;
+    text-decoration: none; white-space: nowrap;
+  }
+
+  .pf-app-row { display: flex; align-items: center; gap: 14px; padding: 16px; }
+  .pf-app-icon { width: 64px; height: 64px; border-radius: 15px; object-fit: cover; flex-shrink: 0; border: 1px solid #e2e8f0; }
+
+  .pf-services {
+    background: #0b132b; color: #fff; border-radius: 22px; padding: 28px 22px;
+    margin: 12px 0 42px;
+  }
+  .pf-services h2 { color: #fff; margin: 0 0 6px; font-size: 24px; font-weight: 900; }
+  .pf-srv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .pf-srv-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 18px;
+  }
+  .pf-srv-card h3 { margin: 0 0 6px; font-size: 16px; color: #34d399; }
+  .pf-srv-card p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+
+  /* Full-Screen In-Page Demo Modal */
+  #pf-modal {
+    position: fixed; inset: 0; z-index: 99999; background: #0b132b;
+    display: none; flex-direction: column;
+  }
+  #pf-modal.open { display: flex; }
+  .pf-mbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: #0f172a; border-bottom: 1px solid rgba(255,255,255,0.14);
+    color: #fff; flex-wrap: wrap;
+  }
+  .pf-mback {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
+    background: #1e293b; color: #fff; font-weight: 800; font-size: 13.5px; cursor: pointer;
+  }
+  .pf-mtitle { font-weight: 800; font-size: 14px; color: #e2e8f0; }
+  .pf-mview { display: flex; gap: 6px; }
+  .pf-vbtn {
+    padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+    background: transparent; color: #cbd5e1; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .pf-vbtn.active { background: #38bdf8; border-color: #38bdf8; color: #0b132b; }
+  .pf-mstage {
+    flex: 1; display: flex; justify-content: center; align-items: stretch;
+    background: #020617; overflow: hidden; padding: 0;
+  }
+  .pf-mstage.mobile-mode { padding: 16px; align-items: center; }
+  #pf-iframe {
+    width: 100%; height: 100%; border: none; background: #fff;
+    transition: width 0.25s ease, border-radius 0.25s ease;
+  }
+  .pf-mstage.mobile-mode #pf-iframe {
+    width: 390px; max-width: 100%; height: 100%; max-height: 820px;
+    border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    border: 6px solid #1e293b;
+  }
+  @media (max-width: 680px) {
+    .pf-mview { display: none; }
+    .pf-mtitle { display: none; }
+  }
+</style>
+
+<section class="pf-hero">
+  <div class="pf-wrap">
+    <div class="pf-badge">🛡️ Bilwin Inc. • Bodrum, Muğla • Web, Mobil Uygulama &amp; 3D Oyun</div>
+    <h1>İşletmeniz İçin Hızlı Web Siteleri, Mobil Uygulamalar ve 3D Oyunlar</h1>
+    <p>
+      Sadece tasarım değil, gerçek çalışan canlı sistemler üretiyoruz. Aşağıdaki canlı demoları
+      <strong>sayfadan ayrılmadan</strong> PC veya telefonunuzda test edin, beğendiğiniz proje için tek tıkla WhatsApp'tan teklif alın.
+    </p>
+    <div class="pf-cta-row">
+      <a class="pf-wa-btn" href="{{ wa_main_url }}" target="_blank" rel="noopener"
+         onclick="if(typeof gtag==='function'){gtag('event','portfolio_whatsapp_click',{source:'hero'});}">
+        💬 WhatsApp'tan Hızlı Teklif Al
+      </a>
+      <a class="pf-ghost-btn" href="#vitrin">👀 Canlı Demoları İncele ↓</a>
+    </div>
+
+    <div class="pf-stats">
+      <div class="pf-stat"><strong>100 / 100</strong><span>Google PageSpeed Hız &amp; SEO</span></div>
+      <div class="pf-stat"><strong>10+ Canlı</strong><span>Google Play Uygulama &amp; 3D Oyun</span></div>
+      <div class="pf-stat"><strong>Bodrum / TR</strong><span>Yüz Yüze &amp; Uzaktan Destek</span></div>
+      <div class="pf-stat"><strong>Anahtar Teslim</strong><span>Mobil Uyumlu &amp; Hızlı Kurulum</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="vitrin" class="pf-wrap">
+  <h2 style="font-size:24px;font-weight:900;color:#0b132b;margin:0 0 6px;">Canlı Proje &amp; Demo Vitrini</h2>
+  <p style="margin:0 0 12px;color:#475569;font-size:14.5px;">Herhangi bir demoya tıklayın — aynı ekranda açılır, inceleyip <strong>"← Vitrine Dön"</strong> tuşuyla anında geri dönersiniz.</p>
+
+  <div class="pf-tabs" role="tablist">
+    <button class="pf-tab active" onclick="pfFilter('all', this)">Tümü</button>
+    <button class="pf-tab" onclick="pfFilter('web', this)">🌐 Canlı Web Demoları (5)</button>
+    <button class="pf-tab" onclick="pfFilter('app', this)">📱 Mobil Uygulamalar</button>
+    <button class="pf-tab" onclick="pfFilter('game', this)">🎮 3D Mobil Oyunlar</button>
+  </div>
+
+  <div class="pf-grid" id="pf-grid">
+    <!-- 1. Otel & Villa -->
+    <article class="pf-card" data-cat="web">
+      <div class="pf-cover" style="background:linear-gradient(135deg,#0284c7,#0b132b);">
+        <span class="pf-pill">🌐 CANLI WEB DEMO • TURİZM</span>
+        <div class="pf-cover-title">🏨 Azure Bodrum Otel &amp; Villa</div>
+      </div>
+      <div class="pf-body">
+        <h3>Butik Otel &amp; Villa Kiralama Sitesi</h3>
+        <p>Canlı gece/fiyat hesaplayıcı, oda/villa vitrini ve komisyonsuz doğrudan WhatsApp rezervasyon akışı.</p>
+        <div class="pf-tags"><span class="pf-tag">Fiyat Hesaplayıcı</span><span class="pf-tag">Mobil Uyumlu</span><span class="pf-tag">SEO Hazır</span></div>
+        <div class="pf-actions">
+          <button class="pf-btn-demo" onclick="openDemo('/demo/otel', 'Otel &amp; Villa Kiralama Demosu')">👀 Canlı Demoyu Gör</button>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}Otel%20%2F%20Villa%20web%20sitesi%20demosunu%20inceledim%2C%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Emlak -->
+    <article class="pf-card" data-cat="web">
+      <div class="pf-cover" style="background:linear-gradient(135deg,#059669,#0b132b);">
+        <span class="pf-pill">🌐 CANLI WEB DEMO • EMLAK</span>
+        <div class="pf-cover-title">🏠 Ege Prime Gayrimenkul</div>
+      </div>
+      <div class="pf-body">
+        <h3>Kurumsal Emlak &amp; Portföy Sitesi</h3>
+        <p>Satılık/Kiralık anlık filtreleme, ilan kartları ve her ilana özel tek tıkla danışman WhatsApp yönlendirmesi.</p>
+        <div class="pf-tags"><span class="pf-tag">Anlık Filtre</span><span class="pf-tag">Portföy Yönetimi</span><span class="pf-tag">Hızlı Açılış</span></div>
+        <div class="pf-actions">
+          <button class="pf-btn-demo" onclick="openDemo('/demo/emlak', 'Kurumsal Emlak Sitesi Demosu')">👀 Canlı Demoyu Gör</button>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}Kurumsal%20emlak%20sitesi%20demosunu%20inceledim%2C%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Restoran & QR Menü -->
+    <article class="pf-card" data-cat="web">
+      <div class="pf-cover" style="background:linear-gradient(135deg,#d97706,#1c1917);">
+        <span class="pf-pill">🌐 CANLI WEB DEMO • RESTORAN</span>
+        <div class="pf-cover-title">🍽️ Marina Bistro QR Menü</div>
+      </div>
+      <div class="pf-body">
+        <h3>Restoran / Kafe Dijital QR Menü &amp; Sipariş</h3>
+        <p>Kategori filtreli menü, canlı sepet toplamı ve masa / WhatsApp paket sipariş sistemi.</p>
+        <div class="pf-tags"><span class="pf-tag">QR Menü</span><span class="pf-tag">Canlı Sepet</span><span class="pf-tag">Komisyonsuz</span></div>
+        <div class="pf-actions">
+          <button class="pf-btn-demo" onclick="openDemo('/demo/restoran', 'Restoran QR Menü Demosu')">👀 Canlı Demoyu Gör</button>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}Restoran%20QR%20men%C3%BC%20demosunu%20inceledim%2C%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Klinik / Sağlık -->
+    <article class="pf-card" data-cat="web">
+      <div class="pf-cover" style="background:linear-gradient(135deg,#0369a1,#0c4a6e);">
+        <span class="pf-pill">🌐 CANLI WEB DEMO • SAĞLIK</span>
+        <div class="pf-cover-title">🦷 NovaDent Klinik &amp; Randevu</div>
+      </div>
+      <div class="pf-body">
+        <h3>Klinik, Diş &amp; Sağlık Turizmi Web Sitesi</h3>
+        <p>Çoklu dil uyumlu tedavi tanıtımı, güven odaklı kurumsal arayüz ve 30 saniyede online randevu formu.</p>
+        <div class="pf-tags"><span class="pf-tag">Online Randevu</span><span class="pf-tag">Çoklu Dil</span><span class="pf-tag">Sağlık Turizmi</span></div>
+        <div class="pf-actions">
+          <button class="pf-btn-demo" onclick="openDemo('/demo/klinik', 'Klinik &amp; Online Randevu Demosu')">👀 Canlı Demoyu Gör</button>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}Klinik%20ve%20online%20randevu%20web%20sitesi%20demosunu%20inceledim%2C%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Bilwin Apps Live SaaS -->
+    <article class="pf-card" data-cat="web">
+      <div class="pf-cover" style="background:linear-gradient(135deg,#4f46e5,#0b132b);">
+        <span class="pf-pill">⚡ GERÇEK CANLI PLATFORM • 100/100</span>
+        <div class="pf-cover-title">🚀 Bilwin Apps (25+ Araç, 15 Dil)</div>
+      </div>
+      <div class="pf-body">
+        <h3>393 Sayfalık 100/100 Hızlı Web Platformu</h3>
+        <p>Kendi geliştirdiğimiz, Google PageSpeed'de Mobil &amp; Masaüstü 100/100 alan canlı web yazılımımız.</p>
+        <div class="pf-tags"><span class="pf-tag">100/100 Hız</span><span class="pf-tag">15 Dil SEO</span><span class="pf-tag">Özel Yazılım</span></div>
+        <div class="pf-actions">
+          <button class="pf-btn-demo" onclick="openDemo('/tr', 'Bilwin Apps Canlı Platformu')">👀 Canlı İncele</button>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}%C3%96zel%20web%20yaz%C4%B1l%C4%B1m%20projesi%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener">💬 Teklif</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Live Google Play Apps & 3D Games -->
+    {% for app in play_apps %}
+    {% set is_game = ('3d' in app.name.lower()) or ('krystora' in app.name.lower()) or ('oyun' in app.desc.lower()) or ('zombi' in app.desc.lower()) or ('vida' in app.desc.lower()) %}
+    <article class="pf-card" data-cat="{{ 'game' if is_game else 'app' }}">
+      <div class="pf-app-row">
+        {% if app.image %}
+        <img class="pf-app-icon" src="{{ app.image }}" alt="{{ app.name }}" loading="lazy" width="64" height="64">
+        {% else %}
+        <div class="pf-app-icon" style="display:grid;place-items:center;background:#0b132b;color:#fff;font-size:28px;">{{ app.icon or '📱' }}</div>
+        {% endif %}
+        <div>
+          <span class="pf-tag" style="background:{{ '#fef3c7' if is_game else '#ecfdf5' }};color:{{ '#92400e' if is_game else '#065f46' }};">
+            {{ '🎮 CANLI 3D OYUN • GOOGLE PLAY' if is_game else '📱 CANLI MOBİL UYGULAMA • GOOGLE PLAY' }}
+          </span>
+          <h3 style="margin:6px 0 0;font-size:16px;font-weight:800;color:#0b132b;">{{ app.name }}</h3>
+        </div>
+      </div>
+      <div class="pf-body" style="padding-top:4px;">
+        <p>{{ app.desc }}</p>
+        <div class="pf-actions">
+          <a class="pf-btn-demo" href="{{ app.url }}" target="_blank" rel="noopener" style="background:#059669;">▶ Google Play'de Gör</a>
+          <a class="pf-btn-wa-sm" href="{{ wa_base }}{{ app.name | urlencode }}%20benzeri%20bir%20uygulama%2Foyun%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">💬 Benzeri</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="pf-services">
+    <h2>Neler Geliştiriyoruz?</h2>
+    <p style="color:#cbd5e1;margin:0;font-size:14.5px;">İhtiyacınıza göre şeffaf süre ve net maliyetle sıfırdan anahtar teslim geliştirme:</p>
+    <div class="pf-srv-grid">
+      <div class="pf-srv-card">
+        <h3>🌐 Kurumsal Web &amp; SEO</h3>
+        <p>Otel, emlak, klinik, restoran ve şirketler için 100/100 hızlı, Google'da öne çıkan modern web siteleri ve QR menüler.</p>
+      </div>
+      <div class="pf-srv-card">
+        <h3>📱 Android &amp; iOS Uygulama</h3>
+        <p>Google Play &amp; App Store yayın sürecine kadar eksiksiz mobil uygulamalar, bildirim ve yönetim panelleri.</p>
+      </div>
+      <div class="pf-srv-card">
+        <h3>🎮 3D Mobil Oyun &amp; Özel Yazılım</h3>
+        <p>Unity 3D mobil oyunlar, marka etkileşimli oyunlar ve işletmelere özel otomasyon / SaaS çözümleri.</p>
+      </div>
+    </div>
+    <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a class="pf-wa-btn" href="{{ wa_main_url }}" target="_blank" rel="noopener"
+         onclick="if(typeof gtag==='function'){gtag('event','portfolio_whatsapp_click',{source:'bottom_cta'});}">
+        💬 Projeni WhatsApp'tan Anlat — Ücretsiz Ön Görüşme
+      </a>
+      <span style="font-size:13px;color:#94a3b8;">Aynı gün dönüş • Muğla / Bodrum &amp; Tüm Türkiye</span>
+    </div>
+  </div>
+</section>
+
+<!-- Full-Screen In-Page Demo Modal (Zero Page Leave) -->
+<div id="pf-modal" role="dialog" aria-modal="true" aria-label="Canlı Demo Önizleme">
+  <div class="pf-mbar">
+    <button class="pf-mback" onclick="closeDemo()">← Vitrine Dön</button>
+    <div class="pf-mtitle" id="pf-mtitle">Canlı Demo</div>
+    <div class="pf-mview">
+      <button class="pf-vbtn active" id="v-pc" onclick="setView('pc')">💻 Masaüstü</button>
+      <button class="pf-vbtn" id="v-mob" onclick="setView('mob')">📱 Mobil</button>
+    </div>
+    <a class="pf-wa-btn" id="pf-mwa" href="{{ wa_main_url }}" target="_blank" rel="noopener" style="padding:9px 14px;font-size:13px;">
+      💬 Bunun Gibi İstiyorum
+    </a>
+  </div>
+  <div class="pf-mstage" id="pf-mstage">
+    <iframe id="pf-iframe" title="Canlı Demo Önizleme"></iframe>
+  </div>
+</div>
+
+<script>
+  const WA_BASE = {{ wa_base | tojson }};
+  function pfFilter(cat, btn) {
+    document.querySelectorAll('.pf-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#pf-grid .pf-card').forEach(c => {
+      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+    });
+  }
+  function openDemo(url, title) {
+    document.getElementById('pf-mtitle').textContent = title;
+    document.getElementById('pf-iframe').src = url;
+    document.getElementById('pf-mwa').href = WA_BASE + encodeURIComponent(title + ' inceledim, benzer bir proje için teklif almak istiyorum.');
+    document.getElementById('pf-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (typeof gtag === 'function') {
+      gtag('event', 'portfolio_demo_open', { demo_name: title, demo_url: url });
+    }
+  }
+  function closeDemo() {
+    document.getElementById('pf-modal').classList.remove('open');
+    document.getElementById('pf-iframe').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  function setView(mode) {
+    const stage = document.getElementById('pf-mstage');
+    document.getElementById('v-pc').classList.toggle('active', mode === 'pc');
+    document.getElementById('v-mob').classList.toggle('active', mode === 'mob');
+    stage.classList.toggle('mobile-mode', mode === 'mob');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('pf-modal').classList.contains('open')) {
+      closeDemo();
+    }
+  });
+</script>
+{% endblock %}

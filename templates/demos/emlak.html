@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: Ege Prime Gayrimenkul — Bilwin Inc.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; background: #f8fafc; }
+    header { background: #0b132b; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 900; font-size: 18px; }
+    .brand span { color: #10b981; }
+    .hero { background: linear-gradient(135deg, #111827 0%, #1e293b 100%); color: #fff; padding: 36px 20px; text-align: center; }
+    .hero h1 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: #cbd5e1; font-size: 14px; max-width: 520px; margin: 0 auto 18px; }
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .fbtn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .fbtn.active { background: #10b981; border-color: #10b981; color: #fff; }
+    .wrap { max-width: 960px; margin: 28px auto 48px; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
+    .img { height: 135px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; font-weight: 700; font-size: 12px; }
+    .tag { background: rgba(15,23,42,0.78); padding: 4px 10px; border-radius: 999px; }
+    .body { padding: 16px; }
+    .price { font-size: 20px; font-weight: 900; color: #059669; margin-bottom: 4px; }
+    .title { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: #0b132b; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 12px; }
+    .cta { width: 100%; background: #0b132b; color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #059669; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">EGE<span>PRIME</span> EMLAK</div>
+    <span style="font-size:12px;color:#94a3b8;">Bodrum • Muğla • İzmir</span>
+  </header>
+  <section class="hero">
+    <h1>Kurumsal Emlak &amp; Portföy Yönetim Sitesi</h1>
+    <p>Anlık filtreleme, harita entegrasyonu ve tek tıkla danışmana WhatsApp bağlantı sistemi.</p>
+    <div class="filters">
+      <button class="fbtn active" onclick="filt('all', this)">Tümü (4)</button>
+      <button class="fbtn" onclick="filt('satilik', this)">Satılık</button>
+      <button class="fbtn" onclick="filt('kiralik', this)">Kiralık</button>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="grid" id="list">
+      <div class="card" data-type="satilik">
+        <div class="img" style="background:linear-gradient(135deg,#0f766e,#0b132b);"><span class="tag">SATILIK</span><span class="tag">Yalıkavak</span></div>
+        <div class="body">
+          <div class="price">24.500.000 ₺</div>
+          <div class="title">Müstakil Havuzlu 4+1 Modern Villa</div>
+          <div class="meta">240 m² • 500 m² Arsa • Deniz Manzaralı</div>
+          <button class="cta" onclick="ping('Yalıkavak 4+1 Villa')">Danışmandan Bilgi Al</button>
+        </div>
+      </div>
+      <div class="card" data-type="kiralik">
+        <div class="img" style="background:linear-gradient(135deg,#1d4ed8,#1e293b);"><span class="tag">KİRALIK</span><span class="tag">Bitez</span></div>
+        <div class="body">
+          <div class="price">58.000 ₺ / ay</div>
+          <div class="title">Site İçi 2+1 Bahçe Katı Rezidans</div>
+          <div class="meta">110 m² • Plaja 300m • Eşyalı</div>
+          <button class="cta" onclick="ping('Bitez 2+1 Rezidans')">Danışmandan Bilgi Al</button>
+        </div>
+      </div>
+      <div class="card" data-type="satilik">
+        <div class="img" style="background:linear-gradient(135deg,#334155,#0f172a);"><span class="tag">SATILIK</span><span class="tag">Turgutreis</span></div>
+        <div class="body">
+          <div class="price">11.900.000 ₺</div>
+          <div class="title">Marina Yakını 3+1 Dubleks Daire</div>
+          <div class="meta">145 m² • Sıfır Bina • Otoparklı</div>
+          <button class="cta" onclick="ping('Turgutreis 3+1 Dubleks')">Danışmandan Bilgi Al</button>
+        </div>
+      </div>
+      <div class="card" data-type="kiralik">
+        <div class="img" style="background:linear-gradient(135deg,#047857,#064e3b);"><span class="tag">KİRALIK</span><span class="tag">Konacık</span></div>
+        <div class="body">
+          <div class="price">72.000 ₺ / ay</div>
+          <div class="title">Ana Cadde Üzeri Kurumsal Ofis</div>
+          <div class="meta">180 m² • 4 Bölüm • Özel Otopark</div>
+          <button class="cta" onclick="ping('Konacık Kurumsal Ofis')">Danışmandan Bilgi Al</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script>
+    function filt(type, btn) {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#list .card').forEach(c => {
+        c.style.display = (type === 'all' || c.dataset.type === type) ? 'block' : 'none';
+      });
+    }
+    function ping(item) {
+      const t = document.getElementById('toast');
+      t.textContent = '📲 Demo: "' + item + '" için danışman bilgilendirildi!';
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+  </script>
+</body>
+</html>

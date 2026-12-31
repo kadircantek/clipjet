@@ -457,6 +457,37 @@ async def boltiva_landing_tr(request: Request) -> HTMLResponse:
     return _render_boltiva(request, "tr")
 
 
+# --- Interactive Agency Portfolio & Live Demo Showcase (/tr/portfoy, /portfolio) ---
+@app.get("/portfoy", response_class=HTMLResponse)
+@app.get("/tr/portfoy", response_class=HTMLResponse)
+@app.get("/portfolio", response_class=HTMLResponse)
+async def portfolio_showcase(request: Request) -> HTMLResponse:
+    ctx = _base_context(request, "tr", "video")
+    ctx["play_apps"] = ctx["all_play_apps"]
+    phone = "".join(ch for ch in (settings.whatsapp_phone or "") if ch.isdigit())
+    if phone:
+        ctx["wa_base"] = f"https://wa.me/{phone}?text="
+        ctx["wa_main_url"] = f"https://wa.me/{phone}?text=Merhaba%2C%20Bilwin%20Inc.%20vitrini%20%C3%BCzerinden%20proje%20teklifi%20almak%20istiyorum."
+    else:
+        ctx["wa_base"] = "/contact?msg="
+        ctx["wa_main_url"] = "/contact"
+    ctx["canonical_url"] = f"{settings.base_url}/tr/portfoy"
+    ctx["hreflangs"] = []
+    ctx["og_title"] = "Bilwin Inc. — Web Sitesi, Mobil Uygulama & 3D Oyun Vitrini (Canlı Demolar)"
+    ctx["og_description"] = "Canlı çalışan web demolarını, Google Play mobil uygulamalarımızı ve 3D oyunlarımızı tek ekranda test edin, WhatsApp'tan hızlı teklif alın."
+    return templates.TemplateResponse(request, "portfolio.html", ctx)
+
+
+@app.get("/demo/{demo_slug}", response_class=HTMLResponse)
+async def portfolio_demo_frame(request: Request, demo_slug: str) -> HTMLResponse:
+    allowed = {"otel", "emlak", "restoran", "klinik"}
+    if demo_slug not in allowed:
+        raise HTTPException(status_code=404, detail="Demo not found")
+    resp = templates.TemplateResponse(request, f"demos/{demo_slug}.html", {"request": request})
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
+
+
 # --- Legal Pages (AdSense uyumu için zorunlu) ---
 def _render_legal(request: Request, legal_type: str) -> HTMLResponse:
     ctx = _base_context(request, "en", "video")

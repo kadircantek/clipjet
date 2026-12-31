@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo: NovaDent Diş &amp; Estetik Kliniği — Bilwin Inc.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; background: #f0f9ff; }
+    header { background: #0c4a6e; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 900; font-size: 18px; }
+    .brand span { color: #38bdf8; }
+    .hero { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff; padding: 40px 20px; text-align: center; }
+    .hero h1 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: #e0f2fe; max-width: 520px; margin: 0 auto; font-size: 14px; }
+    .wrap { max-width: 820px; margin: 24px auto 48px; padding: 0 16px; display: grid; gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px; border: 1px solid #bae6fd; }
+    .card h3 { font-size: 15px; font-weight: 800; color: #0c4a6e; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #475569; }
+    .form-box { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #bae6fd; box-shadow: 0 8px 26px rgba(12,74,110,0.08); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+    .btn { background: #059669; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-top: 14px; width: 100%; font-size: 15px; }
+    #ok { display: none; margin-top: 12px; padding: 12px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 10px; font-weight: 700; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">NOVA<span>DENT</span> KLİNİK</div>
+    <span style="font-size:12px;color:#bae6fd;">Online Randevu Sistemi</span>
+  </header>
+  <section class="hero">
+    <h1>Modern Diş &amp; Gülüş Tasarımı Kliniği</h1>
+    <p>Çok dilli hasta portalı, 3D tedavi tanıtımı ve 30 saniyede online randevu alma sistemi.</p>
+  </section>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card"><h3>🦷 Dijital Gülüş Tasarımı</h3><p>3D tarama ile işlem öncesi sonucunuzu canlı görün.</p></div>
+      <div class="card"><h3>✨ İmplant &amp; Zirkonyum</h3><p>Ağrısız modern tedavi ve uluslararası garanti.</p></div>
+      <div class="card"><h3>🌍 Sağlık Turizmi Uyumlu</h3><p>TR / EN / DE / RU çoklu dil ve WhatsApp konsültasyon.</p></div>
+    </div>
+    <div class="form-box">
+      <h2 style="font-size:18px;color:#0c4a6e;">Hızlı Online Randevu (Canlı Demo)</h2>
+      <div class="form-grid">
+        <input id="fn" placeholder="Adınız Soyadınız" value="Ahmet Yılmaz">
+        <select id="tr">
+          <option>Genel Muayene</option>
+          <option>Gülüş Tasarımı</option>
+          <option>İmplant Danışmanlığı</option>
+        </select>
+        <input id="dt" type="date" value="2027-01-10">
+      </div>
+      <button class="btn" onclick="send()">Randevu Talebi Oluştur →</button>
+      <div id="ok"></div>
+    </div>
+  </div>
+  <script>
+    function send() {
+      const box = document.getElementById('ok');
+      box.textContent = '✅ Demo Randevu Kaydedildi: ' + document.getElementById('fn').value + ' — ' + document.getElementById('tr').value + ' (' + document.getElementById('dt').value + ')';
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
