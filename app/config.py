@@ -78,6 +78,38 @@ BILWIN_PLAY_APPS: list[dict[str, str]] = [
         "en_desc": "Smart financial tracking and structured guard utility.",
         "url": "https://play.google.com/store/apps/details?id=app.tranchex.smartguard",
     },
+    {
+        "name": "Dead Bridge 3D: Zombi Savaşı",
+        "en_name": "Dead Bridge 3D: Zombie Squad",
+        "icon": "🧟",
+        "tr_desc": "Kapıları vur, SWAT ordunu büyüt, dev zombi bossları yok et! İnternetsiz 3D aksiyon.",
+        "en_desc": "Shoot math gates, multiply your SWAT squad up to 250 soldiers & crush giant zombie bosses offline at 60 FPS!",
+        "url": "https://play.google.com/store/apps/details?id=com.bilwin.deadbridge3d",
+    },
+    {
+        "name": "Boltiva 3D: Vida Bulmaca",
+        "en_name": "Boltiva 3D: Screw Pin Puzzle",
+        "icon": "🔩",
+        "tr_desc": "Vidaları sök, ahşap ve cam plakaları düşür! 1000+ seviyeli internetsiz 3D zeka oyunu.",
+        "en_desc": "Unscrew wood nuts & bolts in 3D! Solve 1000+ relaxing offline screw jam puzzle levels.",
+        "url": "https://play.google.com/store/apps/details?id=com.bilwin.boltiva3d",
+    },
+    {
+        "name": "Routiva 3D: Otobüs Trafiği",
+        "en_name": "Routiva 3D: Bus Traffic Jam",
+        "icon": "🚌",
+        "tr_desc": "Otobüs trafiğini aç, yolcuları renge göre bindir ve 1.000+ internetsiz 3D bölümü geç!",
+        "en_desc": "Clear the bus jam, match passengers by color, and master 1,000+ offline 3D puzzles!",
+        "url": "https://play.google.com/store/apps/details?id=com.bilwin.routiva3d",
+    },
+    {
+        "name": "Krystora: Blok Patlatma",
+        "en_name": "Krystora: Block Blast Puzzle",
+        "icon": "💎",
+        "tr_desc": "Blokları patlat, Ateş Modu 2X aç! Klasik Mod, 500 Macera bölümü ve 5 lüks tema!",
+        "en_desc": "Blast blocks, trigger Fever 2X combos, master Classic & 500 offline Adventure levels!",
+        "url": "https://play.google.com/store/apps/details?id=com.bilwin.krystora",
+    },
 ]
 
 SUPPORTED_LANGS: dict[str, str] = {
