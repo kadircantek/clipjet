@@ -3,62 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo: NovaDent Diş &amp; Estetik Kliniği — Bilwin Inc.</title>
+  <title>NovaDent Ağız &amp; Diş Sağlığı Polikliniği</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root { --blue: #0c4a6e; --sky: #0284c7; --emerald: #059669; --muted: #475569; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; background: #f0f9ff; }
-    header { background: #0c4a6e; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 900; font-size: 18px; }
-    .brand span { color: #38bdf8; }
-    .hero { background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff; padding: 40px 20px; text-align: center; }
-    .hero h1 { font-size: clamp(24px, 4.5vw, 36px); font-weight: 900; margin-bottom: 10px; }
-    .hero p { color: #e0f2fe; max-width: 520px; margin: 0 auto; font-size: 14px; }
-    .wrap { max-width: 820px; margin: 24px auto 48px; padding: 0 16px; display: grid; gap: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .card { background: #fff; border-radius: 14px; padding: 16px; border: 1px solid #bae6fd; }
-    .card h3 { font-size: 15px; font-weight: 800; color: #0c4a6e; margin-bottom: 6px; }
-    .card p { font-size: 13px; color: #475569; }
-    .form-box { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #bae6fd; box-shadow: 0 8px 26px rgba(12,74,110,0.08); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-    .btn { background: #059669; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 800; cursor: pointer; margin-top: 14px; width: 100%; font-size: 15px; }
-    #ok { display: none; margin-top: 12px; padding: 12px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 10px; font-weight: 700; font-size: 13px; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.55; }
+    header {
+      position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e2e8f0;
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 900; font-size: 19px; color: var(--blue); letter-spacing: -0.02em; }
+    .logo span { color: var(--sky); }
+    .btn-blue { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; }
+
+    .hero {
+      background: linear-gradient(110deg, rgba(12,74,110,0.92) 0%, rgba(3,105,161,0.78) 100%),
+                  url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff; padding: 56px 20px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 28px; align-items: center; }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; line-height: 1.14; margin-bottom: 12px; }
+    .hero p { color: #e0f2fe; font-size: 15.5px; margin-bottom: 20px; }
+    .trust-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: #bae6fd; }
+
+    .form-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 22px; box-shadow: 0 22px 50px rgba(0,0,0,0.22); }
+    .form-card h2 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 12px; }
+    .f-group { margin-bottom: 10px; }
+    .f-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .f-group input, .f-group select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; font-family: inherit; }
+    .btn-green { width: 100%; background: var(--emerald); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 14.5px; cursor: pointer; margin-top: 6px; }
+    #ok { display: none; margin-top: 10px; padding: 10px 12px; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 9px; font-size: 13px; font-weight: 600; }
+
+    .section { max-width: 1040px; margin: 44px auto; padding: 0 18px; }
+    .section h2 { font-size: 26px; font-weight: 800; color: var(--blue); margin-bottom: 18px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(12,74,110,0.05); }
+    .card img { width: 100%; height: 180px; object-fit: cover; display: block; background: #e0f2fe; }
+    .card-body { padding: 18px; }
+    .card-body h3 { font-size: 17px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+    .card-body p { font-size: 13.5px; color: var(--muted); }
+
+    footer { background: var(--blue); color: #bae6fd; padding: 30px 20px; text-align: center; font-size: 13px; margin-top: 48px; }
+    footer strong { color: #fff; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">NOVA<span>DENT</span> KLİNİK</div>
-    <span style="font-size:12px;color:#bae6fd;">Online Randevu Sistemi</span>
+    <div class="logo">NOVA<span>DENT</span> POLİKLİNİK</div>
+    <a class="btn-blue" href="#randevu">Online Randevu</a>
   </header>
-  <section class="hero">
-    <h1>Modern Diş &amp; Gülüş Tasarımı Kliniği</h1>
-    <p>Çok dilli hasta portalı, 3D tedavi tanıtımı ve 30 saniyede online randevu alma sistemi.</p>
-  </section>
-  <div class="wrap">
-    <div class="grid">
-      <div class="card"><h3>🦷 Dijital Gülüş Tasarımı</h3><p>3D tarama ile işlem öncesi sonucunuzu canlı görün.</p></div>
-      <div class="card"><h3>✨ İmplant &amp; Zirkonyum</h3><p>Ağrısız modern tedavi ve uluslararası garanti.</p></div>
-      <div class="card"><h3>🌍 Sağlık Turizmi Uyumlu</h3><p>TR / EN / DE / RU çoklu dil ve WhatsApp konsültasyon.</p></div>
-    </div>
-    <div class="form-box">
-      <h2 style="font-size:18px;color:#0c4a6e;">Hızlı Online Randevu (Canlı Demo)</h2>
-      <div class="form-grid">
-        <input id="fn" placeholder="Adınız Soyadınız" value="Ahmet Yılmaz">
-        <select id="tr">
-          <option>Genel Muayene</option>
-          <option>Gülüş Tasarımı</option>
-          <option>İmplant Danışmanlığı</option>
-        </select>
-        <input id="dt" type="date" value="2027-01-10">
+
+  <section class="hero" id="randevu">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Dijital Gülüş Tasarımı ve Modern İmplant Kliniği</h1>
+        <p>3D ağız içi tarama, ağrısız lazer destekli tedavi ve çok dilli sağlık turizmi deneyimiyle güvenilir klinik hizmeti.</p>
+        <div class="trust-row">
+          <span>• Sağlık Bakanlığı Onaylı</span>
+          <span>• TR / EN / DE / RU Destek</span>
+          <span>• 12+ Yıllık Uzman Kadro</span>
+        </div>
       </div>
-      <button class="btn" onclick="send()">Randevu Talebi Oluştur →</button>
-      <div id="ok"></div>
+      <div class="form-card">
+        <h2>30 Saniyede Online Randevu</h2>
+        <div class="f-group"><label>Ad Soyad</label><input id="fn" value="Ahmet Yılmaz"></div>
+        <div class="f-group"><label>Tedavi Alanı</label>
+          <select id="tr">
+            <option>Dijital Gülüş Tasarımı</option>
+            <option>İmplant &amp; Zirkonyum</option>
+            <option>Genel Muayene &amp; Röntgen</option>
+          </select>
+        </div>
+        <div class="f-group"><label>Tercih Edilen Tarih</label><input id="dt" type="date" value="2027-01-12"></div>
+        <button class="btn-green" onclick="send()">Randevu Talebi Oluştur</button>
+        <div id="ok"></div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section">
+    <h2>Uzmanlık Alanlarımız</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Dijital Gülüş Tasarımı">
+        <div class="card-body">
+          <h3>Dijital Gülüş Tasarımı</h3>
+          <p>3D dijital ölçüm sayesinde işlem başlamadan önce yeni gülüşünüzü ekranda canlı görün.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="İmplant ve Zirkonyum">
+        <div class="card-body">
+          <h3>İmplant &amp; Zirkonyum Kaplama</h3>
+          <p>Uluslararası sertifikalı implant sistemleri ve doğal diş estetiğinde yüksek dayanıklılık.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80" alt="Sağlık Turizmi">
+        <div class="card-body">
+          <h3>Uluslararası Hasta Portalı</h3>
+          <p>Yurt dışından gelen hastalar için çevrim içi ön muayene, tedavi planı ve VIP karşılama.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <strong>NOVADENT AĞIZ &amp; DİŞ SAĞLIĞI POLİKLİNİĞİ</strong> • Bodrum / Muğla<br>
+    Bu interaktif klinik web sitesi demosu <strong>Bilwin Inc.</strong> tarafından hazırlanmıştır.
+  </footer>
+
   <script>
     function send() {
       const box = document.getElementById('ok');
-      box.textContent = '✅ Demo Randevu Kaydedildi: ' + document.getElementById('fn').value + ' — ' + document.getElementById('tr').value + ' (' + document.getElementById('dt').value + ')';
+      box.textContent = 'Randevu talebiniz oluşturuldu: ' + document.getElementById('fn').value + ' — ' + document.getElementById('tr').value + ' (' + document.getElementById('dt').value + '). Gerçek kurulumda bu kayıt doğrudan klinik panelinize ve WhatsApp hattınıza düşer.';
       box.style.display = 'block';
     }
   </script>

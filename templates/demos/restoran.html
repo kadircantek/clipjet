@@ -3,63 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo: Marina Bistro QR Menü &amp; Sipariş — Bilwin Inc.</title>
+  <title>Marina Bistro &amp; Kitchen — Dijital QR Menü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0f172a; background: #fffbeb; padding-bottom: 78px; }
-    header { background: #1c1917; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
-    .brand { font-weight: 900; font-size: 18px; }
-    .brand span { color: #f59e0b; }
-    .tabs { display: flex; gap: 8px; padding: 14px 16px; overflow-x: auto; background: #fff; border-bottom: 1px solid #fde68a; }
-    .tab { border: 1px solid #e7e5e4; background: #fafaf9; color: #44403c; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .tab.active { background: #d97706; border-color: #d97706; color: #fff; }
-    .wrap { max-width: 720px; margin: 18px auto; padding: 0 16px; display: grid; gap: 12px; }
-    .item { background: #fff; border-radius: 14px; padding: 14px; border: 1px solid #fde68a; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .item h3 { font-size: 15px; font-weight: 800; color: #1c1917; }
-    .item p { font-size: 12px; color: #78716c; margin-top: 2px; }
-    .price { font-weight: 900; color: #b45309; font-size: 15px; margin-top: 4px; }
-    .add { background: #059669; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .cart-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 680px; background: #0b132b; color: #fff; padding: 13px 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 14px 34px rgba(0,0,0,0.28); }
-    .cart-btn { background: #10b981; color: #fff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: #1c1917; background: #fafaf9; padding-bottom: 92px; }
+    .hero {
+      background: linear-gradient(180deg, rgba(28,25,23,0.6), rgba(28,25,23,0.88)),
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: #fff; padding: 38px 20px 32px; text-align: center;
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 40px); margin-bottom: 6px; }
+    .hero p { font-size: 13.5px; color: #d6d3d1; }
+    .table-pill { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(217,119,6,0.22); border: 1px solid rgba(245,158,11,0.5); color: #fcd34d; font-size: 12px; font-weight: 700; }
+
+    .tabs {
+      position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid #e7e5e4;
+      display: flex; gap: 8px; padding: 12px 16px; justify-content: center; overflow-x: auto;
+    }
+    .tab { border: 1px solid #e7e5e4; background: #fafaf9; color: #44403c; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .tab.active { background: #1c1917; border-color: #1c1917; color: #fff; }
+
+    .wrap { max-width: 920px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .dish { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e7e5e4; box-shadow: 0 6px 20px rgba(28,25,23,0.05); display: flex; flex-direction: column; }
+    .dish img { width: 100%; height: 175px; object-fit: cover; display: block; background: #292524; }
+    .dish-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .dish-body h3 { font-size: 16px; font-weight: 800; color: #1c1917; margin-bottom: 4px; }
+    .dish-body p { font-size: 13px; color: #78716c; margin-bottom: 14px; }
+    .dish-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 17px; font-weight: 800; color: #b45309; }
+    .add { background: #059669; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .add:hover { background: #047857; }
+
+    .cart-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 680px; background: #1c1917; color: #fff;
+      padding: 13px 18px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.32); z-index: 50;
+    }
+    .cart-btn { background: #10b981; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    #modal { position: fixed; inset: 0; background: rgba(28,25,23,0.72); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 90; }
+    #modal.show { display: flex; }
+    .mbox { background: #fff; max-width: 420px; width: 100%; border-radius: 16px; padding: 24px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">MARINA <span>BISTRO</span> • QR Menü</div>
-    <span style="font-size:12px;color:#fbbf24;">Masa #14</span>
-  </header>
+  <section class="hero">
+    <h1>Marina Bistro &amp; Kitchen</h1>
+    <p>Ege Mutfağı • Şefin Günlük Seçkisi • Komisyonsuz Masa &amp; Paket Sipariş</p>
+    <div class="table-pill">QR Dijital Menü • Masa #14</div>
+  </section>
+
   <div class="tabs">
-    <button class="tab active" onclick="cat('all', this)">Tümü</button>
+    <button class="tab active" onclick="cat('all', this)">Tüm Menü (6)</button>
     <button class="tab" onclick="cat('ana', this)">Ana Yemekler</button>
     <button class="tab" onclick="cat('tatli', this)">Tatlılar</button>
     <button class="tab" onclick="cat('icecek', this)">İçecekler</button>
   </div>
+
   <div class="wrap" id="menu">
-    <div class="item" data-c="ana"><div><h3>🥩 Izgara Dana Bonfile</h3><p>Köz patlıcan beğendi, trüflü patates püresi</p><div class="price">690 ₺</div></div><button class="add" onclick="add('Izgara Bonfile',690)">+ Ekle</button></div>
-    <div class="item" data-c="ana"><div><h3>🐟 Ege Levrek Fileto</h3><p>Zeytinyağlı roka, fırınlanmış bebek patates</p><div class="price">540 ₺</div></div><button class="add" onclick="add('Ege Levrek',540)">+ Ekle</button></div>
-    <div class="item" data-c="tatli"><div><h3>🍰 San Sebastian Cheesecake</h3><p>Belçika bitter çikolata sosu ile</p><div class="price">260 ₺</div></div><button class="add" onclick="add('San Sebastian',260)">+ Ekle</button></div>
-    <div class="item" data-c="icecek"><div><h3>🍋 Ev Yapımı Naneli Limonata</h3><p>Taze Bodrum mandalinası ve nane aromalı</p><div class="price">145 ₺</div></div><button class="add" onclick="add('Bodrum Limonata',145)">+ Ekle</button></div>
+    <article class="dish" data-c="ana">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Izgara Dana Bonfile">
+      <div class="dish-body">
+        <h3>Izgara Dana Bonfile</h3>
+        <p>Köz patlıcan beğendi, trüflü patates püresi ve demi-glace sos eşliğinde.</p>
+        <div class="dish-foot"><span class="price">690 ₺</span><button class="add" onclick="add('Izgara Dana Bonfile',690)">Sepete Ekle</button></div>
+      </div>
+    </article>
+
+    <article class="dish" data-c="ana">
+      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80" alt="Ege Levrek Fileto">
+      <div class="dish-body">
+        <h3>Ege Levrek Fileto</h3>
+        <p>Zeytinyağlı bebek roka, fırınlanmış patates ve limonlu kapari sos.</p>
+        <div class="dish-foot"><span class="price">540 ₺</span><button class="add" onclick="add('Ege Levrek Fileto',540)">Sepete Ekle</button></div>
+      </div>
+    </article>
+
+    <article class="dish" data-c="ana">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80" alt="Trüflü Burrata Makarna">
+      <div class="dish-body">
+        <h3>Ev Yapımı Pesto &amp; Burrata</h3>
+        <p>Taze fesleğen, çam fıstığı ve günlük İtalyan burrata peyniri ile.</p>
+        <div class="dish-foot"><span class="price">420 ₺</span><button class="add" onclick="add('Pesto &amp; Burrata',420)">Sepete Ekle</button></div>
+      </div>
+    </article>
+
+    <article class="dish" data-c="tatli">
+      <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80" alt="San Sebastian Cheesecake">
+      <div class="dish-body">
+        <h3>San Sebastian Cheesecake</h3>
+        <p>Sıcak Belçika bitter çikolata sosu ve kavrulmuş fındık ile servis edilir.</p>
+        <div class="dish-foot"><span class="price">260 ₺</span><button class="add" onclick="add('San Sebastian',260)">Sepete Ekle</button></div>
+      </div>
+    </article>
+
+    <article class="dish" data-c="icecek">
+      <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80" alt="Bodrum Mandalinalı Limonata">
+      <div class="dish-body">
+        <h3>Bodrum Mandalinalı Limonata</h3>
+        <p>Taze sıkılmış Bodrum mandalinası, bahçe nanesi ve kırık buz.</p>
+        <div class="dish-foot"><span class="price">145 ₺</span><button class="add" onclick="add('Bodrum Limonata',145)">Sepete Ekle</button></div>
+      </div>
+    </article>
+
+    <article class="dish" data-c="icecek">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Özel Kavrum Espresso Latte">
+      <div class="dish-body">
+        <h3>Artisan Iced Latte</h3>
+        <p>Özel kavrum %100 Arabica espresso çekirdekleri ve soğuk süt.</p>
+        <div class="dish-foot"><span class="price">135 ₺</span><button class="add" onclick="add('Artisan Iced Latte',135)">Sepete Ekle</button></div>
+      </div>
+    </article>
   </div>
+
   <div class="cart-bar">
     <div><strong id="cnt">0 ürün</strong> • <span id="sum">0 ₺</span></div>
-    <button class="cart-btn" onclick="order()">WhatsApp / Masa Siparişi →</button>
+    <button class="cart-btn" onclick="checkout()">Siparişi Tamamla</button>
   </div>
+
+  <div id="modal" onclick="if(event.target===this)this.classList.remove('show')">
+    <div class="mbox">
+      <h3 style="margin-bottom:8px;">Sipariş Özeti (Canlı Demo)</h3>
+      <p id="mtxt" style="font-size:14px;color:#57534e;margin-bottom:16px;"></p>
+      <button class="cart-btn" style="width:100%;" onclick="document.getElementById('modal').classList.remove('show')">Tamam</button>
+    </div>
+  </div>
+
   <script>
-    let count = 0, total = 0;
+    let items = [], total = 0;
     function cat(c, btn) {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#menu .item').forEach(el => {
+      document.querySelectorAll('#menu .dish').forEach(el => {
         el.style.display = (c === 'all' || el.dataset.c === c) ? 'flex' : 'none';
       });
     }
     function add(name, p) {
-      count++; total += p;
-      document.getElementById('cnt').textContent = count + ' ürün';
+      items.push(name); total += p;
+      document.getElementById('cnt').textContent = items.length + ' ürün';
       document.getElementById('sum').textContent = total.toLocaleString('tr-TR') + ' ₺';
     }
-    function order() {
-      alert(count === 0 ? 'Önce menüden bir ürün ekleyin!' : '✅ Demo Sipariş Alındı: ' + count + ' ürün, Toplam ' + total.toLocaleString('tr-TR') + ' ₺');
+    function checkout() {
+      const m = document.getElementById('mtxt');
+      if (!items.length) { m.textContent = 'Önce menüden en az bir ürün ekleyin.'; }
+      else { m.textContent = 'Masa #14 için ' + items.length + ' ürün (' + items.join(', ') + ') — Toplam: ' + total.toLocaleString('tr-TR') + ' ₺. Gerçek kurulumda sipariş anında mutfak ekranına veya WhatsApp hattınıza düşer.'; }
+      document.getElementById('modal').classList.add('show');
     }
   </script>
 </body>
