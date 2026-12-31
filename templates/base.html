@@ -258,5 +258,53 @@
       <p class="footer-copy">© 2026 {{ settings.company_name }} / {{ settings.brand_suite }}. {{ t.footer.copyright }}</p>
     </div>
   </footer>
+  <script>
+    (function(){
+      try {
+        var loc = window.location;
+        if (!loc || loc.pathname.indexOf('/admin') === 0) return;
+        var sk = 'bw_sid_v2', sid = '';
+        try {
+          sid = sessionStorage.getItem(sk) || '';
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            sessionStorage.setItem(sk, sid);
+          }
+        } catch (e) { sid = 'ns' + Date.now().toString(36).slice(-6); }
+        var ow = 0;
+        try { ow = localStorage.getItem('bw_ignore_me') === '1' ? 1 : 0; } catch (e) {}
+        var wd = (navigator && navigator.webdriver) ? 1 : 0;
+        var t0 = Date.now(), sentEng = false;
+        function send(ev) {
+          try {
+            var dur = Math.round((Date.now() - t0) / 1000);
+            var body = JSON.stringify({
+              p: loc.pathname,
+              q: loc.search || '',
+              r: document.referrer || '',
+              s: sid,
+              ev: ev,
+              d: dur,
+              wd: wd,
+              ow: ow,
+              l: (navigator && navigator.language) || ''
+            });
+            if (navigator && navigator.sendBeacon) {
+              navigator.sendBeacon('/api/pulse', body);
+            } else {
+              fetch('/api/pulse', { method: 'POST', body: body, keepalive: true }).catch(function(){});
+            }
+          } catch (e) {}
+        }
+        send('pv');
+        setTimeout(function() {
+          if (document.visibilityState !== 'hidden') { sentEng = true; send('eng'); }
+        }, 10000);
+        document.addEventListener('visibilitychange', function() {
+          if (document.visibilityState === 'hidden') send(sentEng ? 'hb' : 'leave');
+        });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

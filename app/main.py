@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse,
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.analytics import analytics
+from app.analytics import analytics, extract_client_ip, extract_country_from_headers
 from app.config import BILWIN_PLAY_APPS, RTL_LANGS, SLUG_TO_TOOL, SUPPORTED_LANGS, TOOLS, settings
 from app.guides import GUIDES, get_guide
 from app.i18n import build_hreflang_links, build_lang_url, get_translations
@@ -68,6 +68,7 @@ async def track_visits_middleware(request: Request, call_next):
             path=path,
             referer=request.headers.get("referer", ""),
             ua=request.headers.get("user-agent", ""),
+            country=extract_country_from_headers(request.headers),
         )
     return response
 
@@ -443,15 +444,55 @@ async def health() -> dict[str, str]:
     return {"status": "ok", "app": settings.site_name}
 
 
-@app.get("/admin/stats", response_class=HTMLResponse)
-async def admin_stats(request: Request, key: str = "") -> HTMLResponse:
+@app.post("/api/pulse")
+async def api_pulse(request: Request) -> Response:
+    try:
+        raw = await request.body()
+        if not raw or len(raw) > 2048:
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        import json as _json
+        data = _json.loads(raw)
+        if not isinstance(data, dict):
+            return Response(status_code=204, headers={"Cache-Control": "no-store"})
+        client_host = request.client.host if request.client else ""
+        analytics.record_pulse(
+            ip=extract_client_ip(request.headers, client_host),
+            ua=request.headers.get("user-agent", ""),
+            country=extract_country_from_headers(request.headers),
+            path=str(data.get("p") or "/"),
+            query=str(data.get("q") or ""),
+            referer=str(data.get("r") or ""),
+            client_sid=str(data.get("s") or ""),
+            event=str(data.get("ev") or "pv"),
+            duration_sec=int(data.get("d") or 0),
+            is_webdriver=bool(data.get("wd")),
+            is_owner=bool(data.get("ow")),
+            browser_lang=str(data.get("l") or ""),
+        )
+    except Exception:
+        pass
+    return Response(status_code=204, headers={"Cache-Control": "no-store"})
+
+
+@app.get("/admin/stats")
+async def admin_stats(request: Request, key: str = "", format: str = "") -> Response:
     if not key or key != settings.stats_key:
         raise HTTPException(status_code=403, detail="Forbidden")
+    snap = analytics.snapshot()
+    if format == "json":
+        import json as _json
+        return Response(
+            content=_json.dumps(snap, ensure_ascii=False, indent=2),
+            media_type="application/json",
+            headers={"Cache-Control": "no-store"},
+        )
     ctx = _base_context(request, "tr", "video")
-    ctx["stats"] = analytics.snapshot()
+    ctx["stats"] = snap
     ctx["hreflangs"] = []
     ctx["canonical_url"] = f"{settings.base_url}/admin/stats"
-    return templates.TemplateResponse(request, "stats.html", ctx)
+    resp = templates.TemplateResponse(request, "stats.html", ctx)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 # --- SEO Guides / Rehberler (TR & EN) ---

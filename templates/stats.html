@@ -1,41 +1,122 @@
 {% extends "base.html" %}
 
-{% block title %}Live Analytics — {{ settings.site_name }} ({{ settings.brand_suite }}){% endblock %}
+{% block title %}Canlı Gerçek Oturum &amp; Ülke Analitiği — {{ settings.site_name }}{% endblock %}
 {% block robots %}noindex, nofollow{% endblock %}
 
 {% block content %}
 <section class="section">
-  <div class="container" style="max-width: 960px;">
-    <div class="play-header">
+  <div class="container" style="max-width: 1080px;">
+    <div class="play-header" style="flex-wrap: wrap; gap: 12px;">
       <div>
-        <h1>📊 {{ settings.site_name }} Canlı Ziyaretçi &amp; İndirme Paneli</h1>
-        <p class="sz-note">Sunucu başlangıcı: {{ stats.started_at }} (Botlar ve health ping'leri hariç gerçek ziyaretler)</p>
+        <h1>🌍 {{ settings.site_name }} Gerçek İnsan Oturumları &amp; Ülke Analitiği</h1>
+        <p class="sz-note">
+          Başlangıç: <strong>{{ stats.started_at }}</strong> • AdBlock kullanan gerçek tarayıcıları yakalar; botları, sahte tarayıcıları ve senin cihazını otomatik ayırır.
+        </p>
       </div>
-      <a href="" class="btn-play-all">↻ Yenile</a>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="ownerToggleBtn" class="btn-play-all" style="cursor:pointer; border:1px solid rgba(16,185,129,0.45);">
+          🛡️ Bu Cihazı Hariç Tut: AÇIK
+        </button>
+        <a href="" class="btn-play-all">↻ Yenile</a>
+      </div>
     </div>
 
+    <!-- 1. VİTRİN: TÜRKİYE HARİÇ GERÇEK YABANCI ZİYARETÇİLER -->
+    <div class="about-card" style="margin-bottom: 20px; border: 1px solid rgba(16,185,129,0.35);">
+      <h2 style="margin-bottom: 12px;">🌍 Türkiye Hariç Gerçek Yabancı Trafik (Bizim Girişler &amp; TR Hariç)</h2>
+      <div class="grid-3" style="gap: 14px;">
+        <div class="highlight-card">
+          <div class="highlight-icon">🟢</div>
+          <h3>{{ stats.foreign_active_5m }}</h3>
+          <p>Şu An Sitede Aktif Yabancı (Son 5 Dk)</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🧑‍💻</div>
+          <h3>{{ stats.foreign_unique_visitors }} kişi / {{ stats.foreign_sessions }} oturum</h3>
+          <p>Yabancı Tekil Kişi &amp; Gerçek Oturum</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">⏱️</div>
+          <h3>{{ stats.foreign_engaged_sessions }} etkileşimli • {{ stats.foreign_pageviews }} sayfa</h3>
+          <p>10+ Sn Kalan Kaliteli Oturum &amp; Sayfa</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GENEL ÖZET (TÜM DÜNYA + İNDİRME AKSİYONLARI) -->
     <div class="grid-3" style="margin-bottom: 22px;">
       <div class="highlight-card">
-        <div class="highlight-icon">👁️</div>
-        <h3>{{ stats.total_pageviews }}</h3>
-        <p>Toplam Gerçek Sayfa Görüntülenmesi</p>
+        <div class="highlight-icon">👥</div>
+        <h3>{{ stats.human_unique_visitors }} kişi / {{ stats.human_sessions }} oturum</h3>
+        <p>Tüm Dünya Gerçek Oturum (TR: {{ stats.tr_sessions }} oturum)</p>
       </div>
       <div class="highlight-card">
-        <div class="highlight-icon">🔍</div>
-        <h3>{{ stats.total_fetches }}</h3>
-        <p>Toplam Link Çözümleme (Fetch)</p>
+        <div class="highlight-icon">🎬</div>
+        <h3>{{ stats.total_fetches }} çözümleme / {{ stats.total_downloads }} indirme</h3>
+        <p>Medya Çözümleme &amp; Dosya İndirme</p>
       </div>
       <div class="highlight-card">
-        <div class="highlight-icon">⬇️</div>
-        <h3>{{ stats.total_downloads }}</h3>
-        <p>Toplam Dosya İndirme</p>
+        <div class="highlight-icon">🛡️</div>
+        <h3>{{ stats.owner_ignored_hits }} sahip • {{ stats.webdriver_ignored_hits }} otomasyon</h3>
+        <p>İstatistikten Otomatik Elenen Test Girişi</p>
       </div>
     </div>
 
+    <!-- 3. ÜLKE DAĞILIMI VE TRAFİK KAYNAKLARI -->
     <div class="grid-2" style="margin-bottom: 22px;">
       <div class="about-card">
-        <h2>En Çok Girilen Sayfalar</h2>
-        {% if stats.top_pages %}
+        <h2>🏳️ Ülkelere Göre Gerçek Oturumlar</h2>
+        {% if stats.countries %}
+        <ul class="official-list">
+          {% for c in stats.countries %}
+          <li>
+            <strong>{{ c.label }}</strong> —
+            <strong>{{ c.visitors }}</strong> kişi •
+            <strong>{{ c.sessions }}</strong> oturum
+            ({{ c.engaged }} etkileşimli, {{ c.pageviews }} sayfa)
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>Henüz doğrulanmış gerçek tarayıcı oturumu yok.</p>
+        {% endif %}
+      </div>
+
+      <div class="about-card">
+        <h2>🔗 Gerçek Trafik Kaynakları (Türkiye Hariç)</h2>
+        {% if stats.sources_foreign %}
+        <ul class="official-list">
+          {% for src, cnt in stats.sources_foreign %}
+          <li><strong>{{ cnt }}</strong> oturum × <code>{{ src }}</code></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>Henüz yabancı kaynak kaydı yok.</p>
+        {% endif %}
+
+        {% if stats.sources_all %}
+        <h3 style="margin-top:16px; font-size:0.95rem;">Tüm Dünya Kaynaklar (TR Dahil)</h3>
+        <ul class="official-list">
+          {% for src, cnt in stats.sources_all %}
+          <li><strong>{{ cnt }}</strong> oturum × <code>{{ src }}</code></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 4. EN ÇOK GİRİLEN SAYFALAR VE AI BOT TARAMALARI -->
+    <div class="grid-2" style="margin-bottom: 22px;">
+      <div class="about-card">
+        <h2>📄 Yabancı Ziyaretçilerin Girdiği Sayfalar (TR Hariç)</h2>
+        {% if stats.top_pages_foreign %}
+        <ul class="official-list">
+          {% for path, cnt in stats.top_pages_foreign %}
+          <li><strong>{{ cnt }}</strong> × <code>{{ path }}</code></li>
+          {% endfor %}
+        </ul>
+        {% elif stats.top_pages %}
+        <p class="sz-note" style="margin-bottom:8px;">Yabancı sayfa kaydı bekleniyor; tüm gerçek sayfa açılışları:</p>
         <ul class="official-list">
           {% for path, cnt in stats.top_pages %}
           <li><strong>{{ cnt }}</strong> × <code>{{ path }}</code></li>
@@ -47,37 +128,74 @@
       </div>
 
       <div class="about-card">
-        <h2>Trafik Kaynakları (Referrer) &amp; Modlar</h2>
-        {% if stats.top_referrers %}
+        <h2>🤖 Yapay Zeka &amp; Arama Motoru Taramaları (İnsan Sayısına Karışmaz)</h2>
+        {% if stats.bot_counts %}
         <ul class="official-list">
-          {% for ref, cnt in stats.top_referrers %}
-          <li><strong>{{ cnt }}</strong> × {{ ref }}</li>
+          {% for bot_name, cnt in stats.bot_counts %}
+          <li><strong>{{ cnt }}</strong> × {{ bot_name }}</li>
           {% endfor %}
         </ul>
+        {% else %}
+        <p>Henüz bot taraması kaydedilmedi.</p>
         {% endif %}
-        {% if stats.top_modes %}
-        <h3 style="margin-top:14px; font-size:0.95rem;">Kullanılan Araç Modları</h3>
+        {% if stats.recent_bots %}
+        <h3 style="margin-top:14px; font-size:0.95rem;">Son AI / Arama Botu Ziyaretleri</h3>
         <ul class="official-list">
-          {% for m, cnt in stats.top_modes %}
-          <li><strong>{{ cnt }}</strong> × {{ m }}</li>
+          {% for b in stats.recent_bots[:8] %}
+          <li><code>{{ b.time }}</code> • <strong>{{ b.bot }}</strong> → <code>{{ b.path }}</code></li>
           {% endfor %}
         </ul>
         {% endif %}
       </div>
     </div>
 
+    <!-- 5. CANLI GERÇEK OTURUM AKIŞI -->
     <div class="about-card">
-      <h2>Son Ziyaretler (Canlı Akış)</h2>
-      {% if stats.recent %}
+      <h2>🕒 Son Gerçek İnsan Oturumları (Canlı Akış — Kalma Süreli)</h2>
+      {% if stats.recent_sessions %}
       <ul class="official-list">
-        {% for row in stats.recent %}
-        <li><code>{{ row.time }}</code> • <strong>{{ row.device }}</strong> • <code>{{ row.path }}</code> ({{ row.referer }})</li>
+        {% for row in stats.recent_sessions %}
+        <li>
+          {% if row.is_active %}🟢{% else %}⚪{% endif %}
+          <code>{{ row.time }}</code> •
+          <strong>{{ row.country }}</strong> •
+          {{ row.device }} •
+          Kaynak: <code>{{ row.source }}</code> •
+          Sayfa: <code>{{ row.last_path }}</code>
+          ({{ row.pageviews }} sayfa, süre: <strong>{{ row.duration }}</strong>{% if row.engaged %} ✓ Etkileşimli{% endif %})
+        </li>
         {% endfor %}
       </ul>
       {% else %}
-      <p>Henüz ziyaret kaydı yok.</p>
+      <p>Yeni sistem devreye girdi — ilk gerçek ziyaretçiler geldiğinde ülke, kaynak ve kalma süresiyle burada listelenecek.</p>
       {% endif %}
     </div>
   </div>
 </section>
+
+<script>
+  (function(){
+    var key = 'bw_ignore_me';
+    var btn = document.getElementById('ownerToggleBtn');
+    try {
+      if (localStorage.getItem(key) === null) {
+        localStorage.setItem(key, '1');
+      }
+      function render() {
+        var on = localStorage.getItem(key) === '1';
+        if (!btn) return;
+        btn.textContent = on ? '🛡️ Bu Cihazı Hariç Tut: AÇIK' : '👁️ Bu Cihazı Hariç Tut: KAPALI';
+        btn.style.opacity = on ? '1' : '0.7';
+      }
+      render();
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = localStorage.getItem(key) === '1' ? '0' : '1';
+          localStorage.setItem(key, next);
+          render();
+        });
+      }
+    } catch (e) {}
+  })();
+</script>
 {% endblock %}
