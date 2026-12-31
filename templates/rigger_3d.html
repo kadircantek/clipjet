@@ -287,6 +287,25 @@
                 <button type="button" class="rig-sample-card" data-sample-rig="bird">🦅 {% if lang == 'tr' %}Kuş / Kartal{% else %}Bird / Eagle{% endif %}</button>
               </div>
             </div>
+
+            <div class="b3d-card">
+              <details>
+                <summary style="cursor:pointer; font-size:0.82rem; font-weight:800; color:#67e8f9;">
+                  💡 {% if lang == 'tr' %}Hangi Modeller Riglenir &amp; En İyi Sonuç İpuçları{% else %}Supported Model Sources &amp; Best Rigging Tips{% endif %}
+                </summary>
+                <div class="b3d-small" style="margin-top:8px;">
+                  {% if lang == 'tr' %}
+                  <p style="margin-bottom:6px;">• <strong>AI 3D Araçları:</strong> Meshy AI (<code>.meshy</code> / <code>.glb</code>), Tripo3D, Rodin, Hunyuan3D veya Luma'dan indirdiğiniz karakterleri doğrudan yükleyin.</p>
+                  <p style="margin-bottom:6px;">• <strong>3D Market &amp; Programlar:</strong> Sketchfab, Blender, Blockbench, ReadyPlayerMe, Quaternius (<code>.glb</code>, <code>.fbx</code>, <code>.obj</code>, <code>.dae</code>, <code>.stl</code>).</p>
+                  <p style="margin-bottom:0;">• <strong>Altın Kural:</strong> Kolları gövdeden ayrık (<strong>T-Pose</strong> veya <strong>A-Pose</strong>) ve bacakları birbirine yapışık olmayan modeller en temiz sonucu verir. Parmakları birleşik AI modellerde 2. sekmede <em>Basit El</em> seçili bırakın.</p>
+                  {% else %}
+                  <p style="margin-bottom:6px;">• <strong>AI 3D Generators:</strong> Directly drop characters from Meshy AI (<code>.meshy</code> / <code>.glb</code>), Tripo3D, Rodin, or Hunyuan3D.</p>
+                  <p style="margin-bottom:6px;">• <strong>3D Suites &amp; Stores:</strong> Sketchfab, Blender, ReadyPlayerMe, Quaternius (<code>.glb</code>, <code>.fbx</code>, <code>.obj</code>, <code>.dae</code>, <code>.stl</code>).</p>
+                  <p style="margin-bottom:0;">• <strong>Best Pose:</strong> Use a forward-facing <strong>T-Pose</strong> or <strong>A-Pose</strong> mesh with separated legs, and keep <em>Simplified Hand</em> enabled for AI meshes with fused fingers.</p>
+                  {% endif %}
+                </div>
+              </details>
+            </div>
           </div>
 
           <!-- STEP 2: SKELETON TEMPLATE & MIXAMO-STYLE 3D JOINT PLACEMENT -->
@@ -549,5 +568,5 @@
   </section>
 </div>
 
-<script type="module" src="/static/rigger/rigger-app.js?v=2"></script>
+<script type="module" src="/static/rigger/rigger-app.js?v=3"></script>
 {% endblock %}

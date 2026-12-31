@@ -274,14 +274,61 @@ function normalizeModelHeightToTemplate() {
   }
 }
 
-function frameCameraOnModel() {
+function frameCameraOnModel(activeClip = null) {
   const h = modelBounds.height || 1.8;
-  const span = Math.max(h * 1.9, (modelBounds.width || 0.6) * 0.92, (modelBounds.depth || 0.4) * 0.92, 1.5);
-  const targetY = currentRigKey === 'dragon' ? h * 0.95 : h * 0.52;
-  controls.target.set(0, targetY, 0);
-  camera.position.set(currentRigKey === 'fox' ? span * 0.38 : 0, targetY + h * 0.14, span);
-  camera.near = 0.01;
-  camera.far = span * 40;
+  const w = modelBounds.width || 0.6;
+  const d = modelBounds.depth || 0.4;
+
+  // Base bounding box from rest mesh
+  const box = new THREE.Box3(
+    new THREE.Vector3(-w * 0.52, 0, -d * 0.52),
+    new THREE.Vector3(w * 0.52, h, d * 0.52)
+  );
+
+  // Expand box by live bone positions + full animation clip root/hips trajectory envelope!
+  if (isRigged && riggedGroup) {
+    riggedGroup.updateMatrixWorld(true);
+    const pad = Math.max(h, w, d) * 0.28;
+    const bp = new THREE.Vector3();
+    riggedGroup.traverse(obj => {
+      if (obj.isBone && obj.name !== 'root') {
+        obj.getWorldPosition(bp);
+        box.expandByPoint(new THREE.Vector3(bp.x - pad, bp.y - pad * 0.5, bp.z - pad));
+        box.expandByPoint(new THREE.Vector3(bp.x + pad, bp.y + pad * 0.65, bp.z + pad));
+      }
+    });
+  }
+
+  const clipToMeasure = activeClip || (activeAction ? activeAction.getClip() : null);
+  if (clipToMeasure?.tracks) {
+    for (const tr of clipToMeasure.tracks) {
+      if (tr.name.includes('.position') && tr.values?.length >= 3) {
+        let minY = Infinity, maxY = -Infinity;
+        for (let i = 1; i < tr.values.length; i += 3) {
+          if (tr.values[i] < minY) minY = tr.values[i];
+          if (tr.values[i] > maxY) maxY = tr.values[i];
+        }
+        if (Number.isFinite(maxY)) {
+          box.expandByPoint(new THREE.Vector3(0, maxY + h * 0.62, 0));
+          box.expandByPoint(new THREE.Vector3(0, Math.min(0, minY), 0));
+        }
+      }
+    }
+  }
+
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const radius = Math.max(size.length() * 0.5, 0.4);
+  const vFov = (camera.fov * Math.PI) / 180;
+  const hFov = 2 * Math.atan(Math.tan(vFov * 0.5) * Math.max(camera.aspect, 0.5));
+  const minFov = Math.min(vFov, hFov);
+  const dist = (radius / Math.sin(minFov * 0.5)) * 1.18;
+
+  const sideOffset = currentRigKey === 'fox' ? dist * 0.36 : (currentRigKey === 'dragon' ? dist * 0.18 : 0);
+  controls.target.copy(center);
+  camera.position.set(center.x + sideOffset, center.y + size.y * 0.12, center.z + dist);
+  camera.near = Math.max(0.01, radius / 500);
+  camera.far = dist + radius * 60;
   camera.updateProjectionMatrix();
   controls.update();
 }
@@ -821,15 +868,17 @@ async function getProcessedClipForItem(item) {
   return clip;
 }
 
-function startClipOnMixer(clip, loop = true) {
+function startClipOnMixer(clip, loop = true, reframe = true) {
   if (!mixer || !riggedGroup) return;
   mixer.stopAllAction();
   mixer.uncacheRoot(riggedGroup);
   activeAction = mixer.clipAction(clip);
   activeAction.setLoop(loop ? THREE.LoopRepeat : THREE.LoopRepeat, Infinity);
   activeAction.play();
+  mixer.update(0.001);
   isPaused = false;
   $('anim-pause-btn').textContent = '⏸';
+  if (reframe) frameCameraOnModel(clip);
 }
 
 async function playLibraryAnimation(animId) {
@@ -867,7 +916,7 @@ async function refreshActiveClipWarp() {
   if (!item) return;
   const prevTime = activeAction ? activeAction.time : 0;
   const clip = await getProcessedClipForItem(item);
-  startClipOnMixer(clip, true);
+  startClipOnMixer(clip, true, false);
   if (activeAction) activeAction.time = prevTime;
 }
 
@@ -1054,7 +1103,7 @@ $('heatmap-btn').onclick = () => {
   applyHeatmapState(!showHeatmap);
 };
 
-$('rig-reset-cam').onclick = frameCameraOnModel;
+$('rig-reset-cam').onclick = () => frameCameraOnModel();
 
 $('rig-png-btn').onclick = async () => {
   const prevBg = scene.background;
