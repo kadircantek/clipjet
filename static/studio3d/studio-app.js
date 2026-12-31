@@ -289,6 +289,7 @@ function show(next) {
   cleanPaint();
   asset = next;
   $('empty').hidden = true;
+  if ($('floating-top')) $('floating-top').hidden = false;
   $('quick-strip').hidden = false;
 
   for (const id of ['view-tools', 'mesh-tools', 'paint-tools', 'export-tools']) $(id).hidden = false;
@@ -570,7 +571,10 @@ $('batch-btn').onclick = () => batch && job(async (signal, current) => {
 });
 
 $('open-btn').onclick = () => $('picker').click();
-$('empty-open-btn').onclick = () => $('picker').click();
+$('empty-open-btn').onclick = e => { e.stopPropagation(); $('picker').click(); };
+$('empty-card')?.addEventListener('click', e => {
+  if (!e.target.closest('button')) $('picker').click();
+});
 $('folder-btn').onclick = () => $('folder-picker').click();
 document.querySelectorAll('[data-open-trigger]').forEach(btn => {
   btn.addEventListener('click', () => $('picker').click());
@@ -947,7 +951,7 @@ async function openSample() {
   });
 }
 
-$('sample-btn').onclick = openSample;
+$('sample-btn').onclick = e => { e.stopPropagation(); openSample(); };
 $('sample-btn-dock')?.addEventListener('click', openSample);
 
 updatePrinter();

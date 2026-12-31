@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="/static/css/studio3d.css?v=1" />
+<meta name="keywords" content="{% if lang == 'tr' %}.meshy açma, meshy to glb, meshy to stl, meshy dönüştürücü, glb to color 3mf, bambu studio çok renkli 3mf, orcaslicer 3mf boyama, prusaslicer 3mf, online 3d model görüntüleyici, 3d mesh tamiri, stl delik kapatma, poligon düşürme, fbx obj glb dönüştürücü{% else %}meshy to glb, open meshy file, meshy to stl, glb to color 3mf, painted 3mf converter, bambu studio multicolor 3mf, repair ai 3d model, online 3d viewer, meshopt reducer, stl mesh repair, glb to usdz, batch 3d converter{% endif %}" />
+<meta property="og:locale" content="{% if lang == 'tr' %}tr_TR{% else %}{{ lang }}_{{ lang | upper }}{% endif %}" />
+<link rel="stylesheet" href="/static/css/studio3d.css?v=4" />
 <script type="importmap">
 {
   "imports": {
@@ -12,79 +14,226 @@
 </script>
 {% endblock %}
 
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "{{ settings.company_name }}",
+      "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "BilWin", "{{ settings.site_name }}"],
+      "url": "{{ settings.base_url }}/",
+      "email": "{{ settings.contact_email }}",
+      "sameAs": [
+        "{{ settings.google_play_dev }}",
+        "{{ settings.social_tiktok }}"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "{{ settings.site_name }}",
+          "item": "{{ settings.base_url }}{{ nav_urls.video }}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ t.tools.studio_3d.h1 | tojson }},
+          "item": "{{ canonical_url }}"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": {{ (settings.site_name ~ " — " ~ t.tools.studio_3d.h1) | tojson }},
+      "url": "{{ canonical_url }}",
+      "applicationCategory": "DesignApplication",
+      "applicationSubCategory": "3D Model Converter & Mesh Repair Studio",
+      "operatingSystem": "All (WebGL Browser — Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": "{{ lang }}",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript and WebGL",
+      "featureList": [
+        "Open and decode .meshy files to standard GLB, STL, OBJ, 3MF, PLY, and USDZ",
+        "100% client-side in-browser processing with zero file uploads",
+        "Automatic 3D mesh check, hole filling, and floating fragment removal",
+        "Texture-preserving polygon and triangle count reduction (meshoptimizer)",
+        "3D print overhang & wall-thickness analysis, auto-orientation, and flat-base cutting",
+        "Multi-color filament Texture-to-Paint 3MF export for Bambu Studio, OrcaSlicer, and PrusaSlicer",
+        "Batch multi-file 3D conversion to ZIP and transparent HD PNG rendering"
+      ],
+      "creator": {
+        "@type": "Organization",
+        "name": "{{ settings.company_name }}"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% if lang == 'tr' %}
+        {
+          "@type": "Question",
+          "name": ".meshy dosyası nasıl açılır ve GLB veya STL'e nasıl çevrilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bilwin Apps Pro 3D Stüdyo sayfasına .meshy dosyanızı sürükleyip bırakmanız veya Dosya Seç butonuyla seçmeniz yeterlidir. Dosya sunucuya yüklenmeden tarayıcınızda anında çözülür; üstteki Tek Tık İndir çubuğundan standart .GLB, sıkıştırılmış Web GLB, .STL, .OBJ, .USDZ veya .3MF olarak ücretsiz indirebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3D modellerim herhangi bir sunucuya yükleniyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Tüm .meshy şifre çözme, mesh tamiri, poligon düşürme ve çok renkli 3MF boyama işlemleri %100 kendi cihazınızın tarayıcısında (WebGL ve Web Worker ile) gerçekleşir. Dosyalarınız hiçbir sunucuya gönderilmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dokulu GLB veya .meshy modeli Bambu Studio / OrcaSlicer için çok renkli 3MF'e nasıl dönüştürülür?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modelinizi açtıktan sonra sağ paneldeki Boya sekmesine geçin, 3D yazıcı profilinizi (ör. Bambu Lab X1/P1/A1, Prusa MMU3/XL veya Snapmaker) ve filament renk sayısını (2–16) seçip Çok Renkli Boya Üret butonuna tıklayın. Ardından İndir sekmesinden Boyalı Renkli 3MF formatında dışa aktarın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yapay zeka ile üretilen 3D modellerdeki delikler ve baskı hataları nasıl onarılır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Onar sekmesindeki Mesh Tamir Et aracı açık kenarları (delikleri) kapatır, havada asılı kopuk parçaları temizler ve ters yüzeyleri düzeltir. Ayrıca Otomatik Yönlendir ve Düz Taban Kes araçlarıyla modelinizi 3D yazıcı tablasına tam oturacak hale getirebilirsiniz."
+          }
+        }
+        {% else %}
+        {
+          "@type": "Question",
+          "name": "How do I open a .meshy file and convert it to GLB or STL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drag and drop your .meshy file into Bilwin Apps Pro 3D Studio or click Choose Files. The container is decoded locally in your browser via WebCrypto and meshoptimizer, letting you export clean standard GLB, Web GLB, STL, OBJ, PLY, USDZ, or 3MF files in one click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my 3D models uploaded to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every operation — decoding, mesh repair, triangle reduction, multi-color 3MF painting, and batch ZIP conversion — runs 100% locally inside your browser using WebGL and Web Workers. Your files never leave your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I convert a textured GLB or .meshy model into a multi-color Painted 3MF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open your textured model, go to the Paint tab, pick your printer preset (such as Bambu Lab AMS, OrcaSlicer, or Prusa MMU/XL) and desired filament count (2–16 colors), click Generate Paint, and export as Painted Multi-Color 3MF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I repair AI-generated 3D models for 3D printing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Switch to the Fix tab to inspect open edges and floating debris, click Repair Mesh to make the geometry watertight, simplify excessive polygons, auto-orient to reduce overhangs, and cut a flat base for reliable print-bed adhesion."
+          }
+        }
+        {% endif %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
-<section class="b3d-hero">
-  <div class="container">
-    <div class="b3d-hero-eyebrow">
-      ⚡ {% if lang == 'tr' %}PRO 3D &amp; .MESHY STÜDYO • %100 TARAYICIDA (SUNUCUYA YÜKLENMEZ){% else %}PRO 3D &amp; .MESHY STUDIO • 100% IN-BROWSER &amp; PRIVATE{% endif %}
-    </div>
-    <h1>{{ t.tools.studio_3d.h1 }}</h1>
-    <p class="b3d-hero-sub">{{ t.tools.studio_3d.subtitle }}</p>
-    <div class="b3d-format-chips" aria-label="Supported 3D formats">
-      <span class="b3d-chip b3d-chip-accent">.MESHY</span>
-      <span class="b3d-chip b3d-chip-accent">GLB / Web GLB</span>
-      <span class="b3d-chip b3d-chip-accent">{% if lang == 'tr' %}Renkli 3MF (Bambu / Prusa / Orca){% else %}Painted Color 3MF{% endif %}</span>
-      <span class="b3d-chip">STL</span>
-      <span class="b3d-chip">glTF</span>
-      <span class="b3d-chip">OBJ + MTL</span>
-      <span class="b3d-chip">FBX</span>
-      <span class="b3d-chip">PLY</span>
-      <span class="b3d-chip">DAE</span>
-      <span class="b3d-chip">USDZ</span>
-    </div>
-  </div>
-</section>
-
-<div class="b3d-outer">
-  <div class="b3d-shell" id="b3d-shell" data-lang="{{ lang }}">
-    <!-- LEFT: Interactive 3D Stage -->
-    <div class="b3d-stage">
-      <div class="b3d-floating-top">
-        <div class="b3d-glass-group">
-          <button type="button" id="wireframe" class="b3d-tool-pill" aria-pressed="false">🕸️ Wireframe</button>
-          <button type="button" id="skeleton-btn" class="b3d-tool-pill" aria-pressed="false" hidden>🦴 Rig</button>
-          <button type="button" id="grid-btn" class="b3d-tool-pill" aria-pressed="true">📏 Grid</button>
-          <button type="button" id="rotate" class="b3d-tool-pill" aria-pressed="false">🔄 {% if lang == 'tr' %}Döndür{% else %}Auto-Spin{% endif %}</button>
-          <button type="button" id="reset" class="b3d-tool-pill">🎯 {% if lang == 'tr' %}Ortala{% else %}Reset{% endif %}</button>
+<div class="b3d-page">
+  <!-- Compact Above-the-Fold Studio Header Bar -->
+  <section class="b3d-topbar">
+    <div class="b3d-topbar-inner">
+      <div class="b3d-title-wrap">
+        <div class="b3d-title-row">
+          <h1>{{ t.tools.studio_3d.h1 }}</h1>
+          <span class="b3d-privacy-pill">🔒 {% if lang == 'tr' %}%100 Tarayıcıda • Sunucuya Yüklenmez{% else %}100% Local • No Upload{% endif %}</span>
         </div>
-        <div class="b3d-glass-group">
-          <button type="button" id="png-btn" class="b3d-tool-pill b3d-tool-pill-png">📸 {% if lang == 'tr' %}Şeffaf PNG{% else %}PNG Render{% endif %}</button>
-          <button type="button" id="fullscreen-btn" class="b3d-tool-pill" title="Fullscreen">⛶</button>
-        </div>
+        <p class="b3d-topbar-sub">{{ t.tools.studio_3d.subtitle }}</p>
       </div>
+      <div class="b3d-format-chips" aria-label="Supported 3D formats">
+        <span class="b3d-chip b3d-chip-accent">.MESHY</span>
+        <span class="b3d-chip b3d-chip-accent">GLB</span>
+        <span class="b3d-chip b3d-chip-accent">{% if lang == 'tr' %}Renkli 3MF{% else %}Color 3MF{% endif %}</span>
+        <span class="b3d-chip">STL</span>
+        <span class="b3d-chip">OBJ</span>
+        <span class="b3d-chip">FBX</span>
+        <span class="b3d-chip">glTF</span>
+        <span class="b3d-chip">PLY</span>
+        <span class="b3d-chip">USDZ</span>
+      </div>
+    </div>
+  </section>
 
-      <section id="viewport" aria-label="Interactive 3D model preview">
-        <div id="empty">
-          <div class="b3d-empty-card">
-            <div class="b3d-empty-icon">🧊</div>
-            <h2>
-              {% if lang == 'tr' %}
-              .meshy veya 3D Modelini Sürükle &amp; Anında Dönüştür
-              {% else %}
-              Drop Any .meshy or 3D Model to Inspect, Fix &amp; Convert
-              {% endif %}
-            </h2>
-            <p>
-              {% if lang == 'tr' %}
-              <strong>.meshy</strong>, GLB, glTF, STL, 3MF, OBJ, FBX, PLY ve DAE dosyalarını aç; mesh deliklerini onar, poligon düşür, çok renkli 3MF boya veya tek tıkla GLB / STL indir.
-              {% else %}
-              Open <strong>.meshy</strong>, GLB, glTF, STL, 3MF, OBJ, FBX, PLY &amp; DAE files — repair meshes, simplify polygons, generate multi-color 3MF paint, and export locally.
-              {% endif %}
-            </p>
-            <div class="b3d-empty-actions">
-              <button type="button" id="empty-open-btn" class="b3d-btn">
-                📂 {% if lang == 'tr' %}3D Dosya Seç{% else %}Choose 3D Files{% endif %}
-              </button>
-              <button type="button" id="sample-btn" class="b3d-btn b3d-btn-sec">
-                🦫 {% if lang == 'tr' %}Dokulu Örnek Modeli Dene{% else %}Try Textured Sample{% endif %}
-              </button>
-            </div>
-            <p class="b3d-empty-note">
-              🔒 {% if lang == 'tr' %}%100 cihazında işlenir — modellerin hiçbir sunucuya yüklenmez.{% else %}100% processed on your device — zero files uploaded to any server.{% endif %}
-            </p>
+  <!-- Main Pro Studio Workspace -->
+  <div class="b3d-outer">
+    <div class="b3d-shell" id="b3d-shell" data-lang="{{ lang }}">
+      <!-- LEFT: Interactive 3D Stage -->
+      <div class="b3d-stage">
+        <!-- Floating View Toolbar (appears once a model is loaded so empty stage stays clutter-free!) -->
+        <div class="b3d-floating-top" id="floating-top" hidden>
+          <div class="b3d-glass-group">
+            <button type="button" id="wireframe" class="b3d-tool-pill" aria-pressed="false">🕸️ Wire<span class="b3d-hide-xs">frame</span></button>
+            <button type="button" id="skeleton-btn" class="b3d-tool-pill" aria-pressed="false" hidden>🦴 Rig</button>
+            <button type="button" id="grid-btn" class="b3d-tool-pill" aria-pressed="true">📏 Grid</button>
+            <button type="button" id="rotate" class="b3d-tool-pill" aria-pressed="false" title="{% if lang == 'tr' %}Döndür{% else %}Auto-Spin{% endif %}">🔄<span class="b3d-hide-xs"> {% if lang == 'tr' %}Döndür{% else %}Spin{% endif %}</span></button>
+            <button type="button" id="reset" class="b3d-tool-pill" title="{% if lang == 'tr' %}Ortala{% else %}Reset View{% endif %}">🎯<span class="b3d-hide-xs"> {% if lang == 'tr' %}Ortala{% else %}Reset{% endif %}</span></button>
+          </div>
+          <div class="b3d-glass-group">
+            <button type="button" id="png-btn" class="b3d-tool-pill b3d-tool-pill-png">📸 PNG</button>
+            <button type="button" id="fullscreen-btn" class="b3d-tool-pill" title="Fullscreen">⛶</button>
           </div>
         </div>
 
+        <section id="viewport" aria-label="Interactive 3D model preview">
+          <div id="empty">
+            <div class="b3d-empty-card" id="empty-card">
+              <div class="b3d-empty-icon">🧊</div>
+              <h2>
+                {% if lang == 'tr' %}
+                .meshy veya 3D Dosyanı Buraya Sürükle
+                {% else %}
+                Drop Any .meshy or 3D Model Here
+                {% endif %}
+              </h2>
+              <p>
+                {% if lang == 'tr' %}
+                <strong>.meshy</strong>, GLB, STL, 3MF, OBJ, FBX, PLY, DAE aç — onar, çok renkli 3MF boya ve dönüştür.
+                {% else %}
+                Open <strong>.meshy</strong>, GLB, STL, 3MF, OBJ, FBX, PLY &amp; DAE — inspect, repair, paint 3MF &amp; export.
+                {% endif %}
+              </p>
+              <div class="b3d-empty-actions">
+                <button type="button" id="empty-open-btn" class="b3d-btn">
+                  📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose Files{% endif %}
+                </button>
+                <button type="button" id="sample-btn" class="b3d-btn b3d-btn-sec">
+                  🦫 {% if lang == 'tr' %}Örnek Modeli Dene{% else %}Try Sample Model{% endif %}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="drop-overlay" hidden>
+            <div>📥 {% if lang == 'tr' %}3D Modelini, Klasörü veya Model URL'sini Bırak{% else %}Drop 3D Model, Folder, or Model URL{% endif %}</div>
+          </div>
+        </section>
+
+        <!-- HUD Bar: floats cleanly at bottom on PC, docks cleanly below canvas on Mobile! -->
         <div id="hud-bar" class="b3d-hud" hidden aria-live="polite">
           <div class="b3d-hud-left">
             <span id="hud-type" class="b3d-hud-badge">GLB</span>
@@ -98,468 +247,507 @@
             <button type="button" id="hud-health" class="b3d-hud-health">⏳</button>
           </div>
         </div>
-
-        <div id="drop-overlay" hidden>
-          <div>📥 {% if lang == 'tr' %}3D Modelini, Klasörü veya Model URL'sini Buraya Bırak{% else %}Drop 3D Model, Companion Files, or Model URL Here{% endif %}</div>
-        </div>
-      </section>
-    </div>
-
-    <!-- RIGHT: Tabbed Pro Control Dock -->
-    <aside class="b3d-dock" aria-label="3D Studio Tools">
-      <!-- 1-Click Quick Export Strip (appears as soon as a model is loaded) -->
-      <div id="quick-strip" class="b3d-quick-strip" hidden>
-        <span class="b3d-quick-label">⚡ {% if lang == 'tr' %}Tek Tık İndir{% else %}Quick Export{% endif %}</span>
-        <button type="button" id="quick-glb" class="b3d-quick-btn">.GLB</button>
-        <button type="button" id="quick-glb-small" class="b3d-quick-btn">{% if lang == 'tr' %}Küçük GLB{% else %}Web GLB{% endif %}</button>
-        <button type="button" id="quick-stl" class="b3d-quick-btn">.STL</button>
-        <button type="button" id="quick-png" class="b3d-quick-btn">.PNG</button>
       </div>
 
-      <!-- 5 Studio Tabs -->
-      <div class="b3d-tabs" role="tablist">
-        <button type="button" class="b3d-tab active" data-tab="open" role="tab" aria-selected="true">
-          <span class="b3d-tab-ico">📂</span>
-          <span>{% if lang == 'tr' %}Aç{% else %}Open{% endif %}</span>
-        </button>
-        <button type="button" class="b3d-tab" data-tab="view" role="tab" aria-selected="false">
-          <span class="b3d-tab-ico">👁️</span>
-          <span>{% if lang == 'tr' %}Sahne{% else %}View{% endif %}</span>
-        </button>
-        <button type="button" class="b3d-tab" data-tab="fix" role="tab" aria-selected="false">
-          <span class="b3d-tab-ico">🛠️</span>
-          <span>{% if lang == 'tr' %}Onar{% else %}Fix{% endif %}</span>
-        </button>
-        <button type="button" class="b3d-tab" data-tab="paint" role="tab" aria-selected="false">
-          <span class="b3d-tab-ico">🎨</span>
-          <span>{% if lang == 'tr' %}3MF Boya{% else %}Paint{% endif %}</span>
-        </button>
-        <button type="button" class="b3d-tab" data-tab="export" role="tab" aria-selected="false">
-          <span class="b3d-tab-ico">⬇</span>
-          <span>{% if lang == 'tr' %}İndir{% else %}Export{% endif %}</span>
-        </button>
-      </div>
-
-      <div class="b3d-panels">
-        <!-- TAB 1: OPEN & BATCH & URL -->
-        <div id="panel-open" class="b3d-tab-panel">
-          <div class="b3d-card">
-            <div class="b3d-card-title">
-              <span>{% if lang == 'tr' %}Dosya veya Klasör Aç{% else %}Open Files or Folder{% endif %}</span>
-              <span class="b3d-badge-tag">256 MB</span>
-            </div>
-            <div class="b3d-row">
-              <button type="button" id="open-btn" class="b3d-btn b3d-grow">📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose Files{% endif %}</button>
-              <button type="button" id="folder-btn" class="b3d-btn b3d-btn-sec b3d-grow">📁 {% if lang == 'tr' %}Klasör Seç{% else %}Choose Folder{% endif %}</button>
-            </div>
-            <input id="picker" type="file" multiple hidden />
-            <input id="folder-picker" type="file" webkitdirectory multiple hidden />
-            <p class="b3d-small">
-              {% if lang == 'tr' %}
-              <strong>.meshy</strong> · GLB · glTF · OBJ · STL · PLY · DAE · 3MF · FBX desteklenir. Dokulu OBJ/glTF için MTL, BIN ve görselleri birlikte seçin. Birden fazla dosya seçerek <strong>toplu ZIP</strong> dönüştürebilirsiniz.
-              {% else %}
-              Supports <strong>.meshy</strong> · GLB · glTF · OBJ · STL · PLY · DAE · 3MF · FBX (including Draco, meshopt &amp; KTX2). Select multiple models to batch-convert into a single ZIP.
-              {% endif %}
-            </p>
-            <button type="button" id="sample-btn-dock" class="b3d-btn b3d-btn-sec b3d-btn-block" style="margin-top:8px;">
-              🦫 {% if lang == 'tr' %}Dokulu Örnek 3D Model Yükle{% else %}Load Built-in Textured Sample{% endif %}
-            </button>
-          </div>
-
-          <div id="batch" class="b3d-card" hidden>
-            <div class="b3d-card-title">
-              <span>📦 {% if lang == 'tr' %}Toplu ZIP Dönüştürücü{% else %}Batch ZIP Converter{% endif %}</span>
-              <span class="b3d-badge-tag">MULTI</span>
-            </div>
-            <p id="batch-summary" class="b3d-small"></p>
-            <div class="b3d-field">
-              <label for="batch-format">{% if lang == 'tr' %}Hedef Format{% else %}Convert All To{% endif %}</label>
-              <select id="batch-format"></select>
-            </div>
-            <div class="b3d-field" id="batch-height-row" hidden>
-              <label for="batch-height">{% if lang == 'tr' %}Her Biri Yükseklik (mm){% else %}Height Each (mm){% endif %}</label>
-              <input id="batch-height" type="number" min="0.001" max="100000" step="any" placeholder="{% if lang == 'tr' %}isteğe bağlı{% else %}optional{% endif %}" />
-            </div>
-            <button type="button" id="batch-btn" class="b3d-btn b3d-btn-block">⬇ {% if lang == 'tr' %}Tümünü Dönüştür (.ZIP){% else %}Convert All to ZIP{% endif %}</button>
-            <ul id="batch-failed" class="b3d-small" style="padding-left:16px; margin-top:8px;"></ul>
-          </div>
-
-          <div class="b3d-card">
-            <div class="b3d-card-title">
-              <span>🔗 {% if lang == 'tr' %}URL veya Meshy Linkinden Aç{% else %}Open from URL or Public Link{% endif %}</span>
-            </div>
-            <form id="url-form">
-              <div class="b3d-row">
-                <input id="model-url" type="url" placeholder="https://…/model.glb" required autocomplete="off" spellcheck="false" class="b3d-grow" />
-                <button type="submit" id="url-btn" class="b3d-btn">{% if lang == 'tr' %}URL Aç{% else %}Open URL{% endif %}</button>
-              </div>
-            </form>
-            <p class="b3d-small">
-              {% if lang == 'tr' %}
-              Doğrudan HTTPS 3D dosya linklerini ve herkese açık Meshy model sayfası bağlantılarını açar (kaynak sunucunun CORS erişimine izin vermesi gerekir).
-              {% else %}
-              Opens direct HTTPS 3D file links and public Meshy model page URLs when browser CORS access is permitted by the host.
-              {% endif %}
-            </p>
-          </div>
+      <!-- RIGHT: Tabbed Pro Control Dock -->
+      <aside class="b3d-dock" aria-label="3D Studio Tools">
+        <!-- 1-Click Quick Export Strip -->
+        <div id="quick-strip" class="b3d-quick-strip" hidden>
+          <span class="b3d-quick-label">⚡ {% if lang == 'tr' %}Hızlı İndir{% else %}Quick{% endif %}</span>
+          <button type="button" id="quick-glb" class="b3d-quick-btn">.GLB</button>
+          <button type="button" id="quick-glb-small" class="b3d-quick-btn">Web GLB</button>
+          <button type="button" id="quick-stl" class="b3d-quick-btn">.STL</button>
+          <button type="button" id="quick-png" class="b3d-quick-btn">.PNG</button>
         </div>
 
-        <!-- TAB 2: VIEW, LIGHTING, ANIMATION & PNG RENDER -->
-        <div id="panel-view" class="b3d-tab-panel" hidden>
-          <div class="b3d-need-model">
-            <p style="margin-bottom:10px;">{% if lang == 'tr' %}Sahne ve ışık ayarları için önce bir 3D model açın.{% else %}Open a 3D model first to adjust lighting, animations, and renders.{% endif %}</p>
-            <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
-          </div>
-
-          <div id="view-tools" hidden>
-            <div class="b3d-card">
-              <div class="b3d-card-title">
-                <span>💡 {% if lang == 'tr' %}Stüdyo Işık &amp; Arka Plan{% else %}Studio Lighting &amp; Backdrop{% endif %}</span>
-              </div>
-              <div class="b3d-mini-chips">
-                <button type="button" class="b3d-mini-chip" data-light-preset="studio">✨ {% if lang == 'tr' %}Stüdyo{% else %}Studio{% endif %}</button>
-                <button type="button" class="b3d-mini-chip" data-light-preset="bright">☀️ {% if lang == 'tr' %}Parlak{% else %}Bright{% endif %}</button>
-                <button type="button" class="b3d-mini-chip" data-light-preset="dramatic">🎬 {% if lang == 'tr' %}Sinematik{% else %}Dramatic{% endif %}</button>
-              </div>
-              <div class="b3d-field">
-                <label for="exposure">{% if lang == 'tr' %}Pozlama (Exposure){% else %}Exposure{% endif %}</label>
-                <input id="exposure" type="range" min="0.1" max="4" step="0.1" value="1" />
-              </div>
-              <div class="b3d-field">
-                <label for="environment">{% if lang == 'tr' %}Ortam Yansıması{% else %}Environment{% endif %}</label>
-                <input id="environment" type="range" min="0" max="3" step="0.1" value="1" />
-              </div>
-              <div class="b3d-field">
-                <label for="direct">{% if lang == 'tr' %}Ana Işık (Direct){% else %}Direct Light{% endif %}</label>
-                <input id="direct" type="range" min="0" max="5" step="0.1" value="1.35" />
-              </div>
-              <div class="b3d-field">
-                <label for="ambient">{% if lang == 'tr' %}Dolgu Işığı (Ambient){% else %}Ambient Light{% endif %}</label>
-                <input id="ambient" type="range" min="0" max="3" step="0.1" value="0.7" />
-              </div>
-              <div class="b3d-field">
-                <label for="background">{% if lang == 'tr' %}Sahne Arka Planı{% else %}Background{% endif %}</label>
-                <select id="background">
-                  <option value="#11162a">{% if lang == 'tr' %}Bilwin Indigo Koyu{% else %}Bilwin Indigo Dark{% endif %}</option>
-                  <option value="#1e293b">{% if lang == 'tr' %}Arduvaz Gri{% else %}Slate Studio{% endif %}</option>
-                  <option value="#05070e">{% if lang == 'tr' %}Tam Siyah{% else %}Pure Black{% endif %}</option>
-                  <option value="#e2e8f0">{% if lang == 'tr' %}Açık Stüdyo{% else %}Light Studio{% endif %}</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="b3d-card" id="animation-row" hidden>
-              <div class="b3d-card-title">
-                <span>🎬 {% if lang == 'tr' %}Animasyon &amp; Rig Oynatıcı{% else %}Animation &amp; Rig Player{% endif %}</span>
-              </div>
-              <label for="animation" class="b3d-label">{% if lang == 'tr' %}Animasyon Klibi{% else %}Animation Clip{% endif %}</label>
-              <select id="animation"><option value="">{% if lang == 'tr' %}Durduruldu{% else %}Stopped{% endif %}</option></select>
-            </div>
-
-            <div class="b3d-card">
-              <div class="b3d-card-title">
-                <span>📸 {% if lang == 'tr' %}HD PNG Ekran Görüntüsü (Render){% else %}HD PNG Snapshot Render{% endif %}</span>
-              </div>
-              <div class="b3d-row">
-                <button type="button" id="png-dock-btn" class="b3d-btn b3d-grow">📸 {% if lang == 'tr' %}Şeffaf PNG İndir{% else %}Transparent PNG{% endif %}</button>
-                <button type="button" id="png-bg-btn" class="b3d-btn b3d-btn-sec">{% if lang == 'tr' %}Arka Planlı{% else %}With Backdrop{% endif %}</button>
-              </div>
-              <p class="b3d-small">{% if lang == 'tr' %}Kamera, ışık ve wireframe ayarları orijinal 3D dışa aktarmayı bozmaz.{% else %}Camera, lighting, and wireframe tweaks never alter your exported 3D geometry.{% endif %}</p>
-            </div>
-          </div>
+        <!-- 5 Studio Tabs -->
+        <div class="b3d-tabs" role="tablist">
+          <button type="button" class="b3d-tab active" data-tab="open" role="tab" aria-selected="true">
+            <span class="b3d-tab-ico">📂</span>
+            <span>{% if lang == 'tr' %}Aç{% else %}Open{% endif %}</span>
+          </button>
+          <button type="button" class="b3d-tab" data-tab="view" role="tab" aria-selected="false">
+            <span class="b3d-tab-ico">👁️</span>
+            <span>{% if lang == 'tr' %}Sahne{% else %}View{% endif %}</span>
+          </button>
+          <button type="button" class="b3d-tab" data-tab="fix" role="tab" aria-selected="false">
+            <span class="b3d-tab-ico">🛠️</span>
+            <span>{% if lang == 'tr' %}Onar{% else %}Fix{% endif %}</span>
+          </button>
+          <button type="button" class="b3d-tab" data-tab="paint" role="tab" aria-selected="false">
+            <span class="b3d-tab-ico">🎨</span>
+            <span>{% if lang == 'tr' %}Boya{% else %}Paint{% endif %}</span>
+          </button>
+          <button type="button" class="b3d-tab" data-tab="export" role="tab" aria-selected="false">
+            <span class="b3d-tab-ico">⬇</span>
+            <span>{% if lang == 'tr' %}İndir{% else %}Export{% endif %}</span>
+          </button>
         </div>
 
-        <!-- TAB 3: CHECK, REPAIR, SIMPLIFY & 3D PRINT PREP -->
-        <div id="panel-fix" class="b3d-tab-panel" hidden>
-          <div class="b3d-need-model">
-            <p style="margin-bottom:10px;">{% if lang == 'tr' %}Mesh tamiri, poligon düşürme ve 3D baskı analizi için bir model açın.{% else %}Open a 3D model to inspect mesh health, repair holes, simplify triangles, and prep for 3D printing.{% endif %}</p>
-            <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
-          </div>
-
-          <div id="mesh-tools" hidden>
+        <div class="b3d-panels">
+          <!-- TAB 1: OPEN & BATCH & URL -->
+          <div id="panel-open" class="b3d-tab-panel">
             <div class="b3d-card">
               <div class="b3d-card-title">
-                <span>🩺 {% if lang == 'tr' %}Mesh Sağlığı &amp; Otomatik Tamir{% else %}Mesh Health &amp; Auto-Repair{% endif %}</span>
-              </div>
-              <div id="mesh-check" class="b3d-report" aria-live="polite"></div>
-              <button type="button" id="problems-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" aria-pressed="false" hidden style="margin-top:6px;">
-                🔍 {% if lang == 'tr' %}Sorunlu Bölgeleri Sahnede Göster{% else %}Highlight Problems on Model{% endif %}
-              </button>
-              <p id="problems-key" class="b3d-small" hidden>
-                <span class="edge-key">{% if lang == 'tr' %}Kırmızı{% else %}Red{% endif %}</span>: {% if lang == 'tr' %}açık, ters veya çakışan kenarlar.{% else %}open, shared, or flipped edges.{% endif %}
-                <span class="loose-key">{% if lang == 'tr' %}Camgöbeği{% else %}Cyan{% endif %}</span>: {% if lang == 'tr' %}kopuk parçalar.{% else %}loose pieces.{% endif %}
-                <span id="problems-partial" hidden> ({% if lang == 'tr' %}Çok fazla olduğu için bir kısmı çizildi.{% else %}Partial preview shown.{% endif %})</span>
-              </p>
-
-              <div class="b3d-field" style="margin-top:10px;">
-                <label for="repair-size">{% if lang == 'tr' %}Küçük Parça Eşiği (%){% else %}Loose Threshold (%){% endif %}</label>
-                <input id="repair-size" type="number" min="0" max="100" step="any" value="2" />
-              </div>
-              <button type="button" id="repair-btn" class="b3d-btn b3d-btn-block">🛠️ {% if lang == 'tr' %}Mesh Tamir Et (Delik &amp; Parça){% else %}Repair Mesh{% endif %}</button>
-              <p class="b3d-small">{% if lang == 'tr' %}Küçük kopuk parçaları temizler, hatalı birleşen yüzeyleri düzeltir ve delikleri kapatır (1.5M poligona kadar).{% else %}Removes tiny loose fragments, fixes bad face intersections, and closes holes (up to 1.5M triangles).{% endif %}</p>
-            </div>
-
-            <div class="b3d-card">
-              <div class="b3d-card-title">
-                <span>📉 {% if lang == 'tr' %}Poligon (Üçgen) Düşürme{% else %}Polygon / Triangle Simplifier{% endif %}</span>
-                <span class="b3d-badge-tag">MESHOPT</span>
-              </div>
-              <div class="b3d-mini-chips">
-                <button type="button" class="b3d-mini-chip" data-reduce-pct="50">%50</button>
-                <button type="button" class="b3d-mini-chip" data-reduce-pct="25">%25</button>
-                <button type="button" class="b3d-mini-chip" data-reduce-pct="10">%10</button>
-              </div>
-              <div class="b3d-field">
-                <label for="reduce-target">{% if lang == 'tr' %}Hedef Poligon{% else %}Target Triangles{% endif %}</label>
-                <input id="reduce-target" type="number" min="4" step="1" value="500000" />
-              </div>
-              <button type="button" id="reduce-btn" class="b3d-btn b3d-btn-sec b3d-btn-block">⚡ {% if lang == 'tr' %}Poligon Sayısını Düşür{% else %}Reduce Triangles{% endif %}</button>
-              <p class="b3d-small">{% if lang == 'tr' %}Dokuları (UV), renkleri ve iskelet (rig) yapısını bozmadan modeli hafifletir.{% else %}Preserves UV textures, vertex colors, and rigs while simplifying geometry.{% endif %}</p>
-            </div>
-
-            <div class="b3d-card">
-              <div class="b3d-card-title">
-                <span>🖨️ {% if lang == 'tr' %}3D Baskı Kontrol, Yön &amp; Düz Taban{% else %}3D Print Check, Orient &amp; Flat Base{% endif %}</span>
-              </div>
-              <div class="b3d-field">
-                <label for="min-wall">{% if lang == 'tr' %}Min. Duvar Kalınlığı (mm){% else %}Min Wall (mm){% endif %}</label>
-                <input id="min-wall" type="number" min="0.01" max="100" step="any" value="0.8" />
+                <span>{% if lang == 'tr' %}Model veya Klasör Seç{% else %}Open Model or Folder{% endif %}</span>
+                <span class="b3d-badge-tag">256 MB</span>
               </div>
               <div class="b3d-row">
-                <button type="button" id="print-check-btn" class="b3d-btn b3d-btn-sec b3d-grow">🔎 {% if lang == 'tr' %}Baskı Kontrolü{% else %}Check Printability{% endif %}</button>
-                <button type="button" id="print-show-btn" class="b3d-btn b3d-btn-sec" aria-pressed="false" hidden>{% if lang == 'tr' %}Göster{% else %}Show{% endif %}</button>
+                <button type="button" id="open-btn" class="b3d-btn b3d-grow">📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose Files{% endif %}</button>
+                <button type="button" id="folder-btn" class="b3d-btn b3d-btn-sec b3d-grow">📁 {% if lang == 'tr' %}Klasör Seç{% else %}Folder{% endif %}</button>
               </div>
-              <div id="print-check" class="b3d-report" aria-live="polite"></div>
-              <p id="print-key" class="b3d-small" hidden>
-                <span class="overhang-key">{% if lang == 'tr' %}Sarı{% else %}Yellow{% endif %}</span>: {% if lang == 'tr' %}45° üstü sarkmalar (destek ister).{% else %}overhangs &gt;45°.{% endif %}
-                <span class="thin-key">{% if lang == 'tr' %}Pembe{% else %}Pink{% endif %}</span>: {% if lang == 'tr' %}ince duvarlar.{% else %}thin walls.{% endif %}
-              </p>
-
-              <div class="b3d-row" style="margin-top:10px;">
-                <button type="button" id="orient-btn" class="b3d-btn b3d-btn-sec b3d-grow">🧭 {% if lang == 'tr' %}Otomatik Yönlendir{% else %}Auto-Orient{% endif %}</button>
-                <button type="button" id="lay-btn" class="b3d-btn b3d-btn-sec b3d-grow" aria-pressed="false">👇 {% if lang == 'tr' %}Yüzeyi Tabana Oturt{% else %}Lay Face on Bed{% endif %}</button>
-              </div>
-
-              <div class="b3d-field" style="margin-top:10px;">
-                <label for="base-height">{% if lang == 'tr' %}Taban Kesimi (mm){% else %}Cut Flat Base (mm){% endif %}</label>
-                <input id="base-height" type="number" min="0.01" max="1000" step="any" value="0.5" />
-              </div>
-              <button type="button" id="base-btn" class="b3d-btn b3d-btn-sec b3d-btn-block">✂️ {% if lang == 'tr' %}Düz Taban Kes{% else %}Cut Flat Base{% endif %}</button>
-
-              <button type="button" id="undo-btn" class="b3d-btn b3d-btn-warn b3d-btn-block" hidden style="margin-top:10px;">
-                ↩ {% if lang == 'tr' %}Tüm Düzenlemeleri Geri Al{% else %}Undo All Edits{% endif %}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: MULTI-COLOR TEXTURE TO PAINT (3MF) -->
-        <div id="panel-paint" class="b3d-tab-panel" hidden>
-          <div class="b3d-need-model">
-            <p style="margin-bottom:10px;">{% if lang == 'tr' %}Dokulu bir modeli Bambu Studio, OrcaSlicer veya PrusaSlicer için çok renkli 3MF'e çevirmek üzere önce model açın.{% else %}Open a textured 3D model to quantize its textures into multi-color filament 3MF regions.{% endif %}</p>
-            <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
-          </div>
-
-          <div id="paint-tools" hidden>
-            <div class="b3d-card">
-              <div class="b3d-card-title">
-                <span>🎨 {% if lang == 'tr' %}Dokuyu Çok Renkli Filamente Çevir{% else %}Texture to Multi-Color Filament{% endif %}</span>
-                <span class="b3d-badge-tag">SOTA 3MF</span>
-              </div>
+              <input id="picker" type="file" multiple hidden />
+              <input id="folder-picker" type="file" webkitdirectory multiple hidden />
               <p class="b3d-small">
                 {% if lang == 'tr' %}
-                Dokulu 3D modelleri Oklab renk uzayı ve alt-piksel sınır izleme ile 2–16 filament rengine ayırır; Bambu Studio, OrcaSlicer ve PrusaSlicer uyumlu <strong>Boyalı 3MF</strong> üretir (500K poligona kadar).
+                Dokulu OBJ/glTF için MTL, BIN ve görselleri klasörle veya çoklu seçin. Birden fazla 3D dosya seçtiğinizde <strong>Toplu ZIP</strong> dönüşümü açılır.
                 {% else %}
-                Converts textured models into 2–16 crisp filament regions using Oklab quantization &amp; sub-pixel contour tracing for Bambu Studio, OrcaSlicer, and PrusaSlicer (up to 500K triangles).
+                Include MTL, BIN &amp; texture companions for OBJ/glTF. Select multiple 3D files to batch-convert into one ZIP.
                 {% endif %}
               </p>
-
-              <div class="b3d-field">
-                <label for="printer">{% if lang == 'tr' %}3D Yazıcı Profili{% else %}3D Printer{% endif %}</label>
-                <select id="printer">
-                  <option value="">{% if lang == 'tr' %}Herhangi Bir Yazıcı{% else %}Any Printer{% endif %}</option>
-                </select>
-              </div>
-              <div id="printer-note" class="b3d-report" hidden></div>
-
-              <div class="b3d-field">
-                <label for="color-count">{% if lang == 'tr' %}Filament Renk Sayısı{% else %}Filament Colors{% endif %}</label>
-                <input id="color-count" type="number" min="2" max="16" value="4" />
-              </div>
-
-              <div class="b3d-field">
-                <label for="paint-detail">{% if lang == 'tr' %}Sınır Detay Çözünürlüğü{% else %}Contour Detail{% endif %}</label>
-                <select id="paint-detail">
-                  <option value="0">{% if lang == 'tr' %}Mevcut Yüzeyler{% else %}Existing Faces{% endif %}</option>
-                  <option value="1" selected>64 px ({% if lang == 'tr' %}Hızlı{% else %}Fast{% endif %})</option>
-                  <option value="2">128 px ({% if lang == 'tr' %}Dengeli{% else %}Balanced{% endif %})</option>
-                  <option value="3">256 px ({% if lang == 'tr' %}Yüksek{% else %}High{% endif %})</option>
-                  <option value="4">512 px (Ultra)</option>
-                </select>
-              </div>
-
-              <div class="b3d-field">
-                <label for="cleanup">{% if lang == 'tr' %}Kenar Temizleme{% else %}Edge Cleanup{% endif %}</label>
-                <input id="cleanup" type="range" min="0" max="2" step="0.05" value="0.35" />
-              </div>
-
-              <div class="b3d-row" style="margin-top:10px;">
-                <button type="button" id="paint-btn" class="b3d-btn b3d-grow">🎨 {% if lang == 'tr' %}Çok Renkli Boya Üret{% else %}Generate Paint{% endif %}</button>
-                <button type="button" id="original-btn" class="b3d-btn b3d-btn-sec" disabled>{% if lang == 'tr' %}Orijinal{% else %}Original{% endif %}</button>
-              </div>
-
-              <div id="palette" aria-label="Editable filament palette"></div>
-              <button type="button" id="repaint-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" hidden>
-                🔄 {% if lang == 'tr' %}Düzenlenen Renk Paletini Uygula{% else %}Apply Edited Palette{% endif %}
+              <button type="button" id="sample-btn-dock" class="b3d-btn b3d-btn-sec b3d-btn-block" style="margin-top:9px;">
+                🦫 {% if lang == 'tr' %}Dokulu Örnek 3D Model Yükle{% else %}Load Built-in Textured Sample{% endif %}
               </button>
-              <div id="paint-report" class="b3d-report"></div>
             </div>
-          </div>
-        </div>
 
-        <!-- TAB 5: EXPORT & MILLIMETER SIZING -->
-        <div id="panel-export" class="b3d-tab-panel" hidden>
-          <div class="b3d-need-model">
-            <p style="margin-bottom:10px;">{% if lang == 'tr' %}GLB, STL, 3MF, OBJ veya USDZ olarak dışa aktarmak için önce bir model açın.{% else %}Open a 3D model first to configure format, millimeter sizing, and export.{% endif %}</p>
-            <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
-          </div>
+            <div id="batch" class="b3d-card" hidden>
+              <div class="b3d-card-title">
+                <span>📦 {% if lang == 'tr' %}Toplu ZIP Dönüştürücü{% else %}Batch ZIP Converter{% endif %}</span>
+                <span class="b3d-badge-tag">MULTI</span>
+              </div>
+              <p id="batch-summary" class="b3d-small"></p>
+              <div class="b3d-field">
+                <label for="batch-format">{% if lang == 'tr' %}Hedef Format{% else %}Convert All To{% endif %}</label>
+                <select id="batch-format"></select>
+              </div>
+              <div class="b3d-field" id="batch-height-row" hidden>
+                <label for="batch-height">{% if lang == 'tr' %}Yükseklik (mm){% else %}Height Each (mm){% endif %}</label>
+                <input id="batch-height" type="number" min="0.001" max="100000" step="any" placeholder="{% if lang == 'tr' %}isteğe bağlı{% else %}optional{% endif %}" />
+              </div>
+              <button type="button" id="batch-btn" class="b3d-btn b3d-btn-block">⬇ {% if lang == 'tr' %}Tümünü Dönüştür (.ZIP){% else %}Convert All to ZIP{% endif %}</button>
+              <ul id="batch-failed" class="b3d-small" style="padding-left:16px; margin-top:8px;"></ul>
+            </div>
 
-          <div id="export-tools" hidden>
             <div class="b3d-card">
               <div class="b3d-card-title">
-                <span>⬇ {% if lang == 'tr' %}Dönüştür &amp; Dışa Aktar{% else %}Convert &amp; Export{% endif %}</span>
-                <span class="b3d-badge-tag">LOCAL</span>
+                <span>🔗 {% if lang == 'tr' %}URL veya Meshy Linkinden Aç{% else %}Open from HTTPS URL{% endif %}</span>
               </div>
+              <form id="url-form">
+                <div class="b3d-row">
+                  <input id="model-url" type="url" placeholder="https://…/model.glb" required autocomplete="off" spellcheck="false" class="b3d-grow" />
+                  <button type="submit" id="url-btn" class="b3d-btn">{% if lang == 'tr' %}Aç{% else %}Open{% endif %}</button>
+                </div>
+              </form>
+              <p class="b3d-small">
+                {% if lang == 'tr' %}
+                Doğrudan HTTPS 3D dosya linklerini ve herkese açık Meshy model sayfası bağlantılarını destekler.
+                {% else %}
+                Supports direct HTTPS 3D file links and public Meshy model page URLs when CORS is allowed.
+                {% endif %}
+              </p>
+            </div>
+          </div>
 
-              <label for="export-content" class="b3d-label">{% if lang == 'tr' %}Dışa Aktarılacak İçerik{% else %}Export Content{% endif %}</label>
-              <select id="export-content">
-                <option value="original">{% if lang == 'tr' %}Orijinal model{% else %}Original asset{% endif %}</option>
-                <option value="painted" disabled>{% if lang == 'tr' %}Boyanmış çok renkli model (3MF){% else %}Painted multi-color snapshot{% endif %}</option>
-                <option value="geometry">{% if lang == 'tr' %}Sadece görünen saf geometri (Statik GLB){% else %}Displayed geometry only (Static GLB){% endif %}</option>
-              </select>
+          <!-- TAB 2: VIEW, LIGHTING, ANIMATION & PNG RENDER -->
+          <div id="panel-view" class="b3d-tab-panel" hidden>
+            <div class="b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}Sahne ve ışık ayarları için önce bir 3D model açın.{% else %}Open a 3D model first to adjust lighting, animations, and renders.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
+            </div>
 
-              <label for="format-select" class="b3d-label" style="margin-top:10px;">{% if lang == 'tr' %}Çıktı Formatı{% else %}Output Format{% endif %}</label>
-              <div class="b3d-row">
-                <select id="format-select" class="b3d-grow">
-                  <option value="glb">GLB (Standard 3D)</option>
-                  <option value="glb-small">{% if lang == 'tr' %}Küçültülmüş Web GLB (meshopt){% else %}Smaller Web GLB (meshopt){% endif %}</option>
-                  <option value="gltf">glTF (.gltf)</option>
-                  <option value="obj">OBJ ({% if lang == 'tr' %}Saf Geometri{% else %}Geometry{% endif %})</option>
-                  <option value="obj-zip">{% if lang == 'tr' %}Dokulu OBJ + MTL (.ZIP){% else %}OBJ with Textures (.ZIP){% endif %}</option>
-                  <option value="stl">STL (3D Print)</option>
-                  <option value="ply">PLY</option>
-                  <option value="usdz">USDZ (Apple AR)</option>
-                  <option value="3mf-plain">3MF ({% if lang == 'tr' %}Tek Renk{% else %}Single Color{% endif %})</option>
-                  <option value="3mf">{% if lang == 'tr' %}Boyalı Renkli 3MF (Bambu / Prusa / Orca){% else %}Painted Multi-Color 3MF{% endif %}</option>
-                  <option value="3mf-parts">{% if lang == 'tr' %}Renk Başına Gövdeli 3MF{% else %}3MF (One Body per Color){% endif %}</option>
-                  <option value="stl-parts">{% if lang == 'tr' %}Renk Başına Ayrı STL (.ZIP){% else %}STL per Color (.ZIP){% endif %}</option>
-                </select>
-                <button type="button" id="download-btn" class="b3d-btn">⬇ {% if lang == 'tr' %}İndir{% else %}Export{% endif %}</button>
-              </div>
-
-              <!-- Web GLB Compaction Options -->
-              <div id="compact-row" hidden style="margin-top:10px;">
+            <div id="view-tools" hidden>
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>💡 {% if lang == 'tr' %}Stüdyo Işık &amp; Arka Plan{% else %}Studio Lighting &amp; Backdrop{% endif %}</span>
+                </div>
+                <div class="b3d-mini-chips">
+                  <button type="button" class="b3d-mini-chip" data-light-preset="studio">✨ {% if lang == 'tr' %}Stüdyo{% else %}Studio{% endif %}</button>
+                  <button type="button" class="b3d-mini-chip" data-light-preset="bright">☀️ {% if lang == 'tr' %}Parlak{% else %}Bright{% endif %}</button>
+                  <button type="button" class="b3d-mini-chip" data-light-preset="dramatic">🎬 {% if lang == 'tr' %}Sinematik{% else %}Dramatic{% endif %}</button>
+                </div>
                 <div class="b3d-field">
-                  <label for="max-texture">{% if lang == 'tr' %}Maks. Doku Boyutu{% else %}Max Texture{% endif %}</label>
-                  <select id="max-texture">
-                    <option value="0">{% if lang == 'tr' %}Olduğu Gibi Koru{% else %}Keep Original{% endif %}</option>
-                    <option value="4096">4096 px</option>
-                    <option value="2048" selected>2048 px</option>
-                    <option value="1024">1024 px</option>
-                    <option value="512">512 px</option>
-                  </select>
+                  <label for="exposure">{% if lang == 'tr' %}Pozlama (Exposure){% else %}Exposure{% endif %}</label>
+                  <input id="exposure" type="range" min="0.1" max="4" step="0.1" value="1" />
                 </div>
-                <label class="b3d-check-label">
-                  <input id="pack-geometry" type="checkbox" checked />
-                  <span>{% if lang == 'tr' %}Geometriyi sıkıştır (meshopt){% else %}Pack geometry (meshopt){% endif %}</span>
-                </label>
-              </div>
-
-              <!-- 3D Print Millimeter Sizing Options -->
-              <div id="scale-row" hidden style="margin-top:10px;">
-                <div class="b3d-field" id="slicer-row">
-                  <label for="slicer-target">{% if lang == 'tr' %}Dilimleyici (Slicer){% else %}Slicer Target{% endif %}</label>
-                  <select id="slicer-target">
-                    <option value="bambu">Bambu Studio</option>
-                    <option value="orca">OrcaSlicer / Snapmaker Orca</option>
-                    <option value="prusa">PrusaSlicer 2</option>
-                  </select>
+                <div class="b3d-field">
+                  <label for="environment">{% if lang == 'tr' %}Ortam Yansıması{% else %}Environment{% endif %}</label>
+                  <input id="environment" type="range" min="0" max="3" step="0.1" value="1" />
                 </div>
-
-                <label id="print-ready-row" class="b3d-check-label">
-                  <input id="print-ready" type="checkbox" checked />
-                  <span>{% if lang == 'tr' %}Baskıya hazır: Milimetre (mm), Z yukarıda, tablaya oturtulmuş{% else %}Print-ready: Millimeters, Z-up, resting on bed{% endif %}</span>
-                </label>
-
-                <div id="size-rows">
-                  <div class="b3d-field">
-                    <label for="print-height">{% if lang == 'tr' %}Yükseklik (mm){% else %}Height (mm){% endif %}</label>
-                    <input id="print-height" type="number" min="0.001" max="100000" step="any" />
-                  </div>
-                  <div class="b3d-field">
-                    <label for="print-scale">{% if lang == 'tr' %}Birim Başına mm{% else %}mm per Model Unit{% endif %}</label>
-                    <input id="print-scale" type="number" min="0.000001" max="1000000" step="any" value="1000" />
-                  </div>
-                  <div class="b3d-field" id="depth-row">
-                    <label for="color-depth">{% if lang == 'tr' %}Renk Derinliği (mm){% else %}Color Depth (mm){% endif %}</label>
-                    <input id="color-depth" type="number" min="0.1" max="1000" step="any" value="1.2" />
-                  </div>
-                  <div id="print-size" class="b3d-report" aria-live="polite"></div>
-                  <button type="button" id="fit-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" hidden style="margin-top:6px;">
-                    📐 {% if lang == 'tr' %}Yazıcı Tablasına Otomatik Sığdır{% else %}Fit to Printer Build Volume{% endif %}
-                  </button>
+                <div class="b3d-field">
+                  <label for="direct">{% if lang == 'tr' %}Ana Işık (Direct){% else %}Direct Light{% endif %}</label>
+                  <input id="direct" type="range" min="0" max="5" step="0.1" value="1.35" />
+                </div>
+                <div class="b3d-field">
+                  <label for="ambient">{% if lang == 'tr' %}Dolgu Işığı (Ambient){% else %}Ambient Light{% endif %}</label>
+                  <input id="ambient" type="range" min="0" max="3" step="0.1" value="0.7" />
+                </div>
+                <div class="b3d-field">
+                  <label for="background">{% if lang == 'tr' %}Sahne Arka Planı{% else %}Background{% endif %}</label>
+                  <select id="background">
+                    <option value="#11162a">{% if lang == 'tr' %}Bilwin Indigo Koyu{% else %}Bilwin Indigo Dark{% endif %}</option>
+                    <option value="#1e293b">{% if lang == 'tr' %}Arduvaz Gri{% else %}Slate Studio{% endif %}</option>
+                    <option value="#05070e">{% if lang == 'tr' %}Tam Siyah{% else %}Pure Black{% endif %}</option>
+                    <option value="#e2e8f0">{% if lang == 'tr' %}Açık Stüdyo{% else %}Light Studio{% endif %}</option>
+                  </select>
                 </div>
               </div>
 
-              <div id="export-note" class="b3d-report" style="margin-top:10px;"></div>
+              <div class="b3d-card" id="animation-row" hidden>
+                <div class="b3d-card-title">
+                  <span>🎬 {% if lang == 'tr' %}Animasyon &amp; Rig Oynatıcı{% else %}Animation &amp; Rig Player{% endif %}</span>
+                </div>
+                <label for="animation" class="b3d-label">{% if lang == 'tr' %}Animasyon Klibi{% else %}Animation Clip{% endif %}</label>
+                <select id="animation"><option value="">{% if lang == 'tr' %}Durduruldu{% else %}Stopped{% endif %}</option></select>
+              </div>
+
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>📸 {% if lang == 'tr' %}HD PNG Ekran Görüntüsü{% else %}HD PNG Snapshot Render{% endif %}</span>
+                </div>
+                <div class="b3d-row b3d-row-stack-sm">
+                  <button type="button" id="png-dock-btn" class="b3d-btn b3d-grow">📸 {% if lang == 'tr' %}Şeffaf PNG İndir{% else %}Transparent PNG{% endif %}</button>
+                  <button type="button" id="png-bg-btn" class="b3d-btn b3d-btn-sec">{% if lang == 'tr' %}Arka Planlı{% else %}With Backdrop{% endif %}</button>
+                </div>
+                <p class="b3d-small">{% if lang == 'tr' %}Kamera, ışık ve wireframe ayarları orijinal 3D dışa aktarmayı bozmaz.{% else %}Camera, lighting, and wireframe tweaks never alter exported geometry.{% endif %}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: CHECK, REPAIR, SIMPLIFY & 3D PRINT PREP -->
+          <div id="panel-fix" class="b3d-tab-panel" hidden>
+            <div class="b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}Mesh tamiri, poligon düşürme ve 3D baskı analizi için bir model açın.{% else %}Open a 3D model to inspect mesh health, repair holes, simplify triangles, and prep for 3D printing.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
+            </div>
+
+            <div id="mesh-tools" hidden>
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>🩺 {% if lang == 'tr' %}Mesh Sağlığı &amp; Tamir{% else %}Mesh Health &amp; Auto-Repair{% endif %}</span>
+                </div>
+                <div id="mesh-check" class="b3d-report" aria-live="polite"></div>
+                <button type="button" id="problems-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" aria-pressed="false" hidden style="margin-top:6px;">
+                  🔍 {% if lang == 'tr' %}Sorunlu Bölgeleri Göster{% else %}Highlight Problems on Model{% endif %}
+                </button>
+                <p id="problems-key" class="b3d-small" hidden>
+                  <span class="edge-key">{% if lang == 'tr' %}Kırmızı{% else %}Red{% endif %}</span>: {% if lang == 'tr' %}açık/ters kenarlar.{% else %}open/bad edges.{% endif %}
+                  <span class="loose-key">{% if lang == 'tr' %}Camgöbeği{% else %}Cyan{% endif %}</span>: {% if lang == 'tr' %}kopuk parçalar.{% else %}loose pieces.{% endif %}
+                  <span id="problems-partial" hidden> ({% if lang == 'tr' %}Kısmi önizleme{% else %}Partial preview{% endif %})</span>
+                </p>
+
+                <div class="b3d-field" style="margin-top:9px;">
+                  <label for="repair-size">{% if lang == 'tr' %}Küçük Parça Eşiği (%){% else %}Loose Threshold (%){% endif %}</label>
+                  <input id="repair-size" type="number" min="0" max="100" step="any" value="2" />
+                </div>
+                <button type="button" id="repair-btn" class="b3d-btn b3d-btn-block">🛠️ {% if lang == 'tr' %}Mesh Tamir Et (Delik &amp; Parça){% else %}Repair Mesh{% endif %}</button>
+                <p class="b3d-small">{% if lang == 'tr' %}Kopuk parçaları siler, çakışan yüzeyleri düzeltir ve delikleri kapatır (1.5M poligona kadar).{% else %}Removes loose fragments, fixes bad intersections, and fills holes (up to 1.5M triangles).{% endif %}</p>
+              </div>
+
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>📉 {% if lang == 'tr' %}Poligon Düşürme{% else %}Polygon Simplifier{% endif %}</span>
+                  <span class="b3d-badge-tag">MESHOPT</span>
+                </div>
+                <div class="b3d-mini-chips">
+                  <button type="button" class="b3d-mini-chip" data-reduce-pct="50">%50</button>
+                  <button type="button" class="b3d-mini-chip" data-reduce-pct="25">%25</button>
+                  <button type="button" class="b3d-mini-chip" data-reduce-pct="10">%10</button>
+                </div>
+                <div class="b3d-field">
+                  <label for="reduce-target">{% if lang == 'tr' %}Hedef Poligon{% else %}Target Triangles{% endif %}</label>
+                  <input id="reduce-target" type="number" min="4" step="1" value="500000" />
+                </div>
+                <button type="button" id="reduce-btn" class="b3d-btn b3d-btn-sec b3d-btn-block">⚡ {% if lang == 'tr' %}Poligon Sayısını Düşür{% else %}Reduce Triangles{% endif %}</button>
+                <p class="b3d-small">{% if lang == 'tr' %}Dokuları (UV), renkleri ve iskelet (rig) yapısını korur.{% else %}Preserves UV textures, vertex colors, and rigs.{% endif %}</p>
+              </div>
+
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>🖨️ {% if lang == 'tr' %}3D Baskı Kontrol &amp; Taban{% else %}3D Print Check &amp; Flat Base{% endif %}</span>
+                </div>
+                <div class="b3d-field">
+                  <label for="min-wall">{% if lang == 'tr' %}Min. Duvar (mm){% else %}Min Wall (mm){% endif %}</label>
+                  <input id="min-wall" type="number" min="0.01" max="100" step="any" value="0.8" />
+                </div>
+                <div class="b3d-row">
+                  <button type="button" id="print-check-btn" class="b3d-btn b3d-btn-sec b3d-grow">🔎 {% if lang == 'tr' %}Baskı Kontrolü{% else %}Check Printability{% endif %}</button>
+                  <button type="button" id="print-show-btn" class="b3d-btn b3d-btn-sec" aria-pressed="false" hidden>{% if lang == 'tr' %}Göster{% else %}Show{% endif %}</button>
+                </div>
+                <div id="print-check" class="b3d-report" aria-live="polite"></div>
+                <p id="print-key" class="b3d-small" hidden>
+                  <span class="overhang-key">{% if lang == 'tr' %}Sarı{% else %}Yellow{% endif %}</span>: {% if lang == 'tr' %}45° üstü sarkma.{% else %}overhangs &gt;45°.{% endif %}
+                  <span class="thin-key">{% if lang == 'tr' %}Pembe{% else %}Pink{% endif %}</span>: {% if lang == 'tr' %}ince duvar.{% else %}thin walls.{% endif %}
+                </p>
+
+                <div class="b3d-row b3d-row-stack-sm" style="margin-top:9px;">
+                  <button type="button" id="orient-btn" class="b3d-btn b3d-btn-sec b3d-grow">🧭 {% if lang == 'tr' %}Oto Yönlendir{% else %}Auto-Orient{% endif %}</button>
+                  <button type="button" id="lay-btn" class="b3d-btn b3d-btn-sec b3d-grow" aria-pressed="false">👇 {% if lang == 'tr' %}Tabana Oturt{% else %}Lay Face{% endif %}</button>
+                </div>
+
+                <div class="b3d-field" style="margin-top:9px;">
+                  <label for="base-height">{% if lang == 'tr' %}Taban Kesimi (mm){% else %}Cut Base (mm){% endif %}</label>
+                  <input id="base-height" type="number" min="0.01" max="1000" step="any" value="0.5" />
+                </div>
+                <button type="button" id="base-btn" class="b3d-btn b3d-btn-sec b3d-btn-block">✂️ {% if lang == 'tr' %}Düz Taban Kes{% else %}Cut Flat Base{% endif %}</button>
+
+                <button type="button" id="undo-btn" class="b3d-btn b3d-btn-warn b3d-btn-block" hidden style="margin-top:9px;">
+                  ↩ {% if lang == 'tr' %}Tüm Düzenlemeleri Geri Al{% else %}Undo All Edits{% endif %}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: MULTI-COLOR TEXTURE TO PAINT (3MF) -->
+          <div id="panel-paint" class="b3d-tab-panel" hidden>
+            <div class="b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}Dokulu modeli Bambu Studio, OrcaSlicer veya PrusaSlicer için çok renkli 3MF'e çevirmek üzere önce model açın.{% else %}Open a textured 3D model to quantize its textures into multi-color filament 3MF regions.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
+            </div>
+
+            <div id="paint-tools" hidden>
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>🎨 {% if lang == 'tr' %}Çok Renkli 3MF Boyama{% else %}Texture to Multi-Color 3MF{% endif %}</span>
+                  <span class="b3d-badge-tag">SOTA 3MF</span>
+                </div>
+                <p class="b3d-small">
+                  {% if lang == 'tr' %}
+                  Dokulu modelleri 2–16 filament rengine ayırıp Bambu Studio, OrcaSlicer ve PrusaSlicer uyumlu <strong>Boyalı 3MF</strong> üretir (500K poligona kadar).
+                  {% else %}
+                  Converts textured models into 2–16 filament zones for Bambu Studio, OrcaSlicer, and PrusaSlicer (up to 500K triangles).
+                  {% endif %}
+                </p>
+
+                <div class="b3d-field">
+                  <label for="printer">{% if lang == 'tr' %}3D Yazıcı Profili{% else %}3D Printer{% endif %}</label>
+                  <select id="printer">
+                    <option value="">{% if lang == 'tr' %}Tüm Yazıcılar{% else %}Any Printer{% endif %}</option>
+                  </select>
+                </div>
+                <div id="printer-note" class="b3d-report" hidden></div>
+
+                <div class="b3d-field">
+                  <label for="color-count">{% if lang == 'tr' %}Filament Renk Sayısı{% else %}Filament Colors{% endif %}</label>
+                  <input id="color-count" type="number" min="2" max="16" value="4" />
+                </div>
+
+                <div class="b3d-field">
+                  <label for="paint-detail">{% if lang == 'tr' %}Detay Çözünürlüğü{% else %}Contour Detail{% endif %}</label>
+                  <select id="paint-detail">
+                    <option value="0">{% if lang == 'tr' %}Mevcut Yüzeyler{% else %}Existing Faces{% endif %}</option>
+                    <option value="1" selected>64 px ({% if lang == 'tr' %}Hızlı{% else %}Fast{% endif %})</option>
+                    <option value="2">128 px ({% if lang == 'tr' %}Dengeli{% else %}Balanced{% endif %})</option>
+                    <option value="3">256 px ({% if lang == 'tr' %}Yüksek{% else %}High{% endif %})</option>
+                    <option value="4">512 px (Ultra)</option>
+                  </select>
+                </div>
+
+                <div class="b3d-field">
+                  <label for="cleanup">{% if lang == 'tr' %}Kenar Temizleme{% else %}Edge Cleanup{% endif %}</label>
+                  <input id="cleanup" type="range" min="0" max="2" step="0.05" value="0.35" />
+                </div>
+
+                <div class="b3d-row" style="margin-top:9px;">
+                  <button type="button" id="paint-btn" class="b3d-btn b3d-grow">🎨 {% if lang == 'tr' %}Çok Renkli Boya Üret{% else %}Generate Paint{% endif %}</button>
+                  <button type="button" id="original-btn" class="b3d-btn b3d-btn-sec" disabled>{% if lang == 'tr' %}Orijinal{% else %}Original{% endif %}</button>
+                </div>
+
+                <div id="palette" aria-label="Editable filament palette"></div>
+                <button type="button" id="repaint-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" hidden>
+                  🔄 {% if lang == 'tr' %}Düzenlenen Paleti Uygula{% else %}Apply Edited Palette{% endif %}
+                </button>
+                <div id="paint-report" class="b3d-report"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: EXPORT & MILLIMETER SIZING -->
+          <div id="panel-export" class="b3d-tab-panel" hidden>
+            <div class="b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}GLB, STL, 3MF, OBJ veya USDZ olarak dışa aktarmak için önce bir model açın.{% else %}Open a 3D model first to configure format, millimeter sizing, and export.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-open-trigger>📂 {% if lang == 'tr' %}Dosya Seç{% else %}Choose File{% endif %}</button>
+            </div>
+
+            <div id="export-tools" hidden>
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>⬇ {% if lang == 'tr' %}Dönüştür &amp; Dışa Aktar{% else %}Convert &amp; Export{% endif %}</span>
+                  <span class="b3d-badge-tag">LOCAL</span>
+                </div>
+
+                <label for="export-content" class="b3d-label">{% if lang == 'tr' %}Dışa Aktarılacak İçerik{% else %}Export Content{% endif %}</label>
+                <select id="export-content">
+                  <option value="original">{% if lang == 'tr' %}Orijinal model{% else %}Original asset{% endif %}</option>
+                  <option value="painted" disabled>{% if lang == 'tr' %}Boyanmış çok renkli model (3MF){% else %}Painted multi-color snapshot{% endif %}</option>
+                  <option value="geometry">{% if lang == 'tr' %}Sadece görünen saf geometri (Statik GLB){% else %}Displayed geometry only (Static GLB){% endif %}</option>
+                </select>
+
+                <label for="format-select" class="b3d-label" style="margin-top:9px;">{% if lang == 'tr' %}Çıktı Formatı{% else %}Output Format{% endif %}</label>
+                <div class="b3d-row">
+                  <select id="format-select" class="b3d-grow">
+                    <option value="glb">GLB (Standard 3D)</option>
+                    <option value="glb-small">{% if lang == 'tr' %}Küçültülmüş Web GLB (meshopt){% else %}Smaller Web GLB (meshopt){% endif %}</option>
+                    <option value="gltf">glTF (.gltf)</option>
+                    <option value="obj">OBJ ({% if lang == 'tr' %}Saf Geometri{% else %}Geometry{% endif %})</option>
+                    <option value="obj-zip">{% if lang == 'tr' %}Dokulu OBJ + MTL (.ZIP){% else %}OBJ with Textures (.ZIP){% endif %}</option>
+                    <option value="stl">STL (3D Print)</option>
+                    <option value="ply">PLY</option>
+                    <option value="usdz">USDZ (Apple AR)</option>
+                    <option value="3mf-plain">3MF ({% if lang == 'tr' %}Tek Renk{% else %}Single Color{% endif %}</option>
+                    <option value="3mf">{% if lang == 'tr' %}Boyalı Renkli 3MF (Bambu / Prusa / Orca){% else %}Painted Multi-Color 3MF{% endif %}</option>
+                    <option value="3mf-parts">{% if lang == 'tr' %}Renk Başına Gövdeli 3MF{% else %}3MF (One Body per Color){% endif %}</option>
+                    <option value="stl-parts">{% if lang == 'tr' %}Renk Başına Ayrı STL (.ZIP){% else %}STL per Color (.ZIP){% endif %}</option>
+                  </select>
+                  <button type="button" id="download-btn" class="b3d-btn">⬇ {% if lang == 'tr' %}İndir{% else %}Export{% endif %}</button>
+                </div>
+
+                <!-- Web GLB Compaction Options -->
+                <div id="compact-row" hidden style="margin-top:9px;">
+                  <div class="b3d-field">
+                    <label for="max-texture">{% if lang == 'tr' %}Maks. Doku{% else %}Max Texture{% endif %}</label>
+                    <select id="max-texture">
+                      <option value="0">{% if lang == 'tr' %}Olduğu Gibi Koru{% else %}Keep Original{% endif %}</option>
+                      <option value="4096">4096 px</option>
+                      <option value="2048" selected>2048 px</option>
+                      <option value="1024">1024 px</option>
+                      <option value="512">512 px</option>
+                    </select>
+                  </div>
+                  <label class="b3d-check-label">
+                    <input id="pack-geometry" type="checkbox" checked />
+                    <span>{% if lang == 'tr' %}Geometriyi sıkıştır (meshopt){% else %}Pack geometry (meshopt){% endif %}</span>
+                  </label>
+                </div>
+
+                <!-- 3D Print Millimeter Sizing Options -->
+                <div id="scale-row" hidden style="margin-top:9px;">
+                  <div class="b3d-field" id="slicer-row">
+                    <label for="slicer-target">{% if lang == 'tr' %}Dilimleyici (Slicer){% else %}Slicer Target{% endif %}</label>
+                    <select id="slicer-target">
+                      <option value="bambu">Bambu Studio</option>
+                      <option value="orca">OrcaSlicer / Snapmaker Orca</option>
+                      <option value="prusa">PrusaSlicer 2</option>
+                    </select>
+                  </div>
+
+                  <label id="print-ready-row" class="b3d-check-label">
+                    <input id="print-ready" type="checkbox" checked />
+                    <span>{% if lang == 'tr' %}Baskıya hazır: Milimetre (mm), Z yukarıda, tablada{% else %}Print-ready: Millimeters, Z-up, resting on bed{% endif %}</span>
+                  </label>
+
+                  <div id="size-rows">
+                    <div class="b3d-field">
+                      <label for="print-height">{% if lang == 'tr' %}Yükseklik (mm){% else %}Height (mm){% endif %}</label>
+                      <input id="print-height" type="number" min="0.001" max="100000" step="any" />
+                    </div>
+                    <div class="b3d-field">
+                      <label for="print-scale">{% if lang == 'tr' %}Birim Başına mm{% else %}mm per Unit{% endif %}</label>
+                      <input id="print-scale" type="number" min="0.000001" max="1000000" step="any" value="1000" />
+                    </div>
+                    <div class="b3d-field" id="depth-row">
+                      <label for="color-depth">{% if lang == 'tr' %}Renk Derinliği (mm){% else %}Color Depth (mm){% endif %}</label>
+                      <input id="color-depth" type="number" min="0.1" max="1000" step="any" value="1.2" />
+                    </div>
+                    <div id="print-size" class="b3d-report" aria-live="polite"></div>
+                    <button type="button" id="fit-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" hidden style="margin-top:6px;">
+                      📐 {% if lang == 'tr' %}Yazıcı Tablasına Otomatik Sığdır{% else %}Fit to Printer Build Volume{% endif %}
+                    </button>
+                  </div>
+                </div>
+
+                <div id="export-note" class="b3d-report" style="margin-top:9px;"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Sticky Live Status Bar -->
-      <div id="status" role="status" aria-live="polite">
-        <span class="b3d-status-dot"></span>
-        <span id="status-text">{% if lang == 'tr' %}3D model veya .meshy dosyası açmaya hazır{% else %}Ready to open a .meshy or 3D model{% endif %}</span>
-        <button type="button" id="cancel-btn" class="b3d-btn b3d-btn-warn" style="padding:5px 10px; font-size:0.74rem;" hidden>{% if lang == 'tr' %}İptal{% else %}Cancel{% endif %}</button>
-      </div>
-    </aside>
+        <!-- Sticky Live Status Bar -->
+        <div id="status" role="status" aria-live="polite">
+          <span class="b3d-status-dot"></span>
+          <span id="status-text">{% if lang == 'tr' %}3D model veya .meshy dosyası açmaya hazır{% else %}Ready to open a .meshy or 3D model{% endif %}</span>
+          <button type="button" id="cancel-btn" class="b3d-btn b3d-btn-warn" style="padding:4px 9px; font-size:0.73rem;" hidden>{% if lang == 'tr' %}İptal{% else %}Cancel{% endif %}</button>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <!-- Rich SEO Info Section Below Studio -->
-  <div class="b3d-seo-grid">
-    <article class="b3d-seo-card">
-      <h3>🧊 {% if lang == 'tr' %}.MESHY Dosyası Açma &amp; GLB / STL Dönüştürme{% else %}Open .MESHY Files &amp; Convert to GLB / STL{% endif %}</h3>
-      <p>
+  <!-- Rich SEO Feature Cards + Visible 3D FAQ Section -->
+  <section class="b3d-seo-section" aria-label="3D Studio Features and FAQ">
+    <div class="b3d-seo-grid">
+      <article class="b3d-seo-card">
+        <h2>🧊 {% if lang == 'tr' %}.MESHY Dosyası Açma &amp; GLB / STL Dönüştürme{% else %}Open .MESHY Files &amp; Convert to GLB / STL{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          Şifreli ve meshopt sıkıştırmalı <strong>.meshy</strong> dosyalarını ek program kurmadan doğrudan tarayıcınızda çözüp Blender, Unity, Unreal Engine veya 3D yazıcı dilimleyicilerinde açılabilen standart <strong>GLB, STL, OBJ, USDZ ve 3MF</strong> formatlarına dönüştürün.
+          {% else %}
+          Decode container-v1 <strong>.meshy</strong> files and meshopt/Draco/KTX2 compressed GLBs right in your browser into clean, standard float <strong>GLB, STL, OBJ, USDZ, and 3MF</strong> files ready for Blender, game engines, and 3D slicers.
+          {% endif %}
+        </p>
+      </article>
+      <article class="b3d-seo-card">
+        <h2>🛠️ {% if lang == 'tr' %}Yapay Zeka 3D Mesh Tamiri &amp; Poligon Düşürme{% else %}AI 3D Model Mesh Repair &amp; Simplification{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          AI üretimi 3D modellerdeki açık delikleri, ters yüzeyleri ve havada asılı kalan kopuk parçaları tek tıkla onarın; dokuları ve rig yapısını bozmadan poligon sayısını düşürün, otomatik yönlendirme ve düz taban kesimiyle baskıya hazırlayın.
+          {% else %}
+          Automatically detect and repair non-manifold edges, holes, and floating fragments common in AI-generated 3D meshes. Simplify triangle counts with textures intact, auto-orient to minimize overhangs, and cut a flat base for reliable bed adhesion.
+          {% endif %}
+        </p>
+      </article>
+      <article class="b3d-seo-card">
+        <h2>🎨 {% if lang == 'tr' %}Dokudan Çok Renkli 3MF Boyama (Bambu / Prusa / Orca){% else %}Texture-to-Paint Multi-Color 3MF for AMS &amp; MMU{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          Dokulu GLB veya .meshy modellerini Oklab renk niceleme ve alt-piksel sınır izleme motoruyla 2 ila 16 filament rengine ayırarak <strong>Bambu Studio, OrcaSlicer ve PrusaSlicer</strong> için doğrudan çok renkli baskıya hazır <strong>Painted 3MF</strong> üretin.
+          {% else %}
+          Turn textured GLB or .meshy models into 2–16 crisp filament color zones using perceptual Oklab quantization and sub-pixel contour reconstruction — exporting ready-to-slice <strong>Painted 3MF</strong> files for Bambu Lab AMS, OrcaSlicer, and Prusa MMU/XL.
+          {% endif %}
+        </p>
+      </article>
+    </div>
+
+    <div class="b3d-faq-box">
+      <h2>{% if lang == 'tr' %}Sıkça Sorulan Sorular (.MESHY, GLB, STL &amp; Renkli 3MF){% else %}Frequently Asked Questions (.MESHY, GLB, STL &amp; Multi-Color 3MF){% endif %}</h2>
+      <div class="faq-list" style="margin-top:10px;">
         {% if lang == 'tr' %}
-        Şifreli ve meshopt sıkıştırmalı <strong>.meshy</strong> dosyalarını ek program kurmadan doğrudan tarayıcınızda çözüp Blender, Unity, Unreal Engine veya 3D yazıcı dilimleyicilerinde açılabilen standart <strong>GLB, STL, OBJ ve 3MF</strong> formatlarına dönüştürün.
+        <details class="faq-item" open>
+          <summary><h4>.meshy dosyası nasıl açılır ve GLB veya STL'e nasıl çevrilir?</h4></summary>
+          <p>Bilwin Apps Pro 3D Stüdyo sayfasına <code>.meshy</code> dosyanızı sürükleyip bırakmanız veya <strong>Dosya Seç</strong> butonuyla seçmeniz yeterlidir. Dosya sunucuya yüklenmeden tarayıcınızda anında çözülür; üstteki <strong>Hızlı İndir</strong> çubuğundan standart <code>.GLB</code>, sıkıştırılmış Web GLB, <code>.STL</code>, <code>.OBJ</code>, <code>.USDZ</code> veya <code>.3MF</code> olarak ücretsiz indirebilirsiniz.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>3D modellerim herhangi bir sunucuya yükleniyor mu?</h4></summary>
+          <p>Hayır. Tüm <code>.meshy</code> şifre çözme, mesh tamiri, poligon düşürme ve çok renkli 3MF boyama işlemleri %100 kendi cihazınızın tarayıcısında (WebGL ve Web Worker ile) gerçekleşir. Dosyalarınız hiçbir sunucuya gönderilmez.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Dokulu GLB veya .meshy modeli Bambu Studio / OrcaSlicer için çok renkli 3MF'e nasıl dönüştürülür?</h4></summary>
+          <p>Modelinizi açtıktan sonra sağ paneldeki <strong>Boya</strong> sekmesine geçin, 3D yazıcı profilinizi (ör. Bambu Lab X1/P1/A1, Prusa MMU3/XL veya Snapmaker) ve filament renk sayısını (2–16) seçip <strong>Çok Renkli Boya Üret</strong> butonuna tıklayın. Ardından <strong>İndir</strong> sekmesinden <em>Boyalı Renkli 3MF</em> formatında dışa aktarın.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Yapay zeka ile üretilen 3D modellerdeki delikler ve baskı hataları nasıl onarılır?</h4></summary>
+          <p><strong>Onar</strong> sekmesindeki <strong>Mesh Tamir Et</strong> aracı açık kenarları (delikleri) kapatır, havada asılı kopuk parçaları temizler ve ters yüzeyleri düzeltir. Ayrıca <strong>Oto Yönlendir</strong> ve <strong>Düz Taban Kes</strong> araçlarıyla modelinizi 3D yazıcı tablasına tam oturacak hale getirebilirsiniz.</p>
+        </details>
         {% else %}
-        Decode container-v1 <strong>.meshy</strong> files and meshopt/Draco/KTX2 compressed GLBs right in your browser into clean, standard float <strong>GLB, STL, OBJ, USDZ, and 3MF</strong> files ready for Blender, game engines, and 3D slicers.
+        <details class="faq-item" open>
+          <summary><h4>How do I open a .meshy file and convert it to GLB or STL?</h4></summary>
+          <p>Drag and drop your <code>.meshy</code> file into Bilwin Apps Pro 3D Studio or click <strong>Choose Files</strong>. The container is decoded locally in your browser via WebCrypto and meshoptimizer, letting you export clean standard GLB, Web GLB, STL, OBJ, PLY, USDZ, or 3MF files in one click.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Are my 3D models uploaded to any server?</h4></summary>
+          <p>No. Every operation — decoding, mesh repair, triangle reduction, multi-color 3MF painting, and batch ZIP conversion — runs 100% locally inside your browser using WebGL and Web Workers. Your files never leave your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>How can I convert a textured GLB or .meshy model into a multi-color Painted 3MF?</h4></summary>
+          <p>Open your textured model, go to the <strong>Paint</strong> tab, pick your printer preset (such as Bambu Lab AMS, OrcaSlicer, or Prusa MMU/XL) and desired filament count (2–16 colors), click <strong>Generate Paint</strong>, and export as <em>Painted Multi-Color 3MF</em>.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>How do I repair AI-generated 3D models for 3D printing?</h4></summary>
+          <p>Switch to the <strong>Fix</strong> tab to inspect open edges and floating debris, click <strong>Repair Mesh</strong> to make the geometry watertight, simplify excessive polygons, auto-orient to reduce overhangs, and cut a flat base for reliable print-bed adhesion.</p>
+        </details>
         {% endif %}
-      </p>
-    </article>
-    <article class="b3d-seo-card">
-      <h3>🛠️ {% if lang == 'tr' %}Yapay Zeka 3D Mesh Tamiri &amp; Poligon Düşürme{% else %}AI 3D Model Mesh Repair &amp; Simplification{% endif %}</h3>
-      <p>
-        {% if lang == 'tr' %}
-        AI üretimi 3D modellerdeki açık delikleri, ters yüzeyleri ve havada asılı kalan kopuk parçaları tek tıkla onarın; dokuları ve rig yapısını bozmadan poligon sayısını düşürün, otomatik yönlendirme ve düz taban kesimiyle baskıya hazırlayın.
-        {% else %}
-        Automatically detect and repair non-manifold edges, holes, and floating fragments common in AI-generated 3D meshes. Simplify triangle counts with textures intact, auto-orient to minimize overhangs, and cut a flat base for reliable bed adhesion.
-        {% endif %}
-      </p>
-    </article>
-    <article class="b3d-seo-card">
-      <h3>🎨 {% if lang == 'tr' %}Dokudan Çok Renkli 3MF Boyama (Bambu / Prusa / Orca){% else %}Texture-to-Paint Multi-Color 3MF for AMS &amp; MMU{% endif %}</h3>
-      <p>
-        {% if lang == 'tr' %}
-        Dokulu GLB veya .meshy modellerini Oklab renk niceleme ve alt-piksel sınır izleme motoruyla 2 ila 16 filament rengine ayırarak <strong>Bambu Studio, OrcaSlicer ve PrusaSlicer</strong> için doğrudan çok renkli baskıya hazır <strong>Painted 3MF</strong> üretin.
-        {% else %}
-        Turn textured GLB or .meshy models into 2–16 crisp filament color zones using perceptual Oklab quantization and sub-pixel contour reconstruction — exporting ready-to-slice <strong>Painted 3MF</strong> files for Bambu Lab AMS, OrcaSlicer, and Prusa MMU/XL.
-        {% endif %}
-      </p>
-    </article>
-  </div>
+      </div>
+    </div>
+  </section>
 </div>
 
-<script type="module" src="/static/studio3d/studio-app.js?v=1"></script>
+<script type="module" src="/static/studio3d/studio-app.js?v=2"></script>
 {% endblock %}
