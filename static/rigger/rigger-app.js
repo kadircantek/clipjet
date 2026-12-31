@@ -27,7 +27,36 @@ import {
 
 const $ = id => document.getElementById(id);
 const shell = $('rig-shell');
-const isTr = (shell?.dataset.lang || 'en') === 'tr';
+const langCode = shell?.dataset.lang || 'en';
+const isTr = langCode === 'tr';
+
+const UI_15 = {
+  es: { s1: '1. Personaje', s2: '2. Huesos', s3: '3. Animación', dropH2: 'Arrastra tu Personaje 3D para Auto-Rig', openBtn: '📂 Elegir Personaje (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig en 1 Clic', bindBtn: '⚡ Auto-Riggear y Animar →', dlBtn: '⬇ Descargar .GLB Animado' },
+  pt: { s1: '1. Personagem', s2: '2. Ossos', s3: '3. Animação', dropH2: 'Arraste seu Personagem 3D para Auto-Rig', openBtn: '📂 Escolher Personagem (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig em 1 Clique', bindBtn: '⚡ Criar Auto-Rig e Animar →', dlBtn: '⬇ Baixar .GLB Animado' },
+  de: { s1: '1. Charakter', s2: '2. Gelenke', s3: '3. Animation', dropH2: '3D-Charakter hier ablegen zum Auto-Riggen', openBtn: '📂 Charakter wählen (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 1-Klick Auto-Rig', bindBtn: '⚡ Charakter Riggen & Animieren →', dlBtn: '⬇ Animiertes .GLB Laden' },
+  fr: { s1: '1. Modèle', s2: '2. Os', s3: '3. Animation', dropH2: 'Déposez votre Personnage 3D pour Auto-Rig', openBtn: '📂 Choisir un Modèle (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig en 1 Clic', bindBtn: '⚡ Rigger & Animer →', dlBtn: '⬇ Télécharger .GLB Animé' },
+  id: { s1: '1. Karakter', s2: '2. Sendi', s3: '3. Animasi', dropH2: 'Tarik Karakter 3D ke Sini untuk Auto-Rig', openBtn: '📂 Pilih File Karakter (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig 1 Klik', bindBtn: '⚡ Auto-Rig & Animasi →', dlBtn: '⬇ Unduh .GLB Beranimasi' },
+  ru: { s1: '1. Персонаж', s2: '2. Суставы', s3: '3. Анимация', dropH2: 'Перетащите 3D-персонажа для Авто-Рига', openBtn: '📂 Выбрать Персонажа (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Авто-Риг в 1 клик', bindBtn: '⚡ Создать Риг и Анимацию →', dlBtn: '⬇ Скачать .GLB с Анимацией' },
+  ar: { s1: '1. الشخصية', s2: '2. المفاصل', s3: '3. الحركة', dropH2: 'اسحب شخصيتك ثلاثية الأبعاد هنا للتحريك التلقائي', openBtn: '📂 اختر ملف الشخصية (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 تحريك بنقرة واحدة', bindBtn: '⚡ ربط الهيكل العظمي والتحريك ←', dlBtn: '⬇ تحميل ملف .GLB المتحرك' },
+  it: { s1: '1. Modello', s2: '2. Giunti', s3: '3. Animazione', dropH2: 'Trascina il tuo Personaggio 3D per Auto-Rig', openBtn: '📂 Scegli Personaggio (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig in 1 Clic', bindBtn: '⚡ Auto-Rig e Anima →', dlBtn: '⬇ Scarica .GLB Animato' },
+  ja: { s1: '1. モデル', s2: '2. 関節配置', s3: '3. モーション', dropH2: '3Dキャラクターをドロップして自動リギング', openBtn: '📂 モデルを選択 (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 ワンクリック自動リグ', bindBtn: '⚡ 自動リグ＆アニメーションへ →', dlBtn: '⬇ アニメ付き .GLB を保存' },
+  ko: { s1: '1. 캐릭터', s2: '2. 관절 정렬', s3: '3. 애니메이션', dropH2: '3D 캐릭터를 드롭하여 자동 리깅 시작', openBtn: '📂 캐릭터 파일 선택 (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 원클릭 자동 리깅', bindBtn: '⚡ 자동 리깅 및 애니메이션 →', dlBtn: '⬇ 애니메이션 .GLB 다운로드' },
+  th: { s1: '1. ตัวละคร', s2: '2. ข้อต่อ', s3: '3. อนิเมชัน', dropH2: 'ลากไฟล์ตัวละคร 3D มาวางเพื่อผูกกระดูกอัตโนมัติ', openBtn: '📂 เลือกไฟล์ตัวละคร (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 ผูกกระดูกในคลิกเดียว', bindBtn: '⚡ ผูกกระดูกและเล่นอนิเมชัน →', dlBtn: '⬇ ดาวน์โหลด .GLB พร้อมท่าทาง' },
+  vi: { s1: '1. Nhân vật', s2: '2. Khớp xương', s3: '3. Hoạt hình', dropH2: 'Kéo thả Nhân vật 3D vào đây để Auto-Rig', openBtn: '📂 Chọn Tệp Nhân Vật (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig 1 Nhấp', bindBtn: '⚡ Gắn Xương & Diễn Hoạt →', dlBtn: '⬇ Tải .GLB Đã Gắn Xương' },
+  pl: { s1: '1. Postać', s2: '2. Stawy', s3: '3. Animacja', dropH2: 'Upuść Postać 3D tutaj, aby wykonać Auto-Rig', openBtn: '📂 Wybierz Postać (.meshy, GLB, FBX, OBJ)', quickBtn: '🦴 Auto-Rig 1 Kliknięciem', bindBtn: '⚡ Rigguj i Animuj →', dlBtn: '⬇ Pobierz Animowany .GLB' }
+};
+if (UI_15[langCode]) {
+  const L = UI_15[langCode];
+  const t1 = document.querySelector('.rig-tab[data-step="model"] span'); if (t1) t1.textContent = L.s1;
+  const t2 = document.querySelector('.rig-tab[data-step="joints"] span'); if (t2) t2.textContent = L.s2;
+  const t3 = document.querySelector('.rig-tab[data-step="animate"] span'); if (t3) t3.textContent = L.s3;
+  const h2 = document.querySelector('#rig-empty-card h2'); if (h2) h2.textContent = L.dropH2;
+  if ($('rig-open-btn')) $('rig-open-btn').textContent = L.openBtn;
+  if ($('rig-empty-open-btn')) $('rig-empty-open-btn').textContent = L.openBtn;
+  if ($('quick-rig-btn')) $('quick-rig-btn').textContent = L.quickBtn;
+  if ($('bind-rig-btn')) $('bind-rig-btn').textContent = L.bindBtn;
+  if ($('export-rigged-glb-btn')) $('export-rigged-glb-btn').textContent = L.dlBtn;
+}
 
 const T = isTr ? {
   ready: 'Karakter (.meshy, GLB, FBX, OBJ) yüklemeye veya örnek karakter seçmeye hazır.',

@@ -23,6 +23,7 @@ class Settings:
     gtm_id: str = os.getenv("GTM_ID", "")
     clarity_id: str = os.getenv("CLARITY_ID", "")
     stats_key: str = os.getenv("STATS_KEY", "bilwin2026")
+    indexnow_key: str = os.getenv("INDEXNOW_KEY", "b1lw1n2026a7f9c4e2d8b3019564e7a2")
     default_lang: str = "en"
 
 
