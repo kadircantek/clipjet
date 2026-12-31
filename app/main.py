@@ -144,6 +144,12 @@ async def google_site_verification() -> str:
     return "google-site-verification: google2dab5496c462c264.html"
 
 
+@app.get("/BingSiteAuth.xml")
+async def bing_site_auth() -> Response:
+    xml = '<?xml version="1.0"?>\n<users>\n\t<user>01F661D657D3468162874AAF56394A0C</user>\n</users>\n'
+    return Response(content=xml, media_type="application/xml")
+
+
 def _collect_all_canonical_urls() -> list[str]:
     urls: list[str] = []
     for _tool_key, tool_info in TOOLS.items():
