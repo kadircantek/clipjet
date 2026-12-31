@@ -1,0 +1,553 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<meta name="keywords" content="{% if lang == 'tr' %}3d karakter rigleme, online auto rigger, ücretsiz mixamo alternatifi, glb rigleme, meshy karakter rigleme, 3d animasyon ekleme, oyun karakteri rigleme, unity unreal blender auto rig, 4 ayaklı hayvan rigleme{% else %}free 3d auto rigger, online character rigging, mixamo alternative glb, rig meshy model, auto rig glb online, free 3d animation library, humanoid quadruped dragon auto rigger, export rigged glb unity unreal blender{% endif %}" />
+<meta property="og:locale" content="{% if lang == 'tr' %}tr_TR{% else %}{{ lang }}_{{ lang | upper }}{% endif %}" />
+<link rel="stylesheet" href="/static/css/rigger3d.css?v=1" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "{{ settings.company_name }}",
+      "alternateName": ["{{ settings.company_handle }}", "{{ settings.brand_suite }}", "BilWin", "{{ settings.site_name }}"],
+      "url": "{{ settings.base_url }}/",
+      "email": "{{ settings.contact_email }}",
+      "sameAs": [
+        "{{ settings.google_play_dev }}",
+        "{{ settings.social_tiktok }}"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "{{ settings.site_name }}",
+          "item": "{{ settings.base_url }}{{ nav_urls.video }}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ t.tools.rigger_3d.h1 | tojson }},
+          "item": "{{ canonical_url }}"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": {{ (settings.site_name ~ " — " ~ t.tools.rigger_3d.h1) | tojson }},
+      "url": "{{ canonical_url }}",
+      "applicationCategory": "DesignApplication",
+      "applicationSubCategory": "3D Character Auto-Rigger & Animation Studio",
+      "operatingSystem": "All (WebGL Browser — Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": "{{ lang }}",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "100% free browser-based Mixamo-style 3D character auto-rigging with zero sign-up",
+        "Directly opens .meshy, GLB, glTF, FBX, OBJ, DAE, STL, and PLY character models",
+        "Supports Humanoid (Mixamo bone naming), Quadruped (Wolf/Dog/Fox), Dragon, and Bird skeletons",
+        "Interactive 3D volume-midpoint joint dragging with X-mirror symmetry and simplified mitten hands for AI meshes",
+        "55+ built-in CC0 motion-captured animations plus external Mixamo FBX/GLB animation import",
+        "Bundle multiple animations into a single game-engine-ready .GLB for Unity, Unreal Engine, Godot, and Blender"
+      ],
+      "creator": {
+        "@type": "Organization",
+        "name": "{{ settings.company_name }}"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% if lang == 'tr' %}
+        {
+          "@type": "Question",
+          "name": ".meshy veya .GLB karakter dosyası üyelik olmadan nasıl riglenir (iskelet eklenir)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mixamo doğrudan .GLB veya .meshy dosyası açamazken, Bilwin Apps 3D Karakter Rigleme Stüdyosuna .meshy, .GLB, .FBX veya .OBJ modelinizi sürükleyip bırakabilirsiniz. İskelet karakter boyuna otomatik hizalanır, dilerseniz eklem noktalarını fareyle sürükleyip Karakteri Rigle butonuna basarak saniyeler içinde animasyonlu hale getirebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İndirilen Rigli .GLB dosyası Unity, Unreal Engine, Blender ve Godot'ta çalışır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. İndirme bölümünden Mixamo Uyumlu (mixamorigHips) kemik isimlendirmesini seçerek Unity Humanoid ve Unreal Engine ile birebir uyumlu, veya Standart glTF seçerek Blender, Godot ve Three.js uyumlu çoklu animasyon paketli tek bir .GLB indirebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sadece insan karakterler mi yoksa 4 ayaklı hayvan ve ejderha da riglenebilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "İnsan (Humanoid) iskeletine ek olarak 4 Ayaklı Hayvan (Kurt, Köpek, Kedi, Tilki), Kanatlı Ejderha ve Kuş iskelet şablonları ile her birine özel gerçek hareket yakalama (CC0) animasyonları yerleşik olarak sunulur."
+          }
+        }
+        {% else %}
+        {
+          "@type": "Question",
+          "name": "How do I auto-rig a .meshy or .GLB 3D character online without signing up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unlike Mixamo which only accepts FBX/OBJ and requires an account, you can drop any .meshy, .GLB, .FBX, or .OBJ character directly into Bilwin Apps 3D Auto-Rigger. The skeleton auto-scales to your mesh, lets you drag joints in 3D with X-mirror symmetry, and binds skin weights locally in seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the exported rigged GLB work in Unity, Unreal Engine, Godot, and Blender?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can bundle multiple animations into one clean .GLB file using either Mixamo-compatible bone names (mixamorigHips) for Unity Humanoid & Unreal retargeting, or standard glTF bone names for Blender, Godot, and Three.js."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rig quadrupeds, animals, birds, and dragons too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! In addition to Humanoid characters (with 5-finger or simplified mitten hands for AI models), Bilwin Apps includes Quadruped (Wolf/Dog/Cat/Fox), Winged Dragon, and Bird rig templates with 55+ royalty-free CC0 animations."
+          }
+        }
+        {% endif %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="b3d-page">
+  <!-- Compact Above-the-Fold Studio Header Bar -->
+  <section class="b3d-topbar">
+    <div class="b3d-topbar-inner">
+      <div class="b3d-title-wrap">
+        <div class="b3d-title-row">
+          <h1>{{ t.tools.rigger_3d.h1 }}</h1>
+          <span class="b3d-privacy-pill">🦴 {% if lang == 'tr' %}Üyeliksiz Mixamo Alternatifi • %100 Tarayıcıda{% else %}No-Login Mixamo Alternative • 100% Local{% endif %}</span>
+        </div>
+        <p class="b3d-topbar-sub">{{ t.tools.rigger_3d.subtitle }}</p>
+      </div>
+      <div class="b3d-format-chips" aria-label="Supported character rigs and formats">
+        <span class="b3d-chip b3d-chip-accent">🧍 Humanoid (Mixamo)</span>
+        <span class="b3d-chip b3d-chip-accent">🦊 {% if lang == 'tr' %}4 Ayaklı{% else %}Quadruped{% endif %}</span>
+        <span class="b3d-chip b3d-chip-accent">🐉 {% if lang == 'tr' %}Ejderha &amp; Kuş{% else %}Dragon &amp; Bird{% endif %}</span>
+        <span class="b3d-chip">.MESHY</span>
+        <span class="b3d-chip">GLB / FBX / OBJ</span>
+        <span class="b3d-chip">55+ CC0 Anim</span>
+        <a href="{{ nav_urls.studio_3d }}" class="b3d-chip b3d-chip-accent" style="text-decoration:none;">🧊 {% if lang == 'tr' %}3D Dönüştürücü &amp; 3MF →{% else %}3D Converter &amp; 3MF →{% endif %}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Pro Auto-Rigger Workspace -->
+  <div class="b3d-outer">
+    <div class="b3d-shell" id="rig-shell" data-lang="{{ lang }}">
+      <!-- LEFT: Interactive 3D Rigging Stage -->
+      <div class="b3d-stage">
+        <div class="b3d-floating-top" id="rig-floating-top" hidden>
+          <div class="b3d-glass-group">
+            <button type="button" id="rig-bones-btn" class="b3d-tool-pill" aria-pressed="true" title="Skeleton">🦴<span class="b3d-hide-xs"> {% if lang == 'tr' %}İskelet{% else %}Bones{% endif %}</span></button>
+            <button type="button" id="rig-wire-btn" class="b3d-tool-pill" aria-pressed="false" title="Wireframe">🕸️ Wire<span class="b3d-hide-xs">frame</span></button>
+            <button type="button" id="heatmap-btn" class="b3d-tool-pill" aria-pressed="false" title="Skin Weight Heatmap">🌈<span class="b3d-hide-xs"> {% if lang == 'tr' %}Ağırlık{% else %}Weights{% endif %}</span></button>
+            <button type="button" id="rig-grid-btn" class="b3d-tool-pill" aria-pressed="true" title="Grid">📏<span class="b3d-hide-xs"> Grid</span></button>
+            <button type="button" id="rig-reset-cam" class="b3d-tool-pill" title="Reset View">🎯<span class="b3d-hide-xs"> {% if lang == 'tr' %}Ortala{% else %}Reset{% endif %}</span></button>
+          </div>
+          <div class="b3d-glass-group">
+            <button type="button" id="rig-png-btn" class="b3d-tool-pill b3d-tool-pill-png">📸 PNG</button>
+            <button type="button" id="rig-fullscreen-btn" class="b3d-tool-pill" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+
+        <div id="joint-hover-pill" class="rig-joint-pill" hidden></div>
+
+        <section id="rig-viewport" aria-label="Interactive 3D character rigging stage">
+          <div id="rig-empty">
+            <div class="b3d-empty-card" id="rig-empty-card">
+              <div class="b3d-empty-icon">🦴</div>
+              <h2>
+                {% if lang == 'tr' %}
+                3D Karakterini Sürükle &amp; Saniyeler İçinde Rigle
+                {% else %}
+                Drop Any 3D Character to Auto-Rig &amp; Animate
+                {% endif %}
+              </h2>
+              <p>
+                {% if lang == 'tr' %}
+                <strong>.meshy</strong>, GLB, FBX veya OBJ karakterini yükle (T-Pose / A-Pose) ya da hazır örnek karakterlerden birini tek tıkla dene!
+                {% else %}
+                Open a <strong>.meshy</strong>, GLB, FBX, or OBJ character (T-Pose / A-Pose), or test instantly with a built-in 3D character below!
+                {% endif %}
+              </p>
+              <div class="b3d-empty-actions">
+                <button type="button" id="rig-empty-open-btn" class="b3d-btn">
+                  📂 {% if lang == 'tr' %}Karakter Dosyası Seç{% else %}Choose Character File{% endif %}
+                </button>
+                <button type="button" class="b3d-btn b3d-btn-sec" data-sample-rig="human">
+                  🧍 {% if lang == 'tr' %}Örnek İnsan Rigle{% else %}Try Human Sample{% endif %}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rig-drop-overlay" hidden>
+            <div>🦴 {% if lang == 'tr' %}Riglenecek 3D Karakteri (.meshy, GLB, FBX, OBJ) Buraya Bırak{% else %}Drop 3D Character (.meshy, GLB, FBX, OBJ) to Auto-Rig{% endif %}</div>
+          </div>
+        </section>
+
+        <!-- Bottom HUD Bar -->
+        <div id="rig-hud" class="b3d-hud" hidden aria-live="polite">
+          <div class="b3d-hud-left">
+            <span class="b3d-hud-badge">AUTO-RIG</span>
+            <span id="rig-hud-name" class="b3d-hud-name">—</span>
+            <span id="rig-hud-tris" class="b3d-hud-stat">▲ 0</span>
+            <span id="rig-hud-verts" class="b3d-hud-stat">• 0</span>
+            <span id="rig-hud-bones" class="b3d-hud-stat">🦴 66</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: 3-Step Guided Mixamo-Style Control Dock -->
+      <aside class="b3d-dock" aria-label="Auto-Rigger Controls">
+        <!-- 1-Click Instant Auto-Rig Bar -->
+        <div id="quick-rig-bar" class="b3d-quick-strip" hidden>
+          <span class="b3d-quick-label">⚡ {% if lang == 'tr' %}Hızlı İşlem{% else %}Quick Action{% endif %}</span>
+          <button type="button" id="quick-rig-btn" class="b3d-btn" style="padding:5px 12px; font-size:0.75rem;">
+            🦴 {% if lang == 'tr' %}Tek Tıkla Rigle &amp; Oynat{% else %}1-Click Auto-Rig &amp; Play{% endif %}
+          </button>
+        </div>
+
+        <!-- 3 Guided Workflow Tabs -->
+        <div class="rig-tabs" role="tablist">
+          <button type="button" class="rig-tab active" data-step="model" role="tab" aria-selected="true">
+            <span>1. {% if lang == 'tr' %}Karakter{% else %}Character{% endif %}</span>
+          </button>
+          <button type="button" class="rig-tab" data-step="joints" role="tab" aria-selected="false">
+            <span>2. {% if lang == 'tr' %}Eklemler{% else %}Joints{% endif %}</span>
+          </button>
+          <button type="button" class="rig-tab" data-step="animate" role="tab" aria-selected="false">
+            <span>3. {% if lang == 'tr' %}Animasyon{% else %}Animate{% endif %}</span>
+          </button>
+        </div>
+
+        <div class="b3d-panels">
+          <!-- STEP 1: LOAD CHARACTER & ORIENTATION -->
+          <div id="rig-panel-model" class="rig-panel">
+            <div class="b3d-card">
+              <div class="b3d-card-title">
+                <span>📂 {% if lang == 'tr' %}3D Karakter Yükle{% else %}Load 3D Character{% endif %}</span>
+                <span class="b3d-badge-tag">.MESHY / GLB / FBX</span>
+              </div>
+              <button type="button" id="rig-open-btn" class="b3d-btn b3d-btn-block">
+                📂 {% if lang == 'tr' %}Karakter Seç (.meshy, GLB, FBX, OBJ){% else %}Choose Character (.meshy, GLB, FBX, OBJ){% endif %}
+              </button>
+              <input id="rig-file-input" type="file" multiple hidden />
+              <p class="b3d-small">
+                {% if lang == 'tr' %}
+                En temiz sonuç için kolları açık (<strong>T-Pose</strong> veya <strong>A-Pose</strong>) ve kameraya dönük karakter kullanın. Model yönü tersse aşağıdan 90° çevirebilirsiniz.
+                {% else %}
+                For best results, use a character facing forward in a <strong>T-Pose</strong> or <strong>A-Pose</strong>. Use the rotation buttons below if your mesh faces sideways.
+                {% endif %}
+              </p>
+
+              <div class="b3d-row" style="margin-top:9px;">
+                <button type="button" id="rot-y-btn" class="b3d-btn b3d-btn-sec b3d-grow">↻ 90° Y ({% if lang == 'tr' %}Yön{% else %}Turn{% endif %})</button>
+                <button type="button" id="rot-x-btn" class="b3d-btn b3d-btn-sec b3d-grow">↻ 90° X ({% if lang == 'tr' %}Dikleştir{% else %}Stand Up{% endif %})</button>
+              </div>
+            </div>
+
+            <div class="b3d-card">
+              <div class="b3d-card-title">
+                <span>🎮 {% if lang == 'tr' %}Hazır Örnek Karakterlerle Test Et{% else %}Test with Built-in Sample Characters{% endif %}</span>
+                <span class="b3d-badge-tag">CC0</span>
+              </div>
+              <div class="rig-sample-grid">
+                <button type="button" class="rig-sample-card" data-sample-rig="human">🧍 {% if lang == 'tr' %}İnsan (Humanoid){% else %}Humanoid{% endif %}</button>
+                <button type="button" class="rig-sample-card" data-sample-rig="fox">🦊 {% if lang == 'tr' %}Kurt / Tilki (4 Ayak){% else %}Wolf / Fox{% endif %}</button>
+                <button type="button" class="rig-sample-card" data-sample-rig="dragon">🐉 {% if lang == 'tr' %}Kanatlı Ejderha{% else %}Winged Dragon{% endif %}</button>
+                <button type="button" class="rig-sample-card" data-sample-rig="bird">🦅 {% if lang == 'tr' %}Kuş / Kartal{% else %}Bird / Eagle{% endif %}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: SKELETON TEMPLATE & MIXAMO-STYLE 3D JOINT PLACEMENT -->
+          <div id="rig-panel-joints" class="rig-panel" hidden>
+            <div class="rig-need-model b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}İskelet ve eklemleri hizalamak için önce 1. sekmeden bir karakter yükleyin veya örnek seçin.{% else %}Load a character or pick a sample in Step 1 first to position skeleton joints.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-sample-rig="human">🧍 {% if lang == 'tr' %}Örnek İnsan Yükle{% else %}Load Human Sample{% endif %}</button>
+            </div>
+
+            <div id="joint-controls" hidden>
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>🦴 {% if lang == 'tr' %}İskelet Şablonu &amp; El Yapısı{% else %}Skeleton Template &amp; Hands{% endif %}</span>
+                </div>
+                <div class="b3d-field">
+                  <label for="rig-type-select">{% if lang == 'tr' %}Karakter Tipi{% else %}Rig Type{% endif %}</label>
+                  <select id="rig-type-select">
+                    <option value="human">🧍 {% if lang == 'tr' %}İnsan (Humanoid / Mixamo){% else %}Humanoid (Mixamo){% endif %}</option>
+                    <option value="fox">🦊 {% if lang == 'tr' %}4 Ayaklı (Kurt / Köpek / Kedi){% else %}Quadruped (Wolf/Dog/Cat){% endif %}</option>
+                    <option value="dragon">🐉 {% if lang == 'tr' %}Kanatlı Ejderha{% else %}Winged Dragon{% endif %}</option>
+                    <option value="bird">🦅 {% if lang == 'tr' %}Kuş / Kartal{% else %}Bird / Eagle{% endif %}</option>
+                  </select>
+                </div>
+
+                <div class="b3d-field" id="hand-preset-row">
+                  <label for="hand-preset">{% if lang == 'tr' %}El / Parmak Tipi{% else %}Hand Bones{% endif %}</label>
+                  <select id="hand-preset">
+                    <option value="mitten">{% if lang == 'tr' %}🧤 Basit El (AI Modeller İçin Önerilen){% else %}🧤 Simplified Hand (Best for AI Models){% endif %}</option>
+                    <option value="all">{% if lang == 'tr' %}✋ Tam 5 Parmak (Ayrık Parmaklı){% else %}✋ Full 5 Fingers{% endif %}</option>
+                    <option value="thumb-index">{% if lang == 'tr' %}👆 Başparmak + İşaret{% else %}👆 Thumb + Index{% endif %}</option>
+                  </select>
+                </div>
+
+                <div class="b3d-field">
+                  <label for="skel-scale">{% if lang == 'tr' %}İskelet Boyu{% else %}Rig Scale{% endif %} (<span id="skel-scale-val">100%</span>)</label>
+                  <input id="skel-scale" type="range" min="40" max="180" step="1" value="100" />
+                </div>
+                <div class="b3d-field">
+                  <label for="skel-offset-y">{% if lang == 'tr' %}Dikey Kaydır (Y){% else %}Vertical Offset (Y){% endif %}</label>
+                  <input id="skel-offset-y" type="range" min="-0.5" max="0.5" step="0.01" value="0" />
+                </div>
+                <div class="b3d-field">
+                  <label for="skel-offset-z">{% if lang == 'tr' %}İleri / Geri (Z){% else %}Depth Offset (Z){% endif %}</label>
+                  <input id="skel-offset-z" type="range" min="-0.5" max="0.5" step="0.01" value="0" />
+                </div>
+                <div class="b3d-field">
+                  <label for="mesh-opacity">{% if lang == 'tr' %}Model Şeffaflığı{% else %}Mesh Opacity{% endif %}</label>
+                  <input id="mesh-opacity" type="range" min="0.25" max="1" step="0.05" value="0.88" />
+                </div>
+                <button type="button" id="autofit-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" style="margin-top:6px;">
+                  ✨ {% if lang == 'tr' %}Boyuta Otomatik Oturt{% else %}Auto-Fit to Mesh Height{% endif %}
+                </button>
+              </div>
+
+              <div class="b3d-card">
+                <div class="b3d-card-title">
+                  <span>🎯 {% if lang == 'tr' %}3D Eklem Yerleştirme (Sürükle-Bırak){% else %}3D Joint Placement (Drag on Mesh){% endif %}</span>
+                </div>
+                <div class="rig-legend">
+                  <span><i class="rig-dot" style="background:#22d3ee;"></i>{% if lang == 'tr' %}Merkez{% else %}Center{% endif %}</span>
+                  <span><i class="rig-dot" style="background:#818cf8;"></i>{% if lang == 'tr' %}Sol (_L){% else %}Left{% endif %}</span>
+                  <span><i class="rig-dot" style="background:#34d399;"></i>{% if lang == 'tr' %}Sağ (_R){% else %}Right{% endif %}</span>
+                </div>
+
+                <label class="b3d-check-label">
+                  <input id="mirror-joints" type="checkbox" checked />
+                  <span>{% if lang == 'tr' %}Simetri Açık (Sol ↔ Sağ otomatik eşle){% else %}X-Mirror Symmetry (Left ↔ Right){% endif %}</span>
+                </label>
+                <label class="b3d-check-label">
+                  <input id="indep-joints" type="checkbox" checked />
+                  <span>{% if lang == 'tr' %}Bağımsız Eklem (Alt eklemleri sabit tut){% else %}Pin Child Joints While Dragging{% endif %}</span>
+                </label>
+                <label class="b3d-check-label">
+                  <input id="snap-volume" type="checkbox" checked />
+                  <span>{% if lang == 'tr' %}3D Hacim Ortalama (Kol/bacak içine otomatik ortala){% else %}3D Volume Midpoint Snap{% endif %}</span>
+                </label>
+                <label class="b3d-check-label">
+                  <input id="head-fix" type="checkbox" checked />
+                  <span>{% if lang == 'tr' %}Büyük Kafa / Saç Koruması (Omuza yapışmayı önle){% else %}Head / Hair Weight Protection{% endif %}</span>
+                </label>
+                <label class="b3d-check-label">
+                  <input id="show-finger-joints" type="checkbox" />
+                  <span>{% if lang == 'tr' %}İnce Parmak Noktalarını Göster{% else %}Show Fine Finger Joints{% endif %}</span>
+                </label>
+
+                <div class="b3d-row" style="margin-top:8px;">
+                  <button type="button" id="undo-joint-btn" class="b3d-btn b3d-btn-sec b3d-grow" disabled>↩ {% if lang == 'tr' %}Geri Al{% else %}Undo{% endif %}</button>
+                  <button type="button" id="reset-joints-btn" class="b3d-btn b3d-btn-sec b3d-grow">🔄 {% if lang == 'tr' %}Sıfırla{% else %}Reset{% endif %}</button>
+                </div>
+
+                <button type="button" id="bind-rig-btn" class="b3d-btn b3d-btn-block" style="margin-top:10px; padding:11px;">
+                  ⚡ {% if lang == 'tr' %}Karakteri Rigle &amp; Animasyonlara Geç →{% else %}Auto-Rig Character &amp; Animate →{% endif %}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: MOTION-CAPTURE ANIMATION STUDIO & BUNDLED GLB EXPORT -->
+          <div id="rig-panel-animate" class="rig-panel" hidden>
+            <div class="rig-need-model b3d-need-model">
+              <p style="margin-bottom:10px;">{% if lang == 'tr' %}Animasyonları oynatmak ve Rigli GLB indirmek için önce bir karakter yükleyip rigleyin.{% else %}Load and rig a character first to preview animations and export a rigged GLB.{% endif %}</p>
+              <button type="button" class="b3d-btn" data-sample-rig="human">🧍 {% if lang == 'tr' %}Örnek İnsan Yükle{% else %}Load Human Sample{% endif %}</button>
+            </div>
+
+            <div class="b3d-card">
+              <div class="b3d-card-title">
+                <span>🎬 {% if lang == 'tr' %}Canlı Animasyon Kütüphanesi{% else %}Motion-Capture Animation Library{% endif %}</span>
+                <button type="button" id="edit-joints-back-btn" class="b3d-mini-chip">✏️ {% if lang == 'tr' %}Eklemleri Düzenle{% else %}Edit Joints{% endif %}</button>
+              </div>
+
+              <div class="rig-player-bar">
+                <button type="button" id="anim-pause-btn" class="b3d-btn b3d-btn-sec" style="padding:5px 10px;">⏸</button>
+                <input id="anim-scrub" type="range" min="0" max="100" value="0" aria-label="Animation timeline" />
+                <select id="anim-speed" aria-label="Playback speed">
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2.0x</option>
+                </select>
+              </div>
+
+              <input id="anim-search" type="text" placeholder="{% if lang == 'tr' %}🔍 Animasyon ara (Yürüme, Dans, Kılıç, Takla...){% else %}🔍 Search animations (Walk, Dance, Sword, Flip...){% endif %}" />
+
+              <div class="rig-cat-bar">
+                <button type="button" class="rig-cat-chip active" data-cat="all">{% if lang == 'tr' %}Tümü{% else %}All{% endif %}</button>
+                <button type="button" class="rig-cat-chip" data-cat="idle">{% if lang == 'tr' %}Bekleme{% else %}Idle{% endif %}</button>
+                <button type="button" class="rig-cat-chip" data-cat="move">{% if lang == 'tr' %}Hareket{% else %}Move{% endif %}</button>
+                <button type="button" class="rig-cat-chip" data-cat="dance">{% if lang == 'tr' %}Dans{% else %}Dance{% endif %}</button>
+                <button type="button" class="rig-cat-chip" data-cat="combat">{% if lang == 'tr' %}Dövüş{% else %}Combat{% endif %}</button>
+                <button type="button" class="rig-cat-chip" data-cat="social">{% if lang == 'tr' %}Sosyal{% else %}Social{% endif %}</button>
+              </div>
+
+              <div id="anim-grid" class="rig-anim-grid"></div>
+
+              <div class="b3d-field" id="arm-spread-row">
+                <label for="arm-spread">{% if lang == 'tr' %}Kol Açıklığı{% else %}Arm Spread{% endif %} (<span id="arm-spread-val">0</span>)</label>
+                <input id="arm-spread" type="range" min="-45" max="45" step="1" value="0" />
+              </div>
+
+              <label class="b3d-check-label">
+                <input id="anim-mirror" type="checkbox" />
+                <span>{% if lang == 'tr' %}Animasyonu Aynala (Sol ↔ Sağ çevir){% else %}Mirror Animation (Left ↔ Right){% endif %}</span>
+              </label>
+
+              <button type="button" id="custom-anim-btn" class="b3d-btn b3d-btn-sec b3d-btn-block" style="margin-top:6px;">
+                📥 {% if lang == 'tr' %}Dışarıdan Mixamo .FBX / .GLB Animasyon Ekle{% else %}Import External Mixamo .FBX / .GLB Animation{% endif %}
+              </button>
+              <input id="custom-anim-input" type="file" accept=".fbx,.glb,.gltf" hidden />
+            </div>
+
+            <div class="b3d-card">
+              <div class="b3d-card-title">
+                <span>⬇ {% if lang == 'tr' %}Animasyonlu Rigli .GLB İndir{% else %}Export Rigged &amp; Animated .GLB{% endif %}</span>
+                <span id="bundle-count" class="b3d-badge-tag">5</span>
+              </div>
+
+              <div class="b3d-mini-chips">
+                <button type="button" id="select-all-anims" class="b3d-mini-chip">☑ {% if lang == 'tr' %}Tümünü Seç{% else %}Select All{% endif %}</button>
+                <button type="button" id="clear-all-anims" class="b3d-mini-chip">☐ {% if lang == 'tr' %}Sadece Aktif Olan{% else %}Only Active{% endif %}</button>
+              </div>
+
+              <div class="b3d-field" id="bone-naming-row">
+                <label for="bone-naming">{% if lang == 'tr' %}İskelet Formatı{% else %}Bone Naming{% endif %}</label>
+                <select id="bone-naming">
+                  <option value="mixamo">{% if lang == 'tr' %}Mixamo (mixamorigHips — Unity &amp; Unreal){% else %}Mixamo (mixamorigHips — Unity &amp; Unreal){% endif %}</option>
+                  <option value="standard">{% if lang == 'tr' %}Standart glTF (Blender, Godot &amp; Web){% else %}Standard glTF (Blender, Godot &amp; Web){% endif %}</option>
+                </select>
+              </div>
+
+              <button type="button" id="export-rigged-glb-btn" class="b3d-btn b3d-btn-block" style="margin-top:8px; padding:11px;">
+                ⬇ {% if lang == 'tr' %}Seçili Animasyonlarla Rigli .GLB İndir{% else %}Download Rigged .GLB Bundle{% endif %}
+              </button>
+              <p class="b3d-small">
+                {% if lang == 'tr' %}
+                İşaretlediğiniz tüm animasyonlar tek bir <code>.GLB</code> dosyasının içine gömülür; Unity, Unreal Engine, Blender, Godot ve Three.js'de doğrudan çalışır.
+                {% else %}
+                Bundles your skinned character + all checked animations into a single game-ready <code>.GLB</code> compatible with Unity, Unreal, Blender, Godot, and Three.js.
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Status Footer -->
+        <div id="rig-status" role="status" aria-live="polite">
+          <span class="b3d-status-dot"></span>
+          <span id="rig-status-text"></span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Below-the-Fold SEO Cards + Visible FAQ -->
+  <section class="b3d-seo-section" aria-label="3D Auto-Rigger Features and FAQ">
+    <div class="b3d-seo-grid">
+      <article class="b3d-seo-card">
+        <h2>🦴 {% if lang == 'tr' %}Üyeliksiz Mixamo Alternatifi (.MESHY &amp; GLB Destekli){% else %}No-Login Mixamo Alternative with Direct .MESHY &amp; GLB Support{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          Adobe Mixamo hesap gerektirir ve <code>.GLB</code> veya <code>.meshy</code> dosyalarını açamaz. Bilwin Apps 3D Karakter Rigleme Stüdyosu ise <strong>.meshy, GLB, glTF, FBX ve OBJ</strong> karakterlerinizi doğrudan tarayıcıda açıp saniyeler içinde otomatik iskelet ve ağırlık (skinning) bağlar.
+          {% else %}
+          While Mixamo requires an account and rejects <code>.GLB</code> and <code>.meshy</code> files, Bilwin Apps opens <strong>.meshy, GLB, glTF, FBX, and OBJ</strong> characters directly in your browser and computes clean skin weights locally in seconds.
+          {% endif %}
+        </p>
+      </article>
+      <article class="b3d-seo-card">
+        <h2>🦊 {% if lang == 'tr' %}İnsan, 4 Ayaklı Hayvan, Ejderha ve Kuş İskeletleri{% else %}Humanoid, Quadruped, Dragon &amp; Bird Auto-Rigging{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          Sadece iki ayaklı insan karakterleri değil; kurt, köpek, kedi gibi <strong>4 ayaklı hayvanları</strong>, <strong>kanatlı ejderhaları</strong> ve <strong>kuşları</strong> da özel şablonlarla rigleyebilir, yapay zeka modellerindeki birleşik parmaklar için <em>Basit El</em> modunu kullanabilirsiniz.
+          {% else %}
+          Go beyond bipedal characters: auto-rig <strong>Quadrupeds (wolves, dogs, cats, foxes)</strong>, <strong>Winged Dragons</strong>, and <strong>Birds</strong>, and use the <em>Simplified Hand</em> mode for AI-generated characters with fused fingers.
+          {% endif %}
+        </p>
+      </article>
+      <article class="b3d-seo-card">
+        <h2>🎮 {% if lang == 'tr' %}55+ Hazır Oyun Animasyonu &amp; Tek .GLB Paketi{% else %}55+ Royalty-Free Animations Bundled into One .GLB{% endif %}</h2>
+        <p>
+          {% if lang == 'tr' %}
+          Yürüme, koşma, zıplama, dans, kılıç kombo, tekme ve uçuş dahil 55'ten fazla telifsiz (CC0) animasyonu önizleyin; istediklerinizi seçip <strong>Unity, Unreal Engine, Blender ve Godot</strong> uyumlu tek bir <code>.GLB</code> dosyasında paketleyin.
+          {% else %}
+          Preview 55+ CC0 motion-captured animations (Idle, Walk, Sprint, Dance, Sword Combo, Backflip, Fly, Roar), import external Mixamo FBX clips, and bundle multiple animations into one <strong>Unity, Unreal, Godot &amp; Blender</strong> ready <code>.GLB</code>.
+          {% endif %}
+        </p>
+      </article>
+    </div>
+
+    <div class="b3d-faq-box">
+      <h2>{% if lang == 'tr' %}Sıkça Sorulan Sorular (3D Karakter Rigleme &amp; Animasyon){% else %}Frequently Asked Questions (3D Character Auto-Rigging){% endif %}</h2>
+      <div class="faq-list" style="margin-top:10px;">
+        {% if lang == 'tr' %}
+        <details class="faq-item" open>
+          <summary><h4>.meshy veya .GLB karakter dosyası üyelik olmadan nasıl riglenir?</h4></summary>
+          <p>Mixamo doğrudan <code>.GLB</code> veya <code>.meshy</code> dosyası açamazken, Bilwin Apps 3D Karakter Rigleme Stüdyosuna <code>.meshy</code>, <code>.GLB</code>, <code>.FBX</code> veya <code>.OBJ</code> modelinizi sürükleyip bırakabilirsiniz. İskelet karakter boyuna otomatik hizalanır; eklem noktalarını fareyle sürükleyip <strong>Karakteri Rigle</strong> butonuna basarak saniyeler içinde animasyonlu hale getirebilirsiniz.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>İndirilen Rigli .GLB dosyası Unity, Unreal Engine, Blender ve Godot'ta çalışır mı?</h4></summary>
+          <p>Evet. İndirme bölümünden <strong>Mixamo Uyumlu (mixamorigHips)</strong> kemik isimlendirmesini seçerek Unity Humanoid ve Unreal Engine ile birebir uyumlu, veya <strong>Standart glTF</strong> seçerek Blender, Godot ve Three.js uyumlu çoklu animasyon paketli tek bir <code>.GLB</code> indirebilirsiniz.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Sadece insan karakterler mi yoksa 4 ayaklı hayvan ve ejderha da riglenebilir mi?</h4></summary>
+          <p>İnsan (Humanoid) iskeletine ek olarak <strong>4 Ayaklı Hayvan</strong> (Kurt, Köpek, Kedi, Tilki), <strong>Kanatlı Ejderha</strong> ve <strong>Kuş</strong> iskelet şablonları ile her birine özel gerçek hareket yakalama (CC0) animasyonları yerleşik olarak sunulur.</p>
+        </details>
+        {% else %}
+        <details class="faq-item" open>
+          <summary><h4>How do I auto-rig a .meshy or .GLB 3D character online without signing up?</h4></summary>
+          <p>Unlike Mixamo which only accepts FBX/OBJ and requires an account, you can drop any <code>.meshy</code>, <code>.GLB</code>, <code>.FBX</code>, or <code>.OBJ</code> character directly into Bilwin Apps 3D Auto-Rigger. The skeleton auto-scales to your mesh, lets you drag joints in 3D with X-mirror symmetry, and binds skin weights locally in seconds.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Does the exported rigged GLB work in Unity, Unreal Engine, Godot, and Blender?</h4></summary>
+          <p>Yes. You can bundle multiple animations into one clean <code>.GLB</code> file using either <strong>Mixamo-compatible bone names (mixamorigHips)</strong> for Unity Humanoid &amp; Unreal retargeting, or <strong>Standard glTF</strong> bone names for Blender, Godot, and Three.js.</p>
+        </details>
+        <details class="faq-item">
+          <summary><h4>Can I rig quadrupeds, animals, birds, and dragons too?</h4></summary>
+          <p>Yes! In addition to Humanoid characters (with 5-finger or simplified mitten hands for AI models), Bilwin Apps includes Quadruped (Wolf/Dog/Cat/Fox), Winged Dragon, and Bird rig templates with 55+ royalty-free CC0 animations.</p>
+        </details>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="/static/rigger/rigger-app.js?v=2"></script>
+{% endblock %}

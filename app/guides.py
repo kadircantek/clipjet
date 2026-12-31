@@ -86,6 +86,20 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
                 ("3D Baskı İçin Mesh Tamiri ve Çok Renkli 3MF Boyama", "Yapay zeka ile üretilen 3D modellerde sıkça görülen açık kenarları ve kopuk parçaları 'Onar' sekmesinden kapatabilir, düz taban kesebilir ve '3MF Boya' sekmesinden dokuları 2–16 filament rengine ayırarak Bambu Lab AMS, OrcaSlicer ve Prusa MMU uyumlu Boyalı 3MF indirebilirsiniz."),
             ],
         },
+        {
+            "slug": "ucretsiz-3d-karakter-rigleme-mixamo-alternatifi-glb",
+            "en_slug": "free-3d-character-auto-rigger-mixamo-alternative-glb",
+            "title": "Ücretsiz 3D Karakter Rigleme (Auto-Rig) — .MESHY & GLB Uyumlu Mixamo Alternatifi",
+            "description": "Üyelik gerektirmeyen tarayıcı tabanlı 3D karakter rigleme stüdyosu ile .meshy, GLB, FBX ve OBJ modellere otomatik iskelet ve 55+ oyun animasyonu ekleme rehberi.",
+            "badge": "3D & Oyun Geliştirme",
+            "cta_url": "/tr/3d-rigger",
+            "cta_label": "3D Karakter Rigleme Stüdyosunu Aç →",
+            "sections": [
+                ("Neden Mixamo Yerine Doğrudan GLB & .MESHY Rigleme?", "Adobe Mixamo yalnızca FBX ve OBJ kabul eder ve Adobe hesabı gerektirir. Yapay zeka 3D araçlarından (.meshy veya .glb) çıkan karakterleri dönüştürmeye gerek kalmadan doğrudan Bilwin Apps 3D Rigleme Stüdyosu'nda açıp saniyeler içinde rigleyebilirsiniz."),
+                ("İnsan, 4 Ayaklı Hayvan, Ejderha ve Basit El Desteği", "İki ayaklı karakterlerin yanı sıra kurt/köpek/kedi gibi 4 ayaklı hayvanları, kanatlı ejderhaları ve kuşları da otomatik rigleyebilirsiniz. Yapay zeka modellerindeki yapışık parmaklar için 'Basit El' şablonu deformasyon hatalarını önler."),
+                ("55+ Hazır Animasyonu Tek .GLB Dosyasında Paketleyin", "Yürüme, koşma, zıplama, dans ve dövüş dahil 55'ten fazla telifsiz (CC0) animasyonu seçip Mixamo uyumlu (mixamorigHips) veya standart glTF kemik isimleriyle tek bir .GLB dosyasında Unity, Unreal Engine, Godot ve Blender için indirebilirsiniz."),
+            ],
+        },
     ],
     "en": [
         {
@@ -170,6 +184,20 @@ GUIDES: dict[str, list[dict[str, Any]]] = {
                 ("Why .MESHY Files Don't Open Directly in Blender or Slicers", "A .meshy container wraps meshopt-compressed GLB geometry with an encrypted 8 KB header. Standard 3D suites like Blender, Unity, Cura, or Bambu Studio require standard decoded float GLB, STL, or 3MF geometry."),
                 ("100% Local .MESHY to GLB & STL Conversion", "Drop one or multiple .meshy files into Bilwin Apps Pro 3D Studio. Decoding happens 100% on your device via WebCrypto and meshoptimizer — with zero server upload — allowing instant single-file or batch ZIP exports to GLB, STL, OBJ, PLY, USDZ, and 3MF."),
                 ("AI Mesh Repair & Multi-Color Filament 3MF Painting", "Use the Fix tab to close holes, remove floating debris, auto-orient overhangs, and cut a flat base. If your model has textures, switch to the Paint tab to quantize textures into 2–16 filament regions and export a Painted 3MF ready for Bambu Studio, OrcaSlicer, and PrusaSlicer."),
+            ],
+        },
+        {
+            "slug": "free-3d-character-auto-rigger-mixamo-alternative-glb",
+            "tr_slug": "ucretsiz-3d-karakter-rigleme-mixamo-alternatifi-glb",
+            "title": "Free Online 3D Character Auto-Rigger — No-Login Mixamo Alternative for GLB & .MESHY",
+            "description": "How to auto-rig .meshy, GLB, FBX, and OBJ 3D characters in your browser with Humanoid, Quadruped, Dragon, and Bird skeletons plus 55+ CC0 animations.",
+            "badge": "3D & Game Dev",
+            "cta_url": "/3d-rigger",
+            "cta_label": "Open 3D Auto-Rigger Studio →",
+            "sections": [
+                ("Why Creators Need a Direct GLB & .MESHY Auto-Rigger", "Legacy tools like Adobe Mixamo require an account and reject .GLB and .meshy files. Bilwin Apps 3D Auto-Rigger opens .meshy, GLB, glTF, FBX, and OBJ characters directly in your browser with zero file uploads."),
+                ("Humanoid, Quadruped, Dragon & AI-Friendly Mitten Hands", "Choose between Humanoid (with full 5-finger or simplified mitten hands ideal for AI-generated meshes), Quadruped (wolf/dog/cat/fox), Winged Dragon, and Bird skeletons, and fine-tune joints with 3D volume-midpoint snapping and X-mirror symmetry."),
+                ("Bundle 55+ CC0 Animations into One Game-Ready GLB", "Preview 55+ motion-captured animations or import external Mixamo FBX clips, select multiple actions, and export a single clean .GLB using Mixamo bone naming (mixamorigHips) for Unity & Unreal or standard glTF for Blender & Godot."),
             ],
         },
     ],

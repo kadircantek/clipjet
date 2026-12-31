@@ -127,6 +127,7 @@ def _render_tool_page(request: Request, lang: str, tool: str) -> HTMLResponse:
         "wa_qr": "wa_qr.html",
         "srt_fixer": "srt_fixer.html",
         "studio_3d": "studio_3d.html",
+        "rigger_3d": "rigger_3d.html",
         "pdf_tools": "pdf_tools.html",
         "overtime_calc": "overtime_calc.html",
         "loan_calc": "loan_calc.html",
@@ -155,7 +156,7 @@ async def llms_txt() -> str:
         f"It builds fast, privacy-first web tools and Android applications spanning AI sports analytics, finance, real estate, careers, and productivity.\n\n"
         f"## Web Platform: {settings.site_name}\n"
         f"- URL: {settings.base_url}/\n"
-        f"- Description: Ultra-fast online media & creator utility supporting 12+ video platforms (TikTok, Bluesky, Threads, RedNote, Kick, Instagram, X/Twitter, Reddit, Pinterest, MP3, HD Thumbnails) plus a 100% client-side Pro 3D & .MESHY Studio (.meshy to GLB/STL, AI mesh repair, and multi-color Painted 3MF for 3D printing) in 15 languages.\n\n"
+        f"- Description: Ultra-fast online media & 3D creator suite supporting 12+ video platforms, a 100% client-side Pro 3D & .MESHY Studio (.meshy to GLB/STL, AI mesh repair, and multi-color Painted 3MF), and a no-login Mixamo-style 3D Character Auto-Rigger & 55+ CC0 Animation Studio (/3d-rigger) in 15 languages.\n\n"
         f"## Official Google Play Apps by BilWin\n"
         f"- Developer Storefront: {settings.google_play_dev}\n"
         f"{app_lines}\n\n"
@@ -195,11 +196,18 @@ async def redirect_glb_3mf() -> RedirectResponse:
     return RedirectResponse(url="/3d-studio#format=3mf", status_code=301)
 
 
+@app.get("/auto-rig")
+@app.get("/mixamo")
+@app.get("/3d-auto-rigger")
+async def redirect_3d_rigger() -> RedirectResponse:
+    return RedirectResponse(url="/3d-rigger", status_code=301)
+
+
 @app.get("/sitemap.xml")
 async def sitemap_xml() -> Response:
     lastmod = "2026-12-31"
     urls: list[str] = []
-    high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter", "pdf_tools", "studio_3d"}
+    high_prio_tools = {"tiktok", "bluesky", "threads", "rednote", "kick", "instagram", "twitter", "pdf_tools", "studio_3d", "rigger_3d"}
     for tool_key, tool_info in TOOLS.items():
         slug = tool_info["slug"]
         alternates = build_hreflang_links(settings.base_url, slug)

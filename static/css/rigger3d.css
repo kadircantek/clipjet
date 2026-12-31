@@ -1,0 +1,271 @@
+/* Bilwin Apps — Pro 3D Auto-Rigger & Mixamo Animation Studio CSS */
+@import url("/static/css/studio3d.css?v=4");
+
+/* 3-Step Guided Tabs + Quick Rig Bar */
+.rig-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px 10px;
+  background: #0f1427;
+  border-bottom: 1px solid #232d4b;
+  flex-shrink: 0;
+}
+.rig-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  border-radius: 9px;
+  padding: 7px 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.rig-tab:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+.rig-tab.active {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.16));
+  border-color: rgba(99, 102, 241, 0.6);
+  color: #fff;
+}
+
+/* Sample Character Cards */
+.rig-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.rig-sample-card {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #10162b;
+  border: 1px solid #2d3a63;
+  color: #e2e8f0;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.rig-sample-card:hover {
+  background: #1e2849;
+  border-color: #22d3ee;
+  color: #fff;
+}
+
+/* Floating Joint Hover Tooltip */
+.rig-joint-pill {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  z-index: 6;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Joint Color Legend */
+.rig-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #0f1529;
+  border: 1px solid #263256;
+  margin-bottom: 8px;
+}
+.rig-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* Animation Library Grid & Player Bar */
+.rig-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #0e1428;
+  border: 1px solid #28355c;
+  margin-bottom: 9px;
+}
+.rig-player-bar input[type="range"] {
+  flex: 1;
+}
+.rig-player-bar select {
+  width: 72px !important;
+  padding: 4px 6px !important;
+  font-size: 0.74rem !important;
+}
+
+.rig-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 7px 0;
+}
+.rig-cat-chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #0f152a;
+  color: #94a3b8;
+  border: 1px solid #2a365c;
+  cursor: pointer;
+}
+.rig-cat-chip.active,
+.rig-cat-chip:hover {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.rig-anim-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  max-height: 235px;
+  overflow-y: auto;
+  padding-right: 3px;
+  margin: 8px 0;
+}
+.rig-anim-grid::-webkit-scrollbar { width: 5px; }
+.rig-anim-grid::-webkit-scrollbar-thumb { background: #2d3b64; border-radius: 99px; }
+
+.rig-anim-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #10162b;
+  border: 1px solid #263257;
+  transition: border-color 0.15s, background 0.15s;
+}
+.rig-anim-item:hover {
+  border-color: #4f46e5;
+  background: #17203d;
+}
+.rig-anim-item.playing {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.3), rgba(6, 182, 212, 0.2));
+  border-color: #22d3ee;
+}
+.rig-anim-play-btn {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #f1f5f9;
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#rig-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+#rig-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#rig-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 45%, rgba(79, 70, 229, 0.2) 0%, rgba(6, 182, 212, 0.07) 40%, rgba(13, 18, 36, 0.94) 80%);
+}
+
+#rig-drop-overlay {
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2.5px dashed #22d3ee;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+#rig-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  background: #0b0f1e;
+  border-top: 1px solid #232d4b;
+  font-size: 0.76rem;
+  min-height: 42px;
+  flex-shrink: 0;
+}
+#rig-status[data-kind="success"] .b3d-status-dot { background: #10b981; }
+#rig-status[data-kind="error"] .b3d-status-dot { background: #ef4444; }
+#rig-status[data-kind="success"] #rig-status-text { color: #a7f3d0; }
+#rig-status[data-kind="error"] #rig-status-text { color: #fecaca; }
+#rig-status-text {
+  flex: 1;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  #rig-viewport {
+    height: 360px;
+    min-height: 340px;
+    flex: none;
+  }
+  #rig-status {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+  }
+}
