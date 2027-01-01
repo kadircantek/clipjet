@@ -78,9 +78,12 @@ def _build_indexed_hreflangs(tool_slug: str = "") -> list[dict[str, str]]:
 
 @app.middleware("http")
 async def track_visits_middleware(request: Request, call_next):
-    # Redirect www.bilwinapps.com -> https://bilwinapps.com (301 SEO canonical)
-    host = (request.headers.get("host") or "").lower()
-    if host == "www.bilwinapps.com":
+    # Redirect www.bilwinapps.com and legacy *.onrender.com -> https://bilwinapps.com (301 SEO canonical)
+    raw_host = (request.headers.get("host") or "").lower().split(":")[0]
+    if (
+        raw_host == "www.bilwinapps.com"
+        or (raw_host.endswith(".onrender.com") and request.url.path != "/health")
+    ):
         target = f"https://bilwinapps.com{request.url.path}"
         if request.url.query:
             target += f"?{request.url.query}"

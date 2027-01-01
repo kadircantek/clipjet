@@ -163,6 +163,29 @@ class AdSenseComplianceTestSuite(unittest.TestCase):
                     words = [w for w in plain.split() if len(w) > 1]
                     self.assertGreaterEqual(len(words), 350, f"Low word count ({len(words)}) on {path}")
 
+    def test_legacy_onrender_and_www_301_redirect_to_canonical_domain(self) -> None:
+        r_render = self.client.get(
+            "/tr/3d-studio?utm_source=test",
+            headers={"Host": "clipjet-ix0n.onrender.com"},
+            follow_redirects=False,
+        )
+        self.assertEqual(r_render.status_code, 301)
+        self.assertEqual(r_render.headers.get("location"), "https://bilwinapps.com/tr/3d-studio?utm_source=test")
+
+        r_health = self.client.get(
+            "/health",
+            headers={"Host": "clipjet-ix0n.onrender.com"},
+            follow_redirects=False,
+        )
+        self.assertEqual(r_health.status_code, 200)
+
+        r_canonical = self.client.get(
+            "/",
+            headers={"Host": "bilwinapps.com"},
+            follow_redirects=False,
+        )
+        self.assertEqual(r_canonical.status_code, 200)
+
 
 if __name__ == "__main__":
     unittest.main()
