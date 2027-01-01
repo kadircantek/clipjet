@@ -106,22 +106,32 @@
   <link rel="stylesheet" href="/static/css/style.css?v=6" />
   {% block extra_head %}{% endblock %}
 
-  <!-- Google Consent Mode v2 (GDPR / EEA / UK / KVKK Default Prior to User Choice) -->
+  <!-- Google Consent Mode v2 (EEA/UK/CH strict prior-consent + Global GA4 measurement) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     (function() {
       var saved = null;
       try { saved = localStorage.getItem("bilwin_cookie_consent"); } catch (e) {}
-      var state = (saved === "accepted") ? "granted" : "denied";
+      var eeaState = (saved === "accepted") ? "granted" : "denied";
+      var globalAnalytics = (saved === "essential") ? "denied" : "granted";
+      var globalAds = (saved === "accepted") ? "granted" : "denied";
       gtag("consent", "default", {
-        "ad_storage": state,
-        "ad_user_data": state,
-        "ad_personalization": state,
-        "analytics_storage": state,
+        "ad_storage": eeaState,
+        "ad_user_data": eeaState,
+        "ad_personalization": eeaState,
+        "analytics_storage": eeaState,
+        "region": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"],
         "wait_for_update": 500
       });
-      gtag("set", "ads_data_redaction", state === "denied");
+      gtag("consent", "default", {
+        "ad_storage": globalAds,
+        "ad_user_data": globalAds,
+        "ad_personalization": globalAds,
+        "analytics_storage": globalAnalytics,
+        "wait_for_update": 500
+      });
+      gtag("set", "ads_data_redaction", globalAds === "denied");
     })();
   </script>
 

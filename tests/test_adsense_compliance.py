@@ -146,12 +146,13 @@ class AdSenseComplianceTestSuite(unittest.TestCase):
                 self.assertEqual(r.status_code, 200)
                 self.assertNotIn("adsbygoogle.js", r.text)
 
-            # 4. Safe Studio pages DO load AdSense script + Consent Mode v2 when ADSENSE_CLIENT_ID is set
+            # 4. Safe Studio pages DO load AdSense script + regional Consent Mode v2 when ADSENSE_CLIENT_ID is set
             for safe_path in ("/", "/tr", "/3d-studio", "/tr/pdf-to-excel", "/fee-calculator"):
                 r = self.client.get(safe_path)
                 self.assertEqual(r.status_code, 200)
                 self.assertIn("adsbygoogle.js?client=ca-pub-1234567890123456", r.text)
-                self.assertIn('"ad_storage": state', r.text)
+                self.assertIn('"ad_storage": eeaState', r.text)
+                self.assertIn('"region": ["AT","BE"', r.text)
 
             # 5. All 16 safe tools in EN & TR render rich editorial content (>=300 words)
             for tool_key in ADSENSE_SAFE_TOOLS:
